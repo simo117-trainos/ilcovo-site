@@ -100,7 +100,29 @@
   const toggle = nav?.querySelector(".nav-toggle");
   const links = nav?.querySelector(".nav-links");
 
+  // Voce di menu della pagina corrente annunciata dai lettori di schermo
+  const currentPath = window.location.pathname.replace(/\.html$/, "").replace(/(.)\/+$/, "$1");
+  links?.querySelectorAll("a:not(.nav-cta)").forEach(link => {
+    if (link.hasAttribute("aria-current")) return;
+    const linkPath = new URL(link.getAttribute("href"), window.location.origin).pathname.replace(/(.)\/+$/, "$1");
+    if (linkPath === currentPath) link.setAttribute("aria-current", "page");
+  });
+
   if (nav && toggle && links) {
+    links.id = links.id || "nav-links";
+    toggle.setAttribute("aria-controls", links.id);
+
+    const menuLinks = () => Array.from(links.querySelectorAll("a"));
+    const isOpen = () => nav.classList.contains("nav-open");
+    // Il pannello passa da visibility:hidden a visible con una transizione:
+    // si riprova per qualche frame finché la prima voce può ricevere il focus.
+    const focusFirstLink = (tries = 0) => {
+      const first = menuLinks()[0];
+      if (!first || !isOpen()) return;
+      first.focus();
+      if (document.activeElement !== first && tries < 12) setTimeout(() => focusFirstLink(tries + 1), 25);
+    };
+
     const closeMenu = () => {
       nav.classList.remove("nav-open");
       toggle.setAttribute("aria-expanded", "false");
@@ -111,10 +133,39 @@
       const open = nav.classList.toggle("nav-open");
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Chiudi menu" : "Apri menu");
+      // Le voci stanno prima del bottone nel DOM: all'apertura il focus va sulla prima voce
+      if (open) focusFirstLink();
     });
 
     links.addEventListener("click", event => {
       if (event.target.closest("a")) closeMenu();
+    });
+
+    // Tastiera a menu aperto: Esc chiude e riporta il focus sul bottone;
+    // Tab dal bottone torna alla prima voce, Shift+Tab dalla prima voce torna al bottone.
+    document.addEventListener("keydown", event => {
+      if (!isOpen()) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMenu();
+        toggle.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = menuLinks();
+      if (!items.length) return;
+      if (!event.shiftKey && document.activeElement === toggle) {
+        event.preventDefault();
+        items[0].focus();
+      } else if (event.shiftKey && document.activeElement === items[0]) {
+        event.preventDefault();
+        toggle.focus();
+      }
+    });
+
+    // Se il focus esce dal menu (es. clic altrove) il pannello si chiude
+    nav.addEventListener("focusout", event => {
+      if (isOpen() && event.relatedTarget && !nav.contains(event.relatedTarget)) closeMenu();
     });
 
     window.addEventListener("resize", () => {
