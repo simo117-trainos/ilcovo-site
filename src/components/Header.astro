@@ -1,0 +1,57 @@
+---
+/**
+ * Testata/menu del sito.
+ * - variant "full": menu completo con hamburger (tutte le pagine)
+ * - variant "campaign": solo logo + CTA (landing di campagna /start-experience)
+ * La voce della pagina corrente ha aria-current="page" già nell'HTML
+ * (header.js la imposta solo se manca, quindi il comportamento non cambia).
+ */
+interface Props {
+  variant?: 'full' | 'campaign';
+  /** classi aggiuntive dopo "site-header" (es. "header--light") */
+  class?: string;
+  ctaHref?: string;
+  ctaText?: string;
+  /** prefisso dei percorsi delle immagini: '' (relativo, come in origine) o '/' */
+  assetBase?: string;
+}
+
+const {
+  variant = 'full', class: extra = '',
+  ctaHref = '/prenota-prova?type=trial', ctaText = 'Prenota la tua prova', assetBase = '',
+} = Astro.props;
+
+const norm = (p: string) => p.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/+$/, '$1') || '/';
+const current = norm(Astro.url.pathname);
+/** aria-current="page" sulla voce della pagina corrente */
+const cur = (href: string) => (norm(href) === current ? 'page' : undefined);
+const navClass = ['site-header', extra].filter(Boolean).join(' ');
+---
+<nav id="nav" class={navClass}>
+  <div class="nav-container">
+  <a href="/" class="nav-logo nav-brand" aria-label="IL COVO">
+    <img src={`${assetBase}assets/img/logo-il-covo-726.webp`} width="726" height="143" alt="IL COVO CrossFit Ivrea" class="nav-logo-img">
+  </a>
+  {variant === 'full' ? (
+    <>
+  <div class="nav-links">
+    <a href="/" aria-current={cur('/')}>HOME</a>
+    <a href="/crossfit" aria-current={cur('/crossfit')}>CrossFit</a>
+    <a href="/hyrox" aria-current={cur('/hyrox')}>Hyrox</a>
+    <a href="/orari" aria-current={cur('/orari')}>Orari</a>
+    <a href="/prezzi" aria-current={cur('/prezzi')}>Prezzi</a>
+    <a href="/cronache/" aria-current={cur('/cronache/')}>Cronache</a>
+    <a href={ctaHref} class="nav-cta nav-cta--mobile">{ctaText}</a>
+  </div>
+  <div class="nav-actions">
+    <a href={ctaHref} class="nav-cta">{ctaText}</a>
+    <button class="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+    </>
+  ) : (
+  <div class="nav-actions">
+    <a href={ctaHref} class="nav-cta">{ctaText}</a>
+  </div>
+  )}
+  </div>
+</nav>

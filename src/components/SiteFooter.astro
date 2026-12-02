@@ -1,0 +1,17 @@
+---
+/**
+ * Contenitore del footer: stesso markup di prima (<div data-site-footer>), ma il footer
+ * è già dentro l'HTML. footer.js vede che c'è e non lo scarica di nuovo; gestisce solo
+ * l'IntersectionObserver che nasconde i bottoni flottanti sopra il footer.
+ */
+import Footer from './Footer.astro';
+
+interface Props {
+  /** valore di data-booking-cta (pagina prenota-prova): testo del bottone del footer */
+  bookingCta?: string;
+}
+const { bookingCta } = Astro.props;
+---
+<div data-site-footer data-booking-cta={bookingCta}>
+<Footer cta={bookingCta} />
+</div>

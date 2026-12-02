@@ -1,3 +1,16 @@
+---
+/**
+ * Footer del sito: UNICA fonte del footer.
+ * - Pagine Astro: renderizzato direttamente nell'HTML (via SiteFooter.astro).
+ * - Sezione /cronache/ (PHP): footer.js scarica /components/footer.html, generato da
+ *   questo stesso componente (src/pages/components/footer.html.ts).
+ */
+interface Props {
+  /** testo del bottone nella colonna Info */
+  cta?: string;
+}
+const { cta = 'PRENOTA LA TUA PROVA →' } = Astro.props;
+---
 <footer class="site-footer">
   <div class="site-footer__grid">
     <div class="site-footer__brand footer-brand">
@@ -32,7 +45,7 @@
     <div class="site-footer__info site-footer__cta">
       <h2>Info</h2>
       <p>Prenota la Start Experience e scopri il percorso più adatto al tuo livello.</p>
-      <a href="/prenota-prova" class="btn btn-red">PRENOTA LA TUA PROVA →</a>
+      <a href="/prenota-prova" class="btn btn-red">{cta}</a>
     </div>
   </div>
 

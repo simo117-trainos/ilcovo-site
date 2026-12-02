@@ -1,0 +1,61 @@
+---
+/**
+ * Layout di base di tutte le pagine: <head> condiviso, skip link, testata, footer
+ * e script comuni (header.js, footer.js). Il contenuto della pagina va nello slot
+ * predefinito, tra la testata e il footer, identico all'HTML originale.
+ *
+ * Slot: head, head-end, head-after-consent (vedi Head.astro), before-nav (elementi
+ * prima della testata), after-footer (script da eseguire prima di header.js).
+ */
+import Head from '../components/Head.astro';
+import SkipLink from '../components/SkipLink.astro';
+import Header from '../components/Header.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { V, V_FOOTER_JS } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  robots?: string;
+  social?: boolean;
+  socialDescription?: string;
+  androidIcon?: boolean;
+  css?: string[];
+  bodyClass?: string;
+  skipLink?: boolean;
+  nav?: {
+    variant?: 'full' | 'campaign';
+    class?: string;
+    ctaHref?: string;
+    ctaText?: string;
+  };
+  bookingCta?: string;
+  /** prefisso dei percorsi di immagini/script comuni: '' (relativo) o '/' */
+  assetBase?: string;
+}
+
+const {
+  bodyClass, skipLink = true, nav = {}, bookingCta, assetBase = '', ...head
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<Head {...head}>
+<slot name="head" slot="head" />
+<slot name="head-end" slot="head-end" />
+<slot name="head-after-consent" slot="head-after-consent" />
+</Head>
+</head>
+<body class={bodyClass}>
+{skipLink && <SkipLink />}
+<slot name="before-nav" />
+<Header {...nav} assetBase={assetBase} />
+<slot />
+<SiteFooter bookingCta={bookingCta} />
+<slot name="after-footer" />
+<script src={`${assetBase}assets/js/header.js?v=${V}`} defer is:inline></script>
+<script src={`${assetBase}assets/js/footer.js?v=${V_FOOTER_JS}`} defer is:inline></script>
+</body>
+</html>

@@ -1,12 +1,20 @@
 <?php
 /**
  * Server di sviluppo locale che riproduce le regole di .htaccess (Hostinger/Apache).
- * Uso:  php -S localhost:8080 -t . dev/router.php   (dalla root del repository)
+ * Uso (dalla root del repository, dopo `npm run build`):
+ *   DEV_DOCROOT=dist php -S localhost:8080 -t dist dev/router.php      (oppure: npm run serve)
+ * DEV_DOCROOT = cartella servita, assoluta o relativa alla root del repository
+ * (predefinita: dist, l'output della build Astro). -t deve indicare la stessa cartella.
  * NON viene usato in produzione.
  */
 declare(strict_types=1);
 
-$root = realpath(__DIR__ . '/..');
+$docroot = getenv('DEV_DOCROOT') ?: 'dist';
+$root = realpath(str_starts_with($docroot, '/') ? $docroot : __DIR__ . '/../' . $docroot);
+if ($root === false) {
+    http_response_code(500);
+    exit("Cartella DEV_DOCROOT '$docroot' non trovata: esegui prima npm run build.");
+}
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/';
 $uri = rawurldecode($uri);
 $qs = $_SERVER['QUERY_STRING'] ?? '';
