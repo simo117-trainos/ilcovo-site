@@ -67,6 +67,14 @@
     video.addEventListener("play", () => { button.hidden = true; video.controls = true; });
   });
 
+  /* ---------- Header: CTA nascosta finché si vede quella dell'hero ---------- */
+  const ctaHero = document.querySelector("[data-hero-cta]");
+  if (ctaHero && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      document.documentElement.classList.toggle("hm-hero-cta-visibile", entry.isIntersecting);
+    }).observe(ctaHero);
+  }
+
   /* ---------- Barra fissa mobile: dopo il bottone dell'hero, nascosta sul footer ---------- */
   const bar = document.querySelector("[data-sticky-cta]");
   const heroCta = document.querySelector("[data-hero-cta]");
