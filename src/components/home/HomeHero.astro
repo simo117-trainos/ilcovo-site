@@ -1,0 +1,40 @@
+---
+/**
+ * Hero della home: foto a tutta altezza, titolo, CTA e chip di fiducia.
+ * Il chip "Prossima classe" parte nascosto (attributo hidden) e lo mostra home.js
+ * calcolandolo dagli orari reali (src/data/orari.ts) in ora di Roma: senza JS non compare.
+ */
+import { orariPerChip } from '../../data/orari';
+
+const fiducia = [
+  'Affiliato CrossFit ufficiale dal 2018',
+  'HYROX Training Club ufficiale dal 2026',
+  '20 € recuperabili',
+];
+---
+<section class="hm-hero" aria-labelledby="hm-hero-title">
+  <picture>
+    <source media="(max-width: 767px)" type="image/avif" srcset="/assets/img/home-hero-mobile.avif">
+    <source media="(max-width: 767px)" type="image/webp" srcset="/assets/img/home-hero-mobile.webp">
+    <source type="image/avif" srcset="/assets/img/home-hero.avif">
+    <img class="hm-hero__img" src="/assets/img/home-hero.webp" width="1280" height="852" alt="" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="hm-hero__shade" aria-hidden="true"></div>
+
+  <div class="hm-hero__content">
+    <p class="hm-hero__next" data-next-class data-orari={JSON.stringify(orariPerChip())} hidden>
+      <span class="hm-hero__dot" aria-hidden="true"></span><span data-next-class-text></span>
+    </p>
+    <h1 class="hm-hero__title" id="hm-hero-title">Qui non ti alleni <br class="hm-br-desktop">a <span class="hm-accent">caso.</span></h1>
+    <div class="hm-hero__row">
+      <p class="hm-hero__lead">CrossFit, HYROX e coaching a Ivrea<span class="hm-hide-mobile"> per costruire forza, metodo e continuità</span>. Il coach adatta tutto al tuo livello.</p>
+      <div class="hm-hero__actions">
+        <a href="/prenota-prova" class="hm-btn hm-btn--primary" data-hero-cta>Prenota la Start Experience · 20 €</a>
+        <a href="/orari" class="hm-btn hm-btn--ghost">Guarda gli orari</a>
+      </div>
+    </div>
+    <ul class="hm-hero__trust" aria-label="Perché fidarti">
+      {fiducia.map((t) => <li class="hm-pill">{t}</li>)}
+    </ul>
+  </div>
+</section>

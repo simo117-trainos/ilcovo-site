@@ -94,15 +94,18 @@ with sync_playwright() as p:
     back = page.evaluate("document.activeElement.classList.contains('nav-toggle')")
     check("menu mobile: si apre, Tab entra, Esc chiude e torna al bottone", exp == "true" and inside and back, f"expanded={exp} inside={inside} back={back}")
 
-    # 3. Home senza JavaScript: titolo e bottone visibili
+    # 3. Home senza JavaScript: titolo e bottone visibili, chip "Prossima classe" assente.
+    # (Dal restyling "home moderna" l'hero è .hm-hero: le vecchie classi #intro, .btn-red e
+    # .intro-hero-copy non esistono più.)
     ctx = b.new_context(viewport={"width": 1366, "height": 900}, java_script_enabled=False)
     page = ctx.new_page()
     page.goto(BASE + "/", wait_until="load")
-    page.wait_for_timeout(1500)  # entrata CSS: 0,15 s + 0,65 s
-    h = page.locator(".home-hero-title")
-    cta = page.locator("#intro .btn-red")
-    op = page.evaluate("getComputedStyle(document.querySelector('.intro-hero-copy')).opacity")
-    check("home senza JS: titolo e bottone visibili", h.is_visible() and cta.is_visible() and float(op) > 0.9, f"opacity={op}")
+    page.wait_for_timeout(1500)
+    h = page.locator(".hm-hero__title")
+    cta = page.locator(".hm-hero .hm-btn--primary")
+    op = page.evaluate("getComputedStyle(document.querySelector('.hm-hero__content')).opacity")
+    chip = page.locator("[data-next-class]").is_visible()
+    check("home senza JS: titolo e bottone visibili", h.is_visible() and cta.is_visible() and float(op) > 0.9 and not chip, f"opacity={op} chip={chip}")
     page.screenshot(path="/tmp/fase2/home_nojs.png")
 
     # 4. Redirect campagna

@@ -1,0 +1,23 @@
+---
+/** "Come iniziare": tre passi in sequenza (la numerazione è un vero ordine). */
+const passi = [
+  { titolo: 'Scegli il percorso', testo: 'CrossFit o HYROX. Indeciso? Ti consigliamo noi.' },
+  { titolo: 'Prenota lo slot', testo: 'Giorno e orario reali, conferma su WhatsApp.' },
+  { titolo: 'Vieni ad allenarti', testo: 'Arrivi 15 minuti prima: il coach parte da dove sei.' },
+];
+---
+<section class="hm-section hm-steps" aria-labelledby="hm-steps-title">
+  <div class="hm-section__head hm-reveal">
+    <h2 class="hm-h2" id="hm-steps-title">Come iniziare</h2>
+    <p class="hm-label hm-label--muted">Nessuna esperienza necessaria</p>
+  </div>
+  <ol class="hm-steps__list">
+    {passi.map((p, i) => (
+      <li class={`hm-step hm-reveal hm-reveal--d${i}`}>
+        <span class="hm-step__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <h3 class="hm-step__title">{p.titolo}</h3>
+        <p class="hm-step__text">{p.testo}</p>
+      </li>
+    ))}
+  </ol>
+</section>

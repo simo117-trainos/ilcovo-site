@@ -1,0 +1,25 @@
+---
+/**
+ * "I tuoi coach". Disattivata finché MOSTRA_COACH è false (vedi src/data/coach.ts per
+ * cosa serve per attivarla). Con il flag attivo mostra solo i coach che hanno una foto.
+ */
+import { MOSTRA_COACH, COACH } from '../../data/coach';
+const coach = COACH.filter((c) => c.foto);
+---
+{MOSTRA_COACH && coach.length > 0 && (
+<section class="hm-section hm-coach" aria-labelledby="hm-coach-title">
+  <h2 class="hm-h2 hm-reveal" id="hm-coach-title">I tuoi coach</h2>
+  <ul class="hm-coach__list">
+    {coach.map((c, i) => (
+      <li class={`hm-coach__card hm-reveal hm-reveal--d${i}`}>
+        <img src={c.foto} alt={c.alt ?? c.nome} width="800" height="1000" loading="lazy" decoding="async">
+        <div class="hm-coach__body">
+          <h3 class="hm-coach__name">{c.nome}</h3>
+          {c.ruolo && <p class="hm-coach__role">{c.ruolo}</p>}
+          {c.certificazioni.length > 0 && <p class="hm-coach__certs">{c.certificazioni.join(' · ')}</p>}
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+)}

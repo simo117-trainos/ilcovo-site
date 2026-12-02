@@ -1,0 +1,56 @@
+---
+/**
+ * Griglia a blocchi: prima riga 3 schede uguali (CrossFit, HYROX, Start Experience),
+ * seconda riga 4 blocchi numeri uguali. Responsive in home.css (.hm-blocks).
+ */
+const numeri = [
+  { etichetta: 'CrossFit', valore: 'Dal 2018', testo: 'Affiliato ufficiale CrossFit a Ivrea.' },
+  { etichetta: 'HYROX', valore: 'Dal 2026', testo: 'Training Club ufficiale.' },
+  { etichetta: 'Gare e trasferte', valore: 'In gara', testo: 'Organizziamo gare come TANDEM e trasferte alle gare HYROX.' },
+  { etichetta: 'Ogni classe', valore: '60 min', testo: 'Per tutti i livelli, anche se riparti da zero.', chiaro: true },
+];
+---
+<section class="hm-section hm-blocks" aria-labelledby="hm-blocks-title">
+  <h2 class="visually-hidden" id="hm-blocks-title">Allenamenti e Start Experience</h2>
+  <div class="hm-blocks__main">
+    <a href="/crossfit" class="hm-card hm-card--photo hm-reveal">
+      <img src="/assets/img/capacita-gallery/14.webp" srcset="/assets/img/capacita-gallery/14-640.webp 640w, /assets/img/capacita-gallery/14.webp 1200w" sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 400px" width="1200" height="1200" alt="Classe CrossFit al box jump, con il coach che segue" loading="lazy" decoding="async">
+      <span class="hm-card__body">
+        <span class="hm-card__text">
+          <span class="hm-label">Box CrossFit affiliato</span>
+          <span class="hm-card__title">CrossFit</span>
+          <span class="hm-card__desc">Forza, tecnica e conditioning. Ogni giorno un workout diverso.</span>
+        </span>
+        <span class="hm-card__arrow" aria-hidden="true">→</span>
+      </span>
+    </a>
+    <a href="/hyrox" class="hm-card hm-card--photo hm-reveal hm-reveal--d1">
+      <img src="/assets/images/optimized/home-hyrox-card-800.webp" srcset="/assets/images/optimized/home-hyrox-card-800.webp 800w, /assets/images/optimized/home-hyrox-card.webp 1066w" sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 400px" width="800" height="1201" alt="Atleta allo SkiErg durante una classe HYROX" loading="lazy" decoding="async">
+      <span class="hm-card__body">
+        <span class="hm-card__text">
+          <span class="hm-label">HYROX Training Club ufficiale</span>
+          <span class="hm-card__title">HYROX</span>
+          <span class="hm-card__desc">Corsa e stazioni, per la prima gara o per allenarti meglio.</span>
+        </span>
+        <span class="hm-card__arrow" aria-hidden="true">→</span>
+      </span>
+    </a>
+    <div class="hm-card hm-card--offer hm-reveal hm-reveal--d2">
+      <p class="hm-label hm-label--on-red">Start Experience</p>
+      <div>
+        <p class="hm-offer__price">20 €</p>
+        <p class="hm-offer__text">Online. Al COVO 25 €. <strong>Se ti iscrivi entro 10 giorni li recuperi tutti</strong> sul primo abbonamento.</p>
+      </div>
+      <a href="/prenota-prova" class="hm-btn hm-btn--dark">Scegli il tuo slot →</a>
+    </div>
+  </div>
+  <ul class="hm-blocks__stats" aria-label="IL COVO in breve">
+    {numeri.map((n, i) => (
+      <li class:list={['hm-stat', 'hm-reveal', `hm-reveal--d${i}`, { 'hm-stat--light': n.chiaro }]}>
+        <span class="hm-label">{n.etichetta}</span>
+        <span class="hm-stat__value">{n.valore}</span>
+        <span class="hm-stat__text">{n.testo}</span>
+      </li>
+    ))}
+  </ul>
+</section>

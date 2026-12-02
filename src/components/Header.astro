@@ -3,11 +3,15 @@
  * Testata/menu del sito.
  * - variant "full": menu completo con hamburger (tutte le pagine)
  * - variant "campaign": solo logo + CTA (landing di campagna /start-experience)
+ * - variant "pill": menu a pillola in vetro (per ora solo la home, stili in home.css).
+ *   Stessi id/classi che usa header.js (#nav, .nav-links, .nav-toggle) per apertura,
+ *   tastiera e aria-expanded; le altre classi sono proprie per non ereditare gli stili
+ *   della testata classica.
  * La voce della pagina corrente ha aria-current="page" già nell'HTML
  * (header.js la imposta solo se manca, quindi il comportamento non cambia).
  */
 interface Props {
-  variant?: 'full' | 'campaign';
+  variant?: 'full' | 'campaign' | 'pill';
   /** classi aggiuntive dopo "site-header" (es. "header--light") */
   class?: string;
   ctaHref?: string;
@@ -26,7 +30,29 @@ const current = norm(Astro.url.pathname);
 /** aria-current="page" sulla voce della pagina corrente */
 const cur = (href: string) => (norm(href) === current ? 'page' : undefined);
 const navClass = ['site-header', extra].filter(Boolean).join(' ');
+const pillLinks = [
+  { href: '/crossfit', label: 'CrossFit' },
+  { href: '/hyrox', label: 'HYROX' },
+  { href: '/orari', label: 'Orari' },
+  { href: '/prezzi', label: 'Prezzi' },
+  { href: '/cronache/', label: 'Cronache' },
+];
 ---
+{variant === 'pill' ? (
+<nav id="nav" class={['pill-nav', extra].filter(Boolean).join(' ')} aria-label="Menu principale">
+  <div class="pill-nav__bar">
+    <a href="/" class="pill-nav__brand" aria-current={cur('/')}>
+      <img src={`${assetBase}assets/img/logo-il-covo-726.webp`} width="726" height="143" alt="IL COVO CrossFit Ivrea" class="pill-nav__logo">
+    </a>
+    <div class="nav-links pill-nav__links">
+      {pillLinks.map((l) => <a href={l.href} class="pill-nav__link" aria-current={cur(l.href)}>{l.label}</a>)}
+      <a href={ctaHref} class="pill-nav__cta pill-nav__cta--in-menu">{ctaText}</a>
+    </div>
+    <a href={ctaHref} class="pill-nav__cta pill-nav__cta--bar">{ctaText}</a>
+    <button class="nav-toggle pill-nav__toggle" type="button" aria-label="Apri menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</nav>
+) : (
 <nav id="nav" class={navClass}>
   <div class="nav-container">
   <a href="/" class="nav-logo nav-brand" aria-label="IL COVO">
@@ -55,3 +81,4 @@ const navClass = ['site-header', extra].filter(Boolean).join(' ');
   )}
   </div>
 </nav>
+)}

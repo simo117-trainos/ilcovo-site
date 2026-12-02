@@ -1,0 +1,34 @@
+---
+/**
+ * "Le loro storie": testimonianze video.
+ * - Senza JS: <video> con i controlli nativi.
+ * - Con JS (home.js): il pulsante play (vero <button>, nascosto finché JS non lo attiva)
+ *   avvia il video e solo allora compaiono i controlli.
+ * - preload="none" e poster in data-poster: header.js imposta il poster solo quando il
+ *   video si avvicina allo schermo (e su desktop legge i metadati), come nella home precedente.
+ *   Nessun autoplay.
+ */
+import { TESTIMONIANZE } from '../../data/testimonianze';
+---
+<section class="hm-stories" aria-labelledby="hm-stories-title">
+  <div class="hm-section">
+    <h2 class="hm-h2 hm-reveal" id="hm-stories-title">Le loro <span class="hm-accent">storie</span></h2>
+    <ul class="hm-stories__list">
+      {TESTIMONIANZE.map((t, i) => (
+        <li class={`hm-story hm-reveal hm-reveal--d${i}`}>
+          <div class="hm-story__media">
+            <video class="hm-story__video" src={t.video} data-poster={t.poster} preload="none" controls playsinline
+              aria-label={`Video testimonianza di ${t.nome}`} aria-describedby={`hm-story-${i + 1}`}></video>
+            <button class="hm-story__play" type="button" hidden aria-label={`Guarda la storia di ${t.nome}`}>
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <div class="hm-story__body">
+            <h3 class="hm-story__name">{t.nome}</h3>
+            <blockquote class="hm-story__quote" id={`hm-story-${i + 1}`}><p>«{t.citazione}»</p></blockquote>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
