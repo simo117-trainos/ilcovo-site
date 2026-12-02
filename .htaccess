@@ -1,5 +1,47 @@
 DirectoryIndex index.html
 
+# ── PRESTAZIONI: compressione e cache (tutto dentro <IfModule>: se il modulo
+#    manca sul server la regola viene ignorata, il sito non si rompe) ──
+
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/avif .avif
+  AddType image/webp .webp
+</IfModule>
+
+# Compressione dei file di testo. Prima Brotli (se il server lo ha), poi gzip per
+# i browser che non supportano Brotli: mod_deflate non ricomprime ciò che è già compresso.
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/javascript application/javascript application/x-javascript application/json application/ld+json application/xml text/xml application/rss+xml image/svg+xml
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/x-javascript application/json application/ld+json application/xml text/xml application/rss+xml image/svg+xml
+</IfModule>
+
+# Cache del browser.
+# - HTML e PHP: sempre ricontrollati (no-cache), così le modifiche arrivano subito.
+# - CSS e JS: tutti richiamati con ?v=AAAAMMGG -> cache 1 anno "immutable".
+#   REGOLA: quando modifichi un CSS/JS, cambia il ?v= in TUTTE le pagine che lo usano.
+# - Font e librerie in assets/vendor/: nome o cartella con versione -> 1 anno "immutable".
+# - Immagini e video: 30 giorni (non hanno ?v=; se sostituisci un file con lo stesso
+#   nome, chi ha già visitato il sito lo vede aggiornato entro 30 giorni. Per un
+#   aggiornamento immediato carica il file con un nome nuovo).
+# privacy-consent.js resta escluso: la sua regola no-store, più sotto nel file, prevale su questa.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html?|php)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(woff2?|ttf|otf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(avif|webp|jpe?g|png|gif|svg|ico|mp4|webm)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
 RewriteEngine On
 
 # Strumenti di sviluppo e configurazioni: mai accessibili dal web.
