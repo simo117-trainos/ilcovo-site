@@ -5335,7 +5335,7 @@ nav#nav.header--light .nav-toggle span,
     align-items:stretch;
     gap:0;
     padding:.5rem 20px 1.25rem;
-    background:rgba(0,0,0,.96);
+    background:#000;
     border-top:1px solid rgba(255,255,255,.1);
     opacity:0;
     visibility:hidden;

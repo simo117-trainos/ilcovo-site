@@ -6,10 +6,15 @@
       nav#nav.site-header .nav-links,
       .hyrox-page nav#nav.site-header .nav-links,
       .cf-page nav#nav.site-header .nav-links {
-        left:auto;
-        right:20px;
-        width:min(calc(100vw - 40px),1680px);
-        max-width:calc(100vw - 40px);
+        /* Pannello a tutta larghezza: occupa tutta la griglia della nav (non
+           solo l'ultima colonna, larga 0) e il contenitore è rientrato di 20px
+           per lato su mobile, quindi -20px porta il pannello a filo schermo. */
+        grid-column:1 / -1;
+        justify-self:stretch;
+        left:-20px;
+        right:-20px;
+        width:auto;
+        max-width:none;
         transform:translateY(-10px);
       }
 
