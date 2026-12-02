@@ -2586,6 +2586,15 @@ body.booking-dialog-open { overflow:hidden }
   font:400 .78rem/1.65 var(--body-font);
   color:rgba(255,255,255,.52);
 }
+/* Link Privacy leggibile sul fondo scuro (prima: blu di default del browser). */
+.booking-privacy a {
+  color:#fff;
+  text-decoration:underline;
+  text-decoration-color:var(--booking-accent);
+  text-decoration-thickness:2px;
+  text-underline-offset:3px;
+}
+.booking-privacy a:hover { color:var(--booking-accent) }
 
 /* Submit button */
 .booking-submit {
