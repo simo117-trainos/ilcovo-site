@@ -40,5 +40,7 @@ Actions → "Deploy sito" → Run workflow.
 
 ## Tornare indietro
 - **Una modifica sbagliata**: `git revert` del commit su `main` e push; il sito si ripubblica da solo.
-- **Tornare al sito di prima della migrazione**: in hPanel → Git rimettere come ramo di deploy quello
-  usato prima (`main` com'era al commit `81045e9`, o un ramo creato da quel commit) e avviare il deploy.
+- **Tornare al sito di prima della migrazione**: in hPanel → Git rimettere come ramo di deploy il ramo
+  con il sito statico di prima (`pre-astro`, creato dal commit `81045e9` con
+  `git push origin 81045e9:refs/heads/pre-astro`) e avviare il deploy. Dopo il merge di Astro, `main`
+  contiene i sorgenti: **non** va più usato come ramo di deploy.
