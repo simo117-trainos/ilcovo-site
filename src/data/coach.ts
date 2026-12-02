@@ -26,6 +26,5 @@ export const COACH: Coach[] = [
   { nome: 'Simone Miandro', ruolo: 'Titolare', certificazioni: [] },
   { nome: 'Giovanna', certificazioni: [] },
   { nome: 'Daniele', certificazioni: [] },
-  // TODO: cognome da confermare con il proprietario: Cuomo o Vacchiero.
-  { nome: 'Simone', certificazioni: [] },
+  { nome: 'Simone Cuomo', certificazioni: [] },
 ];
