@@ -396,7 +396,7 @@ nav#nav.pill-nav .pill-nav__toggle { display:none }
 }
 /* Blocchi numeri delle affiliazioni */
 .hm-stat--official { border-color:rgba(227,38,54,.6) !important }
-.hm-official { align-self:flex-start; font:600 11px/1 var(--hm-mono); letter-spacing:.08em; text-transform:uppercase; color:#0A0A0A; background:#E32636; border-radius:999px; padding:5px 9px }
+.hm-official { align-self:flex-start; font:600 11px/1 var(--hm-mono); letter-spacing:.08em; text-transform:uppercase; color:#FFFFFF; background:var(--hm-red); border-radius:999px; padding:5px 9px }
 
 /* ---------- 2. Griglia a blocchi ---------- */
 .hm-blocks { padding-top:96px; padding-bottom:48px }
