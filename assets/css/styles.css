@@ -7,6 +7,21 @@
 }
 ── */
 
+/* FONT AUTO-OSPITATI (woff2, sottoinsieme latin da @fontsource, licenza OFL in assets/fonts/).
+   Nessuna richiesta a Google: niente CSS bloccante di terze parti e niente IP verso Google.
+   Se un file cambia, cambia nome (sono in cache 1 anno). */
+@font-face { font-family:"Bebas Neue"; font-style:normal; font-weight:400; font-display:swap; src:url("../fonts/bebas-neue-latin-400-normal.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD }
+@font-face { font-family:"Anton"; font-style:normal; font-weight:400; font-display:swap; src:url("../fonts/anton-latin-400-normal.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD }
+@font-face { font-family:"Barlow"; font-style:normal; font-weight:300; font-display:swap; src:url("../fonts/barlow-latin-300-normal.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD }
+@font-face { font-family:"Barlow"; font-style:normal; font-weight:400; font-display:swap; src:url("../fonts/barlow-latin-400-normal.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD }
+@font-face { font-family:"Barlow"; font-style:normal; font-weight:600; font-display:swap; src:url("../fonts/barlow-latin-600-normal.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD }
+@font-face { font-family:"Barlow"; font-style:normal; font-weight:700; font-display:swap; src:url("../fonts/barlow-latin-700-normal.woff2") format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD }
+/* Fallback con metriche allineate (Arial ridimensionato): riduce lo spostamento
+   del layout nei pochi ms prima che arrivi il font vero. Non cambia l'aspetto finale. */
+@font-face { font-family:"Bebas Neue Fallback"; src:local("Arial"),local("Liberation Sans"),local("Helvetica"); size-adjust:57.16%; ascent-override:157.46%; descent-override:52.49%; line-gap-override:0% }
+@font-face { font-family:"Anton Fallback"; src:local("Arial"),local("Liberation Sans"),local("Helvetica"); size-adjust:69.4%; ascent-override:169.5%; descent-override:47.42%; line-gap-override:0% }
+@font-face { font-family:"Barlow Fallback"; src:local("Arial"),local("Liberation Sans"),local("Helvetica"); size-adjust:96.88%; ascent-override:103.22%; descent-override:20.64%; line-gap-override:0% }
+
 /* Sezione testimonianze nascosta temporaneamente finché i video non sono pronti */
 .is-hidden-temporary { display:none!important }
 
@@ -602,8 +617,8 @@ body.capacity-lightbox-open { overflow:hidden }
   --line:#D8D5CE; --mid:#4A4845; --muted:#8A8880;
   --site-gutter:clamp(4rem, 5vw, 7rem);
   /* Cambia in 'Halenoir' quando hai il file */
-  --display-font: "Bebas Neue", sans-serif;
-  --body-font: "Barlow", sans-serif;
+  --display-font: "Bebas Neue","Bebas Neue Fallback",sans-serif;
+  --body-font: "Barlow","Barlow Fallback",sans-serif;
   --cta-radius: 999px;
 }
 *,*::before,*::after { margin:0; padding:0; box-sizing:border-box }
@@ -618,7 +633,7 @@ nav.header--light .nav-links a { color:rgba(0,0,0,.5) }
 nav.header--light .nav-links a:hover { color:var(--red) }
 nav.header--light .nav-cta { color:#fff!important }
 nav.header--light .nav-logo-img { filter:brightness(0) }
-.nav-logo { font-family:"Bebas Neue",sans-serif; font-size:1.15rem; letter-spacing:.22em; color:#fff; text-decoration:none }
+.nav-logo { font-family:"Bebas Neue","Bebas Neue Fallback",sans-serif; font-size:1.15rem; letter-spacing:.22em; color:#fff; text-decoration:none }
 .nav-logo em { color:var(--red); font-style:normal }
 .nav-brand,
 .logo,
@@ -778,7 +793,7 @@ nav.header--light .nav-logo-img { filter:brightness(0) }
 #strip { display:flex; align-items:stretch; border-top:1px solid #111; border-bottom:1px solid #111 }
 .si { flex:1; padding:1.5rem 2rem; border-right:1px solid #111 }
 .si:last-child { border-right:none }
-.sn { font-family:"Bebas Neue",sans-serif; font-size:2.2rem; color:var(--red); display:block; line-height:1 }
+.sn { font-family:"Bebas Neue","Bebas Neue Fallback",sans-serif; font-size:2.2rem; color:var(--red); display:block; line-height:1 }
 .sl2 { font:300 .65rem/1.5 var(--body-font); letter-spacing:.12em; text-transform:uppercase; color:#333; margin-top:.3rem }
 #why {
   padding:clamp(5rem,8vw,9rem) var(--site-gutter);
@@ -1043,7 +1058,7 @@ nav.header--light .nav-logo-img { filter:brightness(0) }
   position:absolute;
   right:1rem;
   bottom:-.25rem;
-  font-family:"Bebas Neue",sans-serif;
+  font-family:"Bebas Neue","Bebas Neue Fallback",sans-serif;
   font-size:8rem;
   line-height:.8;
   color:rgba(255,255,255,.055);
@@ -1146,11 +1161,11 @@ canvas.eq-canvas { position:absolute; inset:0; width:100%; height:100% }
 .eq-ov { position:absolute; inset:0; z-index:2; background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.52) 42%,rgba(0,0,0,.08) 72%,rgba(0,0,0,.32) 100%); pointer-events:none }
 .eq-pa { position:absolute; z-index:3; bottom:clamp(2rem,6vh,4rem); left:clamp(1.4rem,4vw,4.5rem); will-change:opacity,transform; max-width:52rem }
 .eq-nl { font:600 .65rem/1 var(--body-font); letter-spacing:.28em; text-transform:uppercase; color:var(--red); margin-bottom:1rem; display:block }
-.eq-bt { font-family:"Bebas Neue",sans-serif; font-size:clamp(5rem,11vw,14rem); line-height:.82; color:#fff; text-shadow:0 4px 30px rgba(0,0,0,.9) }
+.eq-bt { font-family:"Bebas Neue","Bebas Neue Fallback",sans-serif; font-size:clamp(5rem,11vw,14rem); line-height:.82; color:#fff; text-shadow:0 4px 30px rgba(0,0,0,.9) }
 .eq-bt em { color:var(--red); font-style:normal }
 .eq-pb,.eq-pc { position:absolute; z-index:3; bottom:clamp(2rem,6vh,4rem); left:clamp(1.4rem,4vw,4.5rem); opacity:0; transform:translateY(24px); will-change:opacity,transform; max-width:min(620px,48vw) }
 .pl { font:600 .62rem/1 var(--body-font); letter-spacing:.28em; text-transform:uppercase; color:var(--red); margin-bottom:1rem; display:block }
-.ptt { font-family:"Bebas Neue",sans-serif; font-size:clamp(3rem,6vw,7rem); line-height:.84; color:#fff; margin-bottom:1.4rem; text-shadow:0 2px 20px rgba(0,0,0,.8) }
+.ptt { font-family:"Bebas Neue","Bebas Neue Fallback",sans-serif; font-size:clamp(3rem,6vw,7rem); line-height:.84; color:#fff; margin-bottom:1.4rem; text-shadow:0 2px 20px rgba(0,0,0,.8) }
 .mg { display:flex; gap:.8rem; flex-wrap:wrap; margin-top:.5rem }
 .mi { display:flex; flex-direction:column; gap:.25rem; padding:.8rem 1.2rem; background:rgba(0,0,0,.55); border-left:2px solid var(--red) }
 .mn { font:600 .85rem/1 var(--body-font); text-transform:uppercase; color:#fff; letter-spacing:.08em }
@@ -1245,7 +1260,7 @@ canvas.eq-canvas { position:absolute; inset:0; width:100%; height:100% }
   border-color:color-mix(in srgb,var(--color-lime) 48%,transparent);
   background:linear-gradient(145deg,rgba(0,0,0,.86),color-mix(in srgb,var(--color-lime) 8%,transparent));
 }
-.hsn { font-family:"Bebas Neue",sans-serif; font-size:clamp(3.8rem,5.5vw,6.8rem); color:var(--color-lime); line-height:.82; display:block }
+.hsn { font-family:"Bebas Neue","Bebas Neue Fallback",sans-serif; font-size:clamp(3.8rem,5.5vw,6.8rem); color:var(--color-lime); line-height:.82; display:block }
 .hsl { font:400 .9rem/1.55 var(--body-font); color:rgba(255,255,255,.85); margin-top:1.2rem }
 /* ── HYROX SECTION UPGRADES ── */
 .hs-1 { margin-bottom:1.2rem!important }
@@ -1312,7 +1327,7 @@ canvas.eq-canvas { position:absolute; inset:0; width:100%; height:100% }
   margin-bottom:2.8rem;
 }
 .hws-title {
-  font-family:"Bebas Neue",sans-serif;
+  font-family:"Bebas Neue","Bebas Neue Fallback",sans-serif;
   font-size:clamp(3.2rem,6.5vw,7.5rem);
   line-height:.86;
   color:#fff;
@@ -1366,7 +1381,7 @@ canvas.eq-canvas { position:absolute; inset:0; width:100%; height:100% }
   margin-bottom:.85rem;
 }
 .hws-name {
-  font-family:"Bebas Neue",sans-serif;
+  font-family:"Bebas Neue","Bebas Neue Fallback",sans-serif;
   font-size:clamp(1.6rem,2.2vw,2.4rem);
   line-height:.9;
   color:#fff;
@@ -1466,7 +1481,7 @@ canvas.eq-canvas { position:absolute; inset:0; width:100%; height:100% }
   color:#111;
   background:var(--bg);
   border:1px solid rgba(17,17,17,.18);
-  font-family:"Anton",sans-serif;
+  font-family:"Anton","Anton Fallback",sans-serif;
   font-size:clamp(2.75rem,4vw,4.25rem);
   line-height:1;
 }
@@ -2015,7 +2030,7 @@ canvas.eq-canvas { position:absolute; inset:0; width:100%; height:100% }
   padding:0 5vw;
 }
 .att-hero-h {
-  font-family:"Bebas Neue",sans-serif;
+  font-family:"Bebas Neue","Bebas Neue Fallback",sans-serif;
   font-size:clamp(5rem,13vw,16rem);
   line-height:.82;
   color:#fff;
@@ -4558,7 +4573,7 @@ body.hyrox-page .site-footer__cta .btn:hover {
 /* Campaign heading scale - final typography authority */
 .home-page .home-hero-title,
 .home-page .home-hero-title * {
-  font-family:"Anton",sans-serif;
+  font-family:"Anton","Anton Fallback",sans-serif;
   font-size:clamp(4rem,7vw,7.375rem);
   line-height:.9;
   font-weight:400;
@@ -4573,7 +4588,7 @@ body.hyrox-page .site-footer__cta .btn:hover {
 .home-page #hyrox .home-section-title *,
 .cf-page #testi .home-section-title,
 .cf-page #testi .home-section-title * {
-  font-family:"Anton",sans-serif;
+  font-family:"Anton","Anton Fallback",sans-serif;
   font-size:clamp(3rem,5vw,5.25rem);
   line-height:.92;
   font-weight:400;
@@ -4585,7 +4600,7 @@ body.hyrox-page .site-footer__cta .btn:hover {
 .home-page .home-card-title,
 .home-page .home-card-title *,
 .home-page .exercise-main-card .exercise-card .home-card-title {
-  font-family:"Anton",sans-serif;
+  font-family:"Anton","Anton Fallback",sans-serif;
   font-size:clamp(1.75rem,3vw,2.875rem);
   line-height:.95;
   font-weight:400;
@@ -4597,7 +4612,7 @@ body.hyrox-page .site-footer__cta .btn:hover {
 
 .hyrox-page .hxp-hero-h,
 .hyrox-page .hxp-hero-h * {
-  font-family:"Anton",sans-serif;
+  font-family:"Anton","Anton Fallback",sans-serif;
   font-size:clamp(4rem,7vw,7.375rem);
   line-height:.9;
   font-weight:400;
@@ -4612,7 +4627,7 @@ body.hyrox-page .site-footer__cta .btn:hover {
 .hyrox-page .hxp-h-xl *,
 .hyrox-page .hxp-cta-h,
 .hyrox-page .hxp-cta-h * {
-  font-family:"Anton",sans-serif;
+  font-family:"Anton","Anton Fallback",sans-serif;
   font-size:clamp(3rem,5vw,5.25rem);
   line-height:.92;
   font-weight:400;
@@ -4624,7 +4639,7 @@ body.hyrox-page .site-footer__cta .btn:hover {
 .hyrox-page .hxp-card-h,
 .hyrox-page #hx-how .hxp-card-h,
 .hyrox-page .hxp-who-card h4 {
-  font-family:"Anton",sans-serif;
+  font-family:"Anton","Anton Fallback",sans-serif;
   font-size:clamp(1.75rem,3vw,2.875rem);
   line-height:.95;
   font-weight:400;
@@ -4636,7 +4651,7 @@ body.hyrox-page .site-footer__cta .btn:hover {
 
 .cf-page .cf-hero h1,
 .cf-page .cf-hero h1 * {
-  font-family:"Anton",sans-serif;
+  font-family:"Anton","Anton Fallback",sans-serif;
   font-size:clamp(4rem,7vw,7.375rem);
   line-height:.9;
   font-weight:400;
@@ -4651,7 +4666,7 @@ body.hyrox-page .site-footer__cta .btn:hover {
 .cf-page .cf-photo-intro h2 *,
 .cf-page .cf-final h2,
 .cf-page .cf-final h2 * {
-  font-family:"Anton",sans-serif;
+  font-family:"Anton","Anton Fallback",sans-serif;
   font-size:clamp(3rem,5vw,5.25rem);
   line-height:.92;
   font-weight:400;
@@ -5001,7 +5016,7 @@ body.hyrox-page .site-footer__cta .btn:hover {
 .cf-page .cf-timeline h3,
 .cf-page .cf-profile-grid h3,
 .cf-page .cf-testimonial h3 {
-  font-family:"Anton",sans-serif;
+  font-family:"Anton","Anton Fallback",sans-serif;
   font-size:clamp(1.75rem,3vw,2.875rem);
   line-height:.95;
   font-weight:400;
@@ -5403,7 +5418,7 @@ nav#nav.header--light .nav-toggle span,
 .schedule-eyebrow { display:block; margin-bottom:1.4rem; color:var(--red); font:700 .72rem/1 var(--body-font); letter-spacing:.16em; text-transform:uppercase }
 .schedule-hero h1 {
   color:#111;
-  font-family:"Anton",sans-serif;
+  font-family:"Anton","Anton Fallback",sans-serif;
   font-size:clamp(4.5rem,9vw,9rem);
   line-height:.9;
   font-weight:400;
@@ -5469,7 +5484,7 @@ nav#nav.header--light .nav-toggle span,
 .pricing-eyebrow { display:block; margin-bottom:1.25rem; color:var(--red); font:700 .72rem/1 var(--body-font); letter-spacing:.16em; text-transform:uppercase }
 .pricing-hero h1 {
   color:#111;
-  font-family:"Anton",sans-serif;
+  font-family:"Anton","Anton Fallback",sans-serif;
   font-size:clamp(4.5rem,9vw,9rem);
   line-height:.9;
   font-weight:400;
