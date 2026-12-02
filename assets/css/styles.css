@@ -2651,6 +2651,9 @@ body.booking-dialog-open { overflow:hidden }
   padding:.7rem 1.2rem;
   max-width:42ch;
 }
+/* Senza questa regola display:inline-block annulla l'attributo hidden
+   e il box WhatsApp compare anche quando il JS lo nasconde. */
+.booking-success-wa[hidden] { display:none }
 .booking-success-wa-link {
   color:var(--color-lime);
   text-decoration:none;
