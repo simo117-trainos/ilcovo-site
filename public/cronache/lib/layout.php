@@ -121,7 +121,7 @@ function cronache_foot(): void
   <address class="site-nap">IL COVO CrossFit Ivrea · Corso Vercelli 332/E, Ivrea (TO) · <a href="tel:+393517585721">+39 351 758 5721</a> · <a href="mailto:info@ilcovocrossfitivrea.com">info@ilcovocrossfitivrea.com</a></address>
 </div>
 <script src="assets/js/header.js?v=20261202f2" defer></script>
-<script src="assets/js/footer.js?v=20261202f2" defer></script>
+<script src="assets/js/footer.js?v=20261202a1" defer></script>
 <script src="cronache/assets/cronache.js?v=1" defer></script>
 </body>
 </html>
