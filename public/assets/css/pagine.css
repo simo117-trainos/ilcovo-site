@@ -39,3 +39,17 @@
   .pg-card .hm-step__title { margin-top:4px; padding-top:0 }
   .pg-intro { font-size:16px }
 }
+
+/* Carosello: schede foto tutte uguali che scorrono in continuo (cf-carousel.js, GSAP).
+   Senza JS o con "riduci movimento": scorrimento orizzontale a mano. */
+.pg-carousel .hm-section__head { margin-bottom:36px }
+.pg-carousel__viewport { overflow-x:auto; overflow-y:hidden; scrollbar-width:none; padding-inline:var(--hm-gutter) }
+.pg-carousel__viewport::-webkit-scrollbar { display:none }
+.pg-carousel__viewport:focus-visible { outline:2px solid var(--hm-red); outline-offset:4px }
+.pg-carousel__viewport.is-auto { overflow:hidden }
+.pg-carousel__track { list-style:none; margin:0; padding:0; display:flex; gap:16px; width:max-content; will-change:transform }
+.pg-carousel__item { flex:0 0 clamp(300px,24vw,440px); height:clamp(420px,30vw,560px) }
+@media (max-width:767px){
+  .pg-carousel__item { flex-basis:78vw; height:440px }
+  .pg-carousel__track { gap:12px }
+}

@@ -94,25 +94,30 @@ const livelli = [
     </div>
   </section>
 
-  <section class="hm-section pg-block" aria-labelledby="cf-metodo">
-    <div class="hm-section__head hm-reveal">
-      <h2 class="hm-h2" id="cf-metodo">Ogni giorno cambia il workout. <br class="hm-br-desktop"><span class="hm-accent">Il metodo resta.</span></h2>
+  <section id="programma-crossfit" class="pg-carousel pg-block" aria-labelledby="cf-metodo" data-carosello>
+    <div class="hm-section">
+      <div class="hm-section__head hm-reveal">
+        <h2 class="hm-h2" id="cf-metodo">Ogni giorno cambia il workout. <br class="hm-br-desktop"><span class="hm-accent">Il metodo resta.</span></h2>
+        <p class="pg-intro">Ogni allenamento ha uno scopo preciso dentro un percorso costruito per farti migliorare.</p>
+      </div>
     </div>
-    <ul class="pg-photos">
-      {metodo.map((m, i) => (
-        <li class={`hm-card hm-card--photo pg-photo hm-reveal hm-reveal--d${i % 3}`}>
-          <img src={m.src} srcset={m.srcset || undefined} sizes={m.srcset ? '(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 600px' : undefined}
-            width={m.w} height={m.h} alt={m.alt} loading="lazy" decoding="async">
-          <span class="hm-card__body">
-            <span class="hm-card__text">
-              <span class="pg-num">{m.n}</span>
-              <span class="pg-photo__title">{m.titolo}</span>
-              <span class="hm-card__desc">{m.testo}</span>
+    <div class="pg-carousel__viewport" role="region" aria-label="Il programma CrossFit" tabindex="0" data-carosello-viewport>
+      <ul class="pg-carousel__track" data-carosello-track>
+        {metodo.map((m) => (
+          <li class="hm-card hm-card--photo pg-photo pg-carousel__item" data-carosello-item>
+            <img src={m.src} srcset={m.srcset || undefined} sizes={m.srcset ? '(max-width: 767px) 80vw, 440px' : undefined}
+              width={m.w} height={m.h} alt={m.alt} loading="lazy" decoding="async">
+            <span class="hm-card__body">
+              <span class="hm-card__text">
+                <span class="pg-num">{m.n}</span>
+                <span class="pg-photo__title">{m.titolo}</span>
+                <span class="hm-card__desc">{m.testo}</span>
+              </span>
             </span>
-          </span>
-        </li>
-      ))}
-    </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
   </section>
 
   <section class="pg-band" aria-labelledby="cf-classe">
@@ -159,4 +164,6 @@ const livelli = [
 <HomeStickyBar href={PRENOTA} />
 <script slot="after-footer" src={`/assets/js/home.js?v=${V_HOME}`} defer is:inline></script>
 <script slot="after-footer" src={`/assets/js/hero-video.js?v=${V}`} defer is:inline></script>
+<script slot="after-footer" src="/assets/vendor/gsap-3.12.5/gsap.min.js" defer is:inline></script>
+<script slot="after-footer" src={`/assets/js/cf-carousel.js?v=${V_HOME}`} defer is:inline></script>
 </BaseLayout>
