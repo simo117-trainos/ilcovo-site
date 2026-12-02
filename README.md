@@ -3,6 +3,12 @@
 Sito statico generato con [Astro](https://astro.build). Il sito pubblicato è l'output della build
 (`dist/`), non il contenuto di questo ramo.
 
+## Rami (importante)
+- **`sorgente`** — i sorgenti Astro. **Si lavora qui** (o su rami creati da qui).
+- **`main`** — SOLO il sito già generato, che Hostinger pubblica in `public_html`. Lo aggiorna GitHub
+  Actions: **non fare commit a mano su `main`** e non unirci `sorgente`.
+- **`pre-astro`** — il sito statico com'era prima della migrazione (commit `81045e9`), per emergenze.
+
 ## Struttura
 - `src/pages/` — una pagina `.astro` per ogni pagina del sito (`prezzi.astro` → `/prezzi`).
 - `src/layouts/BaseLayout.astro` — struttura comune: `<head>`, skip link, testata, footer, script comuni.
@@ -33,14 +39,17 @@ python3 dev/shots.py http://127.0.0.1:8080          # screenshot ed errori conso
 ```
 
 ## Pubblicazione (automatica)
-A ogni push su `main` il workflow `.github/workflows/deploy.yml` esegue `npm ci` + `npm run build`
-e pubblica il contenuto di `dist/` sul ramo **`deploy`**. Hostinger (hPanel → Siti web → Avanzate → Git)
-pubblica il ramo `deploy` in `public_html`. Si può avviare anche a mano da GitHub:
-Actions → "Deploy sito" → Run workflow.
+A ogni push su `sorgente` il workflow `.github/workflows/deploy.yml` esegue `npm ci` + `npm run build`
+e pubblica il contenuto di `dist/` sul ramo **`main`** (un commit nuovo sopra al precedente).
+Hostinger (hPanel → Siti web → Git, integrazione GitHub con distribuzione automatica) pubblica `main`
+in `public_html`. Si può avviare anche a mano da GitHub: Actions → "Deploy sito" → Run workflow
+(scegliendo il ramo `sorgente`).
+
+Perché così: l'integrazione GitHub di Hostinger non permette di cambiare il ramo pubblicato, quindi
+il ramo pubblicato resta `main` e contiene solo il sito generato.
 
 ## Tornare indietro
-- **Una modifica sbagliata**: `git revert` del commit su `main` e push; il sito si ripubblica da solo.
-- **Tornare al sito di prima della migrazione**: in hPanel → Git rimettere come ramo di deploy il ramo
-  con il sito statico di prima (`pre-astro`, creato dal commit `81045e9` con
-  `git push origin 81045e9:refs/heads/pre-astro`) e avviare il deploy. Dopo il merge di Astro, `main`
-  contiene i sorgenti: **non** va più usato come ramo di deploy.
+- **Una modifica sbagliata**: `git revert` del commit su `sorgente` e push; il sito si ripubblica da solo.
+- **Tornare al sito di prima della migrazione**: pubblicare su `main` il contenuto di `pre-astro`
+  (commit nuovo sopra `main` con l'albero di `pre-astro`, poi push) e disattivare il workflow; oppure
+  ripristinare un backup da hPanel → File → Backup.

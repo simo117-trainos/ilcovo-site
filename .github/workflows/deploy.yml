@@ -1,17 +1,17 @@
-# Build del sito Astro e pubblicazione dell'output (dist/) sul ramo `deploy`.
-# Hostinger (hPanel -> Git) pubblica il ramo `deploy` in public_html: quel ramo contiene
-# SOLO i file del sito pronti (HTML, assets, .htaccess, cronache/...), mai i sorgenti.
+# Build del sito Astro e pubblicazione dell'output (dist/) sul ramo `main`.
+# I SORGENTI stanno nel ramo `sorgente` (si lavora lì). Hostinger (hPanel -> Git, integrazione
+# GitHub) pubblica il ramo `main` in public_html: `main` contiene SOLO il sito pronto
+# (HTML, assets, .htaccess, cronache/...), mai i sorgenti. Non fare commit a mano su main.
 #
-# - Automatico a ogni push su main.
-# - Manuale: Actions -> "Deploy sito" -> Run workflow (solo dal ramo main: gli altri rami vengono ignorati).
+# - Automatico a ogni push su `sorgente`.
+# - Manuale: Actions -> "Deploy sito" -> Run workflow (solo dal ramo sorgente).
 #
-# Il ramo deploy riceve un commit nuovo sopra al precedente (storia lineare, solo avanti):
-# così il "git pull" di Hostinger è sempre un fast-forward e il push invia solo i file cambiati.
+# `main` riceve un commit nuovo sopra al precedente (storia lineare, solo avanti).
 name: Deploy sito
 
 on:
   push:
-    branches: [main]
+    branches: [sorgente]
   workflow_dispatch:
 
 permissions:
@@ -23,8 +23,8 @@ concurrency:
 
 jobs:
   build-deploy:
-    # Pubblica in produzione SOLO da main (anche quando avviato a mano).
-    if: github.ref == 'refs/heads/main'
+    # Pubblica in produzione SOLO dal ramo sorgente (anche quando avviato a mano).
+    if: github.ref == 'refs/heads/sorgente'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -49,7 +49,7 @@ jobs:
           test ! -e dist/dev
           echo "File in dist/: $(find dist -type f | wc -l)"
 
-      - name: Pubblica dist/ sul ramo deploy
+      - name: Pubblica dist/ sul ramo main
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -61,10 +61,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add origin "$REMOTE"
-          git symbolic-ref HEAD refs/heads/deploy
+          git symbolic-ref HEAD refs/heads/main
           # Se il ramo esiste già, il nuovo commit va sopra all'ultimo (senza scaricare i file nel disco)
-          if git ls-remote --exit-code --heads origin deploy >/dev/null; then
-            git fetch -q --depth=1 origin deploy
+          if git ls-remote --exit-code --heads origin main >/dev/null; then
+            git fetch -q --depth=1 origin main
             git reset -q --soft FETCH_HEAD
           fi
           # Indice = esattamente il contenuto di dist/ (compresi .htaccess e altri file nascosti;
@@ -75,5 +75,5 @@ jobs:
             exit 0
           fi
           git commit -q -m "Deploy ${GITHUB_SHA::7} (${GITHUB_REF_NAME})" -m "Build di ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}"
-          git push origin deploy
-          echo "Pubblicato: $(git rev-parse --short HEAD) sul ramo deploy"
+          git push origin main
+          echo "Pubblicato: $(git rev-parse --short HEAD) sul ramo main"
