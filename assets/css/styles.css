@@ -624,9 +624,13 @@ main[tabindex="-1"]:focus { outline:none }
 :where(a,button,summary,input,select,textarea,video,[tabindex]:not([tabindex="-1"])):focus-visible {
   outline:3px solid #C6FF00; outline-offset:3px;
 }
-:where(nav.header--light,.legal-main,.pricing-page main,.schedule-page main,.booking-hero,.cronache-page main,.capabilities-head,#capabilities,#disciplines) :where(a,button,summary,input,select,textarea,[tabindex]:not([tabindex="-1"])):focus-visible {
+:where(nav.header--light,nav.cf-nav--light,.legal-main,.pricing-page main,.schedule-page main,.booking-hero,.booking-choice,.cronache-page main,#disciplines) :where(a,button,summary,input,select,textarea,[tabindex]:not([tabindex="-1"])):focus-visible {
   outline-color:#000;
 }
+/* Sezioni scure dentro pagine chiare: di nuovo lime */
+:where(.schedule-cta,.cr-cta) :where(a,button,[tabindex]:not([tabindex="-1"])):focus-visible { outline-color:#C6FF00 }
+/* HYROX "Prepari la tua gara": fondo chiaro da 768px in su, scuro sotto */
+@media (min-width:768px) { :where(#hx-training) :where(a,button):focus-visible { outline-color:#000 } }
 /* Menu mobile: pannello nero con scroll interno, l'anello va dentro la voce per non essere tagliato */
 @media (max-width:899px) {
   nav#nav .nav-links a:focus-visible { outline:3px solid #C6FF00; outline-offset:-3px }
@@ -2213,7 +2217,7 @@ canvas.eq-canvas { position:absolute; inset:0; width:100%; height:100% }
 .booking-card--dropin { border-color:var(--red) }
 .booking-card:hover { transform:translateY(-3px) }
 .booking-card:focus-visible {
-  outline:3px solid #D7FF00;
+  outline:3px solid #111; /* era #D7FF00: sul fondo chiaro della pagina era quasi invisibile (1,4:1) */
   outline-offset:4px;
 }
 .booking-card.is-active {
