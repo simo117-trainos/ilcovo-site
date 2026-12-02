@@ -277,6 +277,29 @@ const capacityGalleryImages = Array.from(
   (_, index) => `assets/img/capacita-gallery/${String(index + 1).padStart(2, '0')}.webp`
 );
 
+// Testi alternativi delle 19 foto (stesso ordine dei file 01-19.webp)
+const capacityGalleryAlts = [
+  'Atleta in squat con il bilanciere sulle spalle davanti al rig',
+  'Atleta salta oltre il bilanciere durante un workout',
+  'Atleta in verticale a testa in giù contro il muro',
+  'Atleta si allena agli anelli',
+  'Atleta esegue uno swing con il kettlebell',
+  'Atleta solleva il bilanciere da terra in uno stacco',
+  'Atleta porta il manubrio sopra la testa con un braccio',
+  'Atlete appese alla sbarra durante un workout',
+  'Atleta sorridente al vogatore',
+  'Atleta in verticale sulle mani',
+  'Due atleti con la maglia IL COVO sulle air bike',
+  'Atleta di spalle con la cintura da sollevamento, pronto allo stacco',
+  'Atlete in plank con il manubrio durante una classe',
+  'Classe al box jump sui box di legno, con il coach che segue',
+  'Atleta appeso alla sbarra pronto per le trazioni',
+  'Atleta solleva il bilanciere all\'altezza delle spalle',
+  'Atleta con il bilanciere in mano dopo una tirata',
+  'Atleta sale sul box di legno durante un workout',
+  'Atleta salta durante un burpee tra i bilancieri'
+];
+
 const capacityGallery = document.querySelector('[data-capacity-gallery]');
 if (capacityGallery && !capacityGallery.dataset.initialized) {
   capacityGallery.dataset.initialized = 'true';
@@ -291,7 +314,7 @@ if (capacityGallery && !capacityGallery.dataset.initialized) {
     item.className = className;
 
     const image = document.createElement('img');
-    image.alt = '';
+    image.alt = capacityGalleryAlts[index] || 'Allenamento al COVO CrossFit Ivrea';
     image.decoding = 'async';
     if (lazy) image.loading = 'lazy';
     image.addEventListener('error', () => image.remove());
