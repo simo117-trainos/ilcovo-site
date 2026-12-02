@@ -17,6 +17,30 @@ function redirect(string $to, int $code): never {
     exit;
 }
 
+/**
+ * Come .htaccess (mod_deflate + Cache-Control): file di testo compressi in gzip
+ * se il browser lo accetta. Disattivabile con DEV_NO_GZIP=1 per misure "senza compressione".
+ */
+function serve_text(string $file, string $type): never {
+    $body = file_get_contents($file);
+    header('Content-Type: ' . $type);
+    header('Vary: Accept-Encoding');
+    $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+    header('Cache-Control: ' . (in_array($ext, ['css', 'js'], true) ? 'public, max-age=31536000, immutable' : 'no-cache'));
+    if (!getenv('DEV_NO_GZIP') && str_contains($_SERVER['HTTP_ACCEPT_ENCODING'] ?? '', 'gzip')) {
+        header('Content-Encoding: gzip');
+        $body = gzencode($body, 6);
+    }
+    header('Content-Length: ' . strlen($body));
+    echo $body;
+    exit;
+}
+const TEXT_TYPES = [
+    'css' => 'text/css; charset=UTF-8', 'js' => 'application/javascript; charset=UTF-8',
+    'html' => 'text/html; charset=UTF-8', 'svg' => 'image/svg+xml', 'json' => 'application/json',
+    'xml' => 'application/xml', 'txt' => 'text/plain; charset=UTF-8',
+];
+
 // Cartelle mai accessibili dal web (come .htaccess)
 if (preg_match('#^/(dev|\.claude|\.git)(/|$)#', $uri)) {
     http_response_code(403); exit('Forbidden');
@@ -58,13 +82,15 @@ if (preg_match('#^/cronache(/.*)?$#', $uri, $m)) {
 }
 
 $path = $root . $uri;
-if ($uri === '/' ) { readfile("$root/index.html"); exit; }
-if (is_file($path)) { return false; }
+if ($uri === '/' ) { serve_text("$root/index.html", TEXT_TYPES['html']); }
+if (is_file($path)) {
+    $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+    if (isset(TEXT_TYPES[$ext])) { serve_text($path, TEXT_TYPES[$ext]); }
+    return false;
+}
 // URL pulito -> file .html (solo primo livello, come in produzione)
 if (preg_match('#^/([^/]+)$#', $uri, $m) && is_file("$root/{$m[1]}.html")) {
-    header('Content-Type: text/html; charset=UTF-8');
-    readfile("$root/{$m[1]}.html");
-    exit;
+    serve_text("$root/{$m[1]}.html", TEXT_TYPES['html']);
 }
 http_response_code(404);
 echo '404 Not Found';
