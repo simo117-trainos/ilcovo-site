@@ -31,15 +31,15 @@ const credenziali = [
         <a href="/prenota-prova" class="hm-btn hm-btn--primary" data-hero-cta>Prenota la Start Experience · 20 €</a>
         <a href="/orari" class="hm-btn hm-btn--ghost">Guarda gli orari</a>
       </div>
+      <ul class="hm-hero__trust" aria-label="Affiliazioni ufficiali">
+        {credenziali.map((c) => (
+          <li class="hm-cred">
+            <svg class="hm-cred__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="hm-cred__text"><strong>{c.titolo}</strong><span>{c.sotto}</span></span>
+          </li>
+        ))}
+        <li class="hm-pill">20 € recuperabili</li>
+      </ul>
     </div>
-    <ul class="hm-hero__trust" aria-label="Affiliazioni ufficiali">
-      {credenziali.map((c) => (
-        <li class="hm-cred">
-          <svg class="hm-cred__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#0A0A0A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="hm-cred__text"><strong>{c.titolo}</strong><span>{c.sotto}</span></span>
-        </li>
-      ))}
-      <li class="hm-pill">20 € recuperabili</li>
-    </ul>
   </div>
 </section>
