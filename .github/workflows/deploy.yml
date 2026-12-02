@@ -3,7 +3,7 @@
 # SOLO i file del sito pronti (HTML, assets, .htaccess, cronache/...), mai i sorgenti.
 #
 # - Automatico a ogni push su main.
-# - Manuale: Actions -> "Deploy sito" -> Run workflow (si può scegliere il ramo da pubblicare).
+# - Manuale: Actions -> "Deploy sito" -> Run workflow (solo dal ramo main: gli altri rami vengono ignorati).
 #
 # Il ramo deploy riceve un commit nuovo sopra al precedente (storia lineare, solo avanti):
 # così il "git pull" di Hostinger è sempre un fast-forward e il push invia solo i file cambiati.
@@ -23,13 +23,15 @@ concurrency:
 
 jobs:
   build-deploy:
+    # Pubblica in produzione SOLO da main (anche quando avviato a mano).
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: '22.23'
           cache: npm
 
       - name: Installa dipendenze
