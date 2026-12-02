@@ -403,10 +403,14 @@
 
 <script>
 // Cursor
+// (#cur e #cur-r oggi non esistono in pagina: senza questo controllo lo script
+// si fermava qui e updateNav() non partiva più.)
 const C = document.getElementById('cur'), R = document.getElementById('cur-r');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; C.style.left=mx+'px'; C.style.top=my+'px'; });
-(function tick(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;R.style.left=rx+'px';R.style.top=ry+'px';requestAnimationFrame(tick);})();
+if (C && R) {
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; C.style.left=mx+'px'; C.style.top=my+'px'; });
+  (function tick(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;R.style.left=rx+'px';R.style.top=ry+'px';requestAnimationFrame(tick);})();
+}
 // Nav scroll + light theme
 const navEl = document.getElementById('nav');
 function updateNav(){const st=window.scrollY||document.documentElement.scrollTop;navEl.classList.toggle('solid',st>60);navEl.classList.toggle('header--light',st>5);}
