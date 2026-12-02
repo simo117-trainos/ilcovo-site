@@ -273,7 +273,10 @@ const capacityGalleryImages = Array.from(
 );
 
 const capacityGallery = document.querySelector('[data-capacity-gallery]');
-if (capacityGallery && !capacityGallery.dataset.initialized) {
+/* La galleria si costruisce solo quando sta per entrare nello schermo: all'avvio
+   niente DOM, niente immagini e niente lavoro in più per la pagina. */
+const initCapacityGallery = () => {
+  if (!capacityGallery || capacityGallery.dataset.initialized) return;
   capacityGallery.dataset.initialized = 'true';
   const capacityGalleryCount = capacityGalleryImages.length;
   const viewport = document.createElement('div');
@@ -514,4 +517,16 @@ if (capacityGallery && !capacityGallery.dataset.initialized) {
     resizeTimer = setTimeout(measureGallery, 180);
   });
   reducedMotion.addEventListener('change', pauseForInteraction);
+};
+if (capacityGallery) {
+  if ('IntersectionObserver' in window) {
+    const galleryInitObserver = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      galleryInitObserver.disconnect();
+      initCapacityGallery();
+    }, { rootMargin:'1200px 0px' });
+    galleryInitObserver.observe(capacityGallery);
+  } else {
+    initCapacityGallery();
+  }
 }

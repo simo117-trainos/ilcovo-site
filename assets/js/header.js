@@ -180,4 +180,23 @@
 
   setupTestimonialPreviews();
   if (testimonialMq.addEventListener) testimonialMq.addEventListener("change", setupTestimonialPreviews);
+
+  // Poster dei video testimonianza (data-poster): caricati solo quando il video
+  // si avvicina allo schermo, così non rubano banda all'inizio della pagina.
+  const lazyPosterVideos = document.querySelectorAll("video[data-poster]");
+  const applyPoster = video => {
+    if (!video.getAttribute("poster")) video.setAttribute("poster", video.dataset.poster);
+  };
+  if (lazyPosterVideos.length && "IntersectionObserver" in window) {
+    const posterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        applyPoster(entry.target);
+        posterObserver.unobserve(entry.target);
+      });
+    }, { rootMargin:"800px 0px" });
+    lazyPosterVideos.forEach(video => posterObserver.observe(video));
+  } else {
+    lazyPosterVideos.forEach(applyPoster);
+  }
 })();

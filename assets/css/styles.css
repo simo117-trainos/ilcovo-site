@@ -673,6 +673,11 @@ nav.header--light .nav-logo-img { filter:brightness(0) }
      I browser senza image-set() con type() ignorano questa riga e usano il JPG sopra. */
   background-image:image-set(url("../img/home-hero.avif") type("image/avif"), url("../img/home-hero.webp") type("image/webp"), url("../img/home-capacita-bg.JPG") type("image/jpeg"));
 }
+/* Schermi stretti: la stessa foto ritagliata al centro (1060x852). Fino a 767 px
+   l'hero è più stretto di 1,24:1, quindi si vedono esattamente gli stessi pixel. */
+@media (max-width:767px) {
+  #intro { background-image:image-set(url("../img/home-hero-mobile.avif") type("image/avif"), url("../img/home-hero-mobile.webp") type("image/webp"), url("../img/home-capacita-bg.JPG") type("image/jpeg")) }
+}
 
 /* BG video — autoplay, non scroll-driven */
 #bg-video {
