@@ -3130,7 +3130,7 @@ body.booking-dialog-open { overflow:hidden }
   border-color:color-mix(in srgb,var(--color-lime) 42%,transparent);
   background:color-mix(in srgb,var(--color-lime) 8%,transparent);
 }
-.hxp-who-card h4 {
+.hxp-who-card h3 {
   font-family:var(--display-font);
   font-size:clamp(1.8rem,2.5vw,2.75rem);
   line-height:.88; color:var(--color-lime); margin-bottom:.7rem;
@@ -3282,7 +3282,7 @@ body.booking-dialog-open { overflow:hidden }
   border-color:color-mix(in srgb,var(--color-lime) 35%,transparent);
   background:rgba(255,255,255,.05);
 }
-.hxp-who-card h4 {
+.hxp-who-card h3 {
   font-size:clamp(1.5625rem,2vw,2.375rem);
   line-height:.95;
   color:#fff;
@@ -4665,7 +4665,7 @@ body.hyrox-page .site-footer__cta .btn:hover {
 }
 .hyrox-page .hxp-card-h,
 .hyrox-page #hx-how .hxp-card-h,
-.hyrox-page .hxp-who-card h4 {
+.hyrox-page .hxp-who-card h3 {
   font-family:"Anton",sans-serif;
   font-size:clamp(1.75rem,3vw,2.875rem);
   line-height:.95;
@@ -5469,7 +5469,7 @@ nav#nav.header--light .nav-toggle span,
 .schedule-section h2 { margin-bottom:2rem; color:#111; font:400 clamp(3.5rem,6vw,6.5rem)/.85 var(--display-font) }
 .schedule-grid { position:relative; z-index:2; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(.65rem,1vw,1rem); align-items:start; pointer-events:auto }
 .schedule-day { position:relative; z-index:2; min-width:0; border:1px solid #d4d1ca; background:#f7f5f0; pointer-events:auto }
-.schedule-day h3 { padding:1.15rem .9rem; color:#fff; background:#080808; font:400 clamp(1.5rem,2vw,2.25rem)/.9 var(--display-font); text-align:center }
+.schedule-day h2 { margin-bottom:0; padding:1.15rem .9rem; color:#fff; background:#080808; font:400 clamp(1.5rem,2vw,2.25rem)/.9 var(--display-font); text-align:center }
 .schedule-lessons { display:grid; gap:.55rem; padding:.65rem }
 .schedule-class { position:relative; z-index:2; min-height:72px; padding:.75rem; border:1px solid transparent; display:flex; flex-direction:column; justify-content:center; pointer-events:auto; user-select:text }
 .schedule-class time { display:block; margin-bottom:.4rem; font:700 .68rem/1 var(--body-font); letter-spacing:.12em }
@@ -5490,7 +5490,7 @@ nav#nav.header--light .nav-toggle span,
   .schedule-legend { display:grid; grid-template-columns:1fr; gap:.8rem }
   .schedule-section { padding:2.5rem 0 3.5rem }
   .schedule-grid { grid-template-columns:1fr; gap:1rem }
-  .schedule-day h3 { text-align:left; padding:1rem 1.1rem }
+  .schedule-day h2 { text-align:left; padding:1rem 1.1rem }
   .schedule-lessons { gap:.45rem; padding:.55rem }
   .schedule-class { min-height:0; padding:.75rem 1rem; display:grid; grid-template-columns:4.5rem minmax(0,1fr); align-items:center; gap:.75rem }
   .schedule-class time { margin:0 }
@@ -5975,7 +5975,7 @@ nav#nav.header--light .nav-toggle span,
     padding:1.2rem 1.1rem;
     border-radius:16px;
   }
-  body.hyrox-page .hxp-who-card h4 {
+  body.hyrox-page .hxp-who-card h3 {
     font-size:clamp(1.45rem,7vw,2rem);
     margin-bottom:.55rem;
   }
@@ -7133,7 +7133,7 @@ nav#nav.site-header .nav-actions {
     border-radius:16px;
   }
 
-  body.hyrox-page .hxp-who-card h4 {
+  body.hyrox-page .hxp-who-card h3 {
     font-size:clamp(1.65rem,7.5vw,2.25rem);
     line-height:.98;
   }
