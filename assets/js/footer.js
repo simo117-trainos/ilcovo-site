@@ -3,7 +3,7 @@
   if (!mount) return;
 
   // Percorso assoluto: funziona da qualsiasi pagina (anche /cronache/) senza dipendere da <base>.
-  const footerUrl = new URL("/components/footer.html?v=2", window.location.origin);
+  const footerUrl = new URL("/components/footer.html?v=20261202", window.location.origin);
 
   fetch(footerUrl)
     .then(response => {
