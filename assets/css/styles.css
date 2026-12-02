@@ -669,6 +669,9 @@ nav.header--light .nav-logo-img { filter:brightness(0) }
   align-items:flex-end;
   overflow:hidden;
   background:#000 url("../img/home-capacita-bg.JPG") center center / cover no-repeat;
+  /* AVIF 140 KB / WebP 216 KB al posto del JPG da 604 KB (stessa foto 1280 px).
+     I browser senza image-set() con type() ignorano questa riga e usano il JPG sopra. */
+  background-image:image-set(url("../img/home-hero.avif") type("image/avif"), url("../img/home-hero.webp") type("image/webp"), url("../img/home-capacita-bg.JPG") type("image/jpeg"));
 }
 
 /* BG video — autoplay, non scroll-driven */
@@ -698,12 +701,17 @@ nav.header--light .nav-logo-img { filter:brightness(0) }
   display:flex;
   justify-content:center;
 }
+/* Titolo e CTA dell'hero sempre visibili, anche senza JS: l'entrata è solo
+   un'animazione CSS (stessa dissolvenza dal basso di prima, ex GSAP power3.out). */
 .intro-hero-copy {
   max-width:min(1120px,100%);
   margin-inline:auto;
   text-align:center;
-  opacity:0;
-  transform:translateY(24px);
+  animation:introHeroIn .65s .15s cubic-bezier(.215,.61,.355,1) both;
+}
+@keyframes introHeroIn { from { opacity:0; transform:translateY(24px) } to { opacity:1; transform:none } }
+@media (max-width:767px), (prefers-reduced-motion:reduce) {
+  .intro-hero-copy { animation:none }
 }
 .intro-hero-copy h1 {
   max-width:min(100%,18ch);
@@ -1584,7 +1592,7 @@ canvas.eq-canvas { position:absolute; inset:0; width:100%; height:100% }
 .site-footer__brand,
 .footer-brand { position:relative; min-height:360px; max-width:460px; overflow:visible; padding-top:0 }
 /* Lupo in filigrana contenuto nella colonna brand: non passa più sotto la Navigazione. */
-.footer-brand::before { content:""; position:absolute; left:0; top:0; width:100%; height:100%; background-image:url("../img/wolf-logo.png"); background-repeat:no-repeat; background-size:contain; background-position:left top; opacity:.12; z-index:0; pointer-events:none }
+.footer-brand::before { content:""; position:absolute; left:0; top:0; width:100%; height:100%; background-image:url("../img/wolf-logo.webp"); background-repeat:no-repeat; background-size:contain; background-position:left top; opacity:.12; z-index:0; pointer-events:none }
 .site-footer__brand-content,
 .footer-brand-content { position:relative; z-index:2; max-width:390px; padding-top:92px }
 .site-footer__brand p,
@@ -3543,7 +3551,7 @@ body.hyrox-page .site-footer__cta .btn:hover {
   position:relative;
   overflow:hidden;
   background:
-    url("../img/photo_2022-01-06_16-30-50.jpg") center / cover fixed;
+    url("../img/photo_2022-01-06_16-30-50.webp") center / cover fixed;
 }
 #hx-final::before {
   content:"";
@@ -6020,7 +6028,7 @@ body.hyrox-page .hyrox-parallax-block {
   background:
     linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.78) 45%,rgba(0,0,0,.84) 100%),
     radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--color-lime) 5%,transparent),transparent 48%),
-    url("../img/photo_2022-01-06_16-30-50.jpg") center 38% / cover fixed;
+    url("../img/photo_2022-01-06_16-30-50.webp") center 38% / cover fixed;
 }
 
 body.hyrox-page .hyrox-parallax-block > #hx-what,
@@ -6411,7 +6419,7 @@ nav#nav.site-header .nav-actions {
   position:absolute;
   inset:0;
   z-index:0;
-  background:url("../img/photo_2022-01-06_16-30-50.jpg") center 70% / cover no-repeat;
+  background:url("../img/photo_2022-01-06_16-30-50.webp") center 70% / cover no-repeat;
   filter:brightness(.96) contrast(1.08);
   pointer-events:none;
 }
@@ -6515,7 +6523,7 @@ nav#nav.site-header .nav-actions {
 
 @media (min-width:768px) {
   .home-page #process {
-    background:#050505 url("../img/photo_2022-01-06_16-30-50.jpg") center 70% / cover fixed no-repeat;
+    background:#050505 url("../img/photo_2022-01-06_16-30-50.webp") center 70% / cover fixed no-repeat;
   }
 
   .home-page #process::before {
@@ -6533,7 +6541,7 @@ nav#nav.site-header .nav-actions {
   background:
     linear-gradient(180deg,rgba(0,0,0,.56) 0%,rgba(0,0,0,.42) 42%,rgba(0,0,0,.64) 100%),
     radial-gradient(ellipse at 50% 22%,rgba(0,0,0,.42) 0%,rgba(0,0,0,.12) 52%,rgba(0,0,0,0) 74%),
-    url("../img/photo_2022-01-06_16-30-50.jpg") center 70% / cover fixed no-repeat;
+    url("../img/photo_2022-01-06_16-30-50.webp") center 70% / cover fixed no-repeat;
 }
 
 .home-page #why::before {
@@ -6581,7 +6589,7 @@ nav#nav.site-header .nav-actions {
   .home-page #why {
     background:
       linear-gradient(180deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,.44) 42%,rgba(0,0,0,.66) 100%),
-      url("../img/photo_2022-01-06_16-30-50.jpg") center 70% / cover no-repeat;
+      url("../img/photo_2022-01-06_16-30-50.webp") center 70% / cover no-repeat;
   }
 
   .home-page #why .why-home-item {
@@ -6613,7 +6621,7 @@ nav#nav.site-header .nav-actions {
   position:absolute;
   inset:0;
   z-index:0;
-  background-image:url("../img/photo_2022-01-06_16-30-50.jpg")!important;
+  background-image:url("../img/photo_2022-01-06_16-30-50.webp")!important;
   background-position:center 18%!important;
   background-size:cover!important;
   background-attachment:fixed!important;
@@ -6628,7 +6636,7 @@ nav#nav.site-header .nav-actions {
   position:absolute;
   inset:0;
   z-index:0;
-  background-image:url("../img/photo_2022-01-06_16-30-50.jpg")!important;
+  background-image:url("../img/photo_2022-01-06_16-30-50.webp")!important;
   background-position:center 18%!important;
   background-size:cover!important;
   background-attachment:fixed!important;
@@ -6711,7 +6719,7 @@ nav#nav.site-header .nav-actions {
 
 @media (max-width:767px) {
   .home-page .home-fixed-photo-bg::before {
-    background-image:url("../img/photo_2022-01-06_16-30-50.jpg")!important;
+    background-image:url("../img/photo_2022-01-06_16-30-50.webp")!important;
     background-position:center 18%!important;
     background-size:cover!important;
     background-attachment:scroll!important;
@@ -6720,7 +6728,7 @@ nav#nav.site-header .nav-actions {
 
   .home-page #why.home-fixed-photo-bg::before,
   .home-page #process.home-fixed-photo-bg::before {
-    background-image:url("../img/photo_2022-01-06_16-30-50.jpg")!important;
+    background-image:url("../img/photo_2022-01-06_16-30-50.webp")!important;
     background-position:center 18%!important;
     background-size:cover!important;
     background-attachment:scroll!important;

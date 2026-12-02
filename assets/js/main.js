@@ -1,6 +1,7 @@
 ﻿const IS_MOBILE = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
-const ROWER_ACTIVE_FRAMES = IS_MOBILE ? ROWER_FRAMES_MOBILE : ROWER_FRAMES_DESKTOP;
-const SKIERG_ACTIVE_FRAMES = IS_MOBILE ? SKIERG_FRAMES_MOBILE : SKIERG_FRAMES_DESKTOP;
+/* Gli array dei fotogrammi esistono solo nella pagina Attrezzature: in home non servono. */
+const ROWER_ACTIVE_FRAMES = typeof ROWER_FRAMES_DESKTOP !== 'undefined' ? (IS_MOBILE ? ROWER_FRAMES_MOBILE : ROWER_FRAMES_DESKTOP) : [];
+const SKIERG_ACTIVE_FRAMES = typeof SKIERG_FRAMES_DESKTOP !== 'undefined' ? (IS_MOBILE ? SKIERG_FRAMES_MOBILE : SKIERG_FRAMES_DESKTOP) : [];
 const ROWER_TOTAL  = document.getElementById('canvas-rower')  ? ROWER_ACTIVE_FRAMES.length  : 0;
 const SKIERG_TOTAL = document.getElementById('canvas-skierg') ? SKIERG_ACTIVE_FRAMES.length : 0;
 const _sledPrecount = (typeof SLED_FRAMES_DESKTOP !== 'undefined' && document.getElementById('canvas-sled')) ? (IS_MOBILE ? SLED_FRAMES_MOBILE : SLED_FRAMES_DESKTOP).length : 0;
@@ -73,13 +74,14 @@ if (homeMobileMQ.matches) applyHomeMobileCleanup();
 const lbEl     = document.getElementById('lb');
 const loaderEl = document.getElementById('loader');
 let loadedN = 0;
+/* Loader: esiste solo nella pagina Attrezzature (la home non lo ha più). */
 function onLoad() {
   loadedN++;
-  lbEl.style.width = (loadedN / TOTAL_ASSETS * 100) + '%';
-  if (loadedN >= TOTAL_ASSETS) loaderEl.classList.add('done');
+  if (lbEl) lbEl.style.width = (loadedN / TOTAL_ASSETS * 100) + '%';
+  if (loadedN >= TOTAL_ASSETS && loaderEl) loaderEl.classList.add('done');
 }
 if (TOTAL_ASSETS === 0 && loaderEl) loaderEl.classList.add('done');
-if (IS_MOBILE) {
+if (IS_MOBILE && loaderEl) {
   setTimeout(() => loaderEl.classList.add('done'), 4500);
 }
 
@@ -118,14 +120,7 @@ document.querySelectorAll('#strip').forEach(el => co.observe(el));
 
 const bgVideo   = document.getElementById('bg-video');
 
-const introHeroCopy = document.querySelector('.intro-hero-copy');
-if (introHeroCopy) {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    gsap.set(introHeroCopy, { autoAlpha:1, y:0 });
-  } else {
-    gsap.to(introHeroCopy, { autoAlpha:1, y:0, duration:.65, delay:.15, ease:'power3.out' });
-  }
-}
+/* L'entrata dell'hero della home è un'animazione CSS (.intro-hero-copy in styles.css). */
 
 /* WHY PHRASE WHEEL — compact adaptation of the previous centered wheel */
 const whySection = document.getElementById('why');
@@ -286,7 +281,9 @@ if (capacityGallery && !capacityGallery.dataset.initialized) {
   const track = document.createElement('div');
   track.className = 'capacity-gallery__track';
 
-  const makePhoto = (src, index, className, lazy = true) => {
+  /* Miniature: versione 640 px (NN-640.webp) per la striscia e la griglia, 1200 px solo
+     dove serve (schermi ad alta densità e foto aperta nel visore). */
+  const makePhoto = (src, index, className, lazy = true, sizes = '') => {
     const item = document.createElement('div');
     item.className = className;
 
@@ -295,6 +292,10 @@ if (capacityGallery && !capacityGallery.dataset.initialized) {
     image.decoding = 'async';
     if (lazy) image.loading = 'lazy';
     image.addEventListener('error', () => image.remove());
+    if (sizes) {
+      image.srcset = `${src.replace(/\.webp$/, '-640.webp')} 640w, ${src} 1200w`;
+      image.sizes = sizes;
+    }
     image.src = src;
 
     item.append(image);
@@ -306,7 +307,7 @@ if (capacityGallery && !capacityGallery.dataset.initialized) {
     group.className = 'capacity-gallery__group';
 
     capacityGalleryImages.forEach((src, index) => {
-      group.append(makePhoto(src, index, 'capacity-gallery__item', index >= 4));
+      group.append(makePhoto(src, index, 'capacity-gallery__item', true, '(max-width: 767px) min(80vw, 300px), clamp(340px, 27vw, 430px)'));
     });
     return group;
   };
@@ -337,7 +338,7 @@ if (capacityGallery && !capacityGallery.dataset.initialized) {
   const nextButton = controls.querySelector('.capacity-gallery-arrow--next');
   const allButton = controls.querySelector('.capacity-gallery-all');
   let resizeTimer;
-  let galleryIsVisible = true;
+  let galleryIsVisible = false;
   let offset = 0;
   let targetOffset = null;
   let cycleWidth = 1;
@@ -350,8 +351,13 @@ if (capacityGallery && !capacityGallery.dataset.initialized) {
   let dragStartOffset = 0;
 
   const normalize = value => ((value % cycleWidth) + cycleWidth) % cycleWidth;
+  let counterIndex = 0;
+  let galleryFrame = null;
+  /* Il contatore (aria-live) si aggiorna solo quando cambia foto, non a ogni frame. */
   const updateCounter = () => {
     const index = Math.floor(normalize(offset) / photoStep) % capacityGalleryCount;
+    if (index === counterIndex) return;
+    counterIndex = index;
     counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(capacityGalleryCount).padStart(2, '0')}`;
   };
   const renderGallery = () => {
@@ -393,11 +399,23 @@ if (capacityGallery && !capacityGallery.dataset.initialized) {
     }
     if (Math.abs(offset) > cycleWidth * 2) offset = normalize(offset);
     renderGallery();
-    requestAnimationFrame(galleryLoop);
+    galleryFrame = galleryIsVisible ? requestAnimationFrame(galleryLoop) : null;
+  };
+  /* Il loop gira solo con la galleria a schermo: fuori schermo zero lavoro. */
+  const startGalleryLoop = () => {
+    if (galleryFrame !== null) return;
+    lastFrame = performance.now();
+    galleryFrame = requestAnimationFrame(galleryLoop);
+  };
+  const stopGalleryLoop = () => {
+    if (galleryFrame !== null) cancelAnimationFrame(galleryFrame);
+    galleryFrame = null;
   };
 
   const galleryObserver = new IntersectionObserver(([entry]) => {
     galleryIsVisible = entry.isIntersecting;
+    if (galleryIsVisible) startGalleryLoop();
+    else stopGalleryLoop();
   }, { threshold:.01 });
 
   viewport.addEventListener('pointerdown', event => {
@@ -454,7 +472,7 @@ if (capacityGallery && !capacityGallery.dataset.initialized) {
     viewer.classList.add('is-open');
   };
   capacityGalleryImages.forEach((src, index) => {
-    const item = makePhoto(src, index, 'capacity-lightbox__item');
+    const item = makePhoto(src, index, 'capacity-lightbox__item', true, '(max-width: 767px) 50vw, 400px');
     item.addEventListener('click', () => showViewerPhoto(index));
     lightboxGrid.append(item);
   });
@@ -496,5 +514,4 @@ if (capacityGallery && !capacityGallery.dataset.initialized) {
     resizeTimer = setTimeout(measureGallery, 180);
   });
   reducedMotion.addEventListener('change', pauseForInteraction);
-  requestAnimationFrame(galleryLoop);
 }

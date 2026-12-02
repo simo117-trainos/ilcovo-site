@@ -40,23 +40,19 @@
   }
 }
 </script>
+<link rel="preload" href="/assets/img/home-hero.avif" as="image" type="image/avif" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css?v=20261202">
+<noscript><style>.rUp,.rL{opacity:1!important;transform:none!important}</style></noscript>
 <script src="/assets/js/privacy-consent.js?v=20260817" defer></script>
 </head>
 <body class="home-page">
 
-<div id="loader">
-  <img src="assets/img/loader-logo.png" class="lw2" alt="" aria-hidden="true">
-  <div class="lb-bg"><div class="lb" id="lb"></div></div>
-  <span class="ll">Caricamento</span>
-</div>
-
 <nav id="nav" class="site-header">
   <div class="nav-container">
   <a href="/" class="nav-logo nav-brand" aria-label="IL COVO">
-    <img src="assets/img/Scritta+lupo-bianco - Copia.png" alt="IL COVO CrossFit Ivrea" class="nav-logo-img">
+    <img src="assets/img/logo-il-covo-726.webp" width="726" height="143" alt="IL COVO CrossFit Ivrea" class="nav-logo-img">
   </a>
   <div class="nav-links">
     <a href="/">HOME</a>
@@ -93,7 +89,7 @@
 
 <section id="disciplines" class="home-paths" data-header-theme="light">
   <a href="/crossfit" class="home-path home-path--crossfit">
-    <img src="assets/images/optimized/home-crossfit-card.webp" width="1600" height="1562" alt="Allenamento CrossFit di gruppo al COVO di Ivrea" loading="lazy">
+    <img src="assets/images/optimized/home-crossfit-card-800.webp" srcset="assets/images/optimized/home-crossfit-card-800.webp 800w, assets/images/optimized/home-crossfit-card.webp 1600w" sizes="(max-width: 767px) 100vw, 50vw" width="800" height="781" alt="Allenamento CrossFit di gruppo al COVO di Ivrea" loading="lazy">
     <div class="home-path-overlay"></div>
     <div class="home-path-copy rUp">
       <span class="home-path-kicker">BOX CROSSFIT AFFILIATO</span>
@@ -103,7 +99,7 @@
     </div>
   </a>
   <a href="/hyrox" class="home-path home-path--hyrox">
-    <img src="assets/images/optimized/home-hyrox-card.webp" width="1066" height="1600" alt="Allenamento HYROX al COVO di Ivrea" loading="lazy">
+    <img src="assets/images/optimized/home-hyrox-card-800.webp" srcset="assets/images/optimized/home-hyrox-card-800.webp 800w, assets/images/optimized/home-hyrox-card.webp 1066w" sizes="(max-width: 767px) 100vw, 50vw" width="800" height="1201" alt="Allenamento HYROX al COVO di Ivrea" loading="lazy">
     <div class="home-path-overlay"></div>
     <div class="home-path-copy rUp d1">
       <span class="home-path-kicker">HYROX Training Club Ufficiale</span>
@@ -115,7 +111,7 @@
 </section>
 
 <a class="intro-bottom-pill" href="/prenota-prova?type=trial">
-  <img src="assets/img/wolf-logo.png" alt="IL COVO" class="intro-bottom-logo">
+  <img src="assets/img/wolf-logo-256.webp" width="256" height="256" alt="IL COVO" class="intro-bottom-logo">
   <span class="intro-bottom-action">START EXPERIENCE</span>
 </a>
 
@@ -191,7 +187,7 @@
           <video src="assets/video/testimonials/testimonianza-1.mp4"
             poster="assets/images/testimonials/testimonianza-1-poster.jpg"
             muted
-            preload="metadata" controls playsinline
+            preload="none" controls playsinline
             class="testi-video"></video>
           <div class="testi-video-overlay"></div>
         </div>
@@ -207,7 +203,7 @@
           <video src="assets/video/testimonials/testimonianza-2.mp4"
             poster="assets/images/testimonials/testimonianza-2-poster.jpg"
             muted
-            preload="metadata" controls playsinline
+            preload="none" controls playsinline
             class="testi-video"></video>
           <div class="testi-video-overlay"></div>
         </div>
@@ -223,7 +219,7 @@
           <video src="assets/video/testimonials/testimonianza-3.mp4"
             poster="assets/images/testimonials/testimonianza-3-poster.jpg"
             muted
-            preload="metadata" controls playsinline
+            preload="none" controls playsinline
             class="testi-video"></video>
           <div class="testi-video-overlay"></div>
         </div>
@@ -237,366 +233,7 @@
   </section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script>
-
-const ROWER_FRAMES_DESKTOP = [
-"assets/frames/rower/desktop/rower_0001.jpg",
-  "assets/frames/rower/desktop/rower_0002.jpg",
-  "assets/frames/rower/desktop/rower_0003.jpg",
-  "assets/frames/rower/desktop/rower_0004.jpg",
-  "assets/frames/rower/desktop/rower_0005.jpg",
-  "assets/frames/rower/desktop/rower_0006.jpg",
-  "assets/frames/rower/desktop/rower_0007.jpg",
-  "assets/frames/rower/desktop/rower_0008.jpg",
-  "assets/frames/rower/desktop/rower_0009.jpg",
-  "assets/frames/rower/desktop/rower_0010.jpg",
-  "assets/frames/rower/desktop/rower_0011.jpg",
-  "assets/frames/rower/desktop/rower_0012.jpg",
-  "assets/frames/rower/desktop/rower_0013.jpg",
-  "assets/frames/rower/desktop/rower_0014.jpg",
-  "assets/frames/rower/desktop/rower_0015.jpg",
-  "assets/frames/rower/desktop/rower_0016.jpg",
-  "assets/frames/rower/desktop/rower_0017.jpg",
-  "assets/frames/rower/desktop/rower_0018.jpg",
-  "assets/frames/rower/desktop/rower_0019.jpg",
-  "assets/frames/rower/desktop/rower_0020.jpg",
-  "assets/frames/rower/desktop/rower_0021.jpg",
-  "assets/frames/rower/desktop/rower_0022.jpg",
-  "assets/frames/rower/desktop/rower_0023.jpg",
-  "assets/frames/rower/desktop/rower_0024.jpg",
-  "assets/frames/rower/desktop/rower_0025.jpg",
-  "assets/frames/rower/desktop/rower_0026.jpg",
-  "assets/frames/rower/desktop/rower_0027.jpg",
-  "assets/frames/rower/desktop/rower_0028.jpg",
-  "assets/frames/rower/desktop/rower_0029.jpg",
-  "assets/frames/rower/desktop/rower_0030.jpg",
-  "assets/frames/rower/desktop/rower_0031.jpg",
-  "assets/frames/rower/desktop/rower_0032.jpg",
-  "assets/frames/rower/desktop/rower_0033.jpg",
-  "assets/frames/rower/desktop/rower_0034.jpg",
-  "assets/frames/rower/desktop/rower_0035.jpg",
-  "assets/frames/rower/desktop/rower_0036.jpg",
-  "assets/frames/rower/desktop/rower_0037.jpg",
-  "assets/frames/rower/desktop/rower_0038.jpg",
-  "assets/frames/rower/desktop/rower_0039.jpg",
-  "assets/frames/rower/desktop/rower_0040.jpg",
-  "assets/frames/rower/desktop/rower_0041.jpg",
-  "assets/frames/rower/desktop/rower_0042.jpg",
-  "assets/frames/rower/desktop/rower_0043.jpg",
-  "assets/frames/rower/desktop/rower_0044.jpg",
-  "assets/frames/rower/desktop/rower_0045.jpg",
-  "assets/frames/rower/desktop/rower_0046.jpg",
-  "assets/frames/rower/desktop/rower_0047.jpg",
-  "assets/frames/rower/desktop/rower_0048.jpg",
-  "assets/frames/rower/desktop/rower_0049.jpg",
-  "assets/frames/rower/desktop/rower_0050.jpg",
-  "assets/frames/rower/desktop/rower_0051.jpg",
-  "assets/frames/rower/desktop/rower_0052.jpg",
-  "assets/frames/rower/desktop/rower_0053.jpg",
-  "assets/frames/rower/desktop/rower_0054.jpg",
-  "assets/frames/rower/desktop/rower_0055.jpg",
-  "assets/frames/rower/desktop/rower_0056.jpg",
-  "assets/frames/rower/desktop/rower_0057.jpg",
-  "assets/frames/rower/desktop/rower_0058.jpg",
-  "assets/frames/rower/desktop/rower_0059.jpg",
-  "assets/frames/rower/desktop/rower_0060.jpg",
-  "assets/frames/rower/desktop/rower_0061.jpg",
-  "assets/frames/rower/desktop/rower_0062.jpg",
-  "assets/frames/rower/desktop/rower_0063.jpg",
-  "assets/frames/rower/desktop/rower_0064.jpg",
-  "assets/frames/rower/desktop/rower_0065.jpg",
-  "assets/frames/rower/desktop/rower_0066.jpg",
-  "assets/frames/rower/desktop/rower_0067.jpg",
-  "assets/frames/rower/desktop/rower_0068.jpg",
-  "assets/frames/rower/desktop/rower_0069.jpg",
-  "assets/frames/rower/desktop/rower_0070.jpg",
-  "assets/frames/rower/desktop/rower_0071.jpg",
-  "assets/frames/rower/desktop/rower_0072.jpg",
-  "assets/frames/rower/desktop/rower_0073.jpg",
-  "assets/frames/rower/desktop/rower_0074.jpg",
-  "assets/frames/rower/desktop/rower_0075.jpg",
-  "assets/frames/rower/desktop/rower_0076.jpg",
-  "assets/frames/rower/desktop/rower_0077.jpg",
-  "assets/frames/rower/desktop/rower_0078.jpg",
-  "assets/frames/rower/desktop/rower_0079.jpg",
-  "assets/frames/rower/desktop/rower_0080.jpg",
-  "assets/frames/rower/desktop/rower_0081.jpg",
-  "assets/frames/rower/desktop/rower_0082.jpg",
-  "assets/frames/rower/desktop/rower_0083.jpg",
-  "assets/frames/rower/desktop/rower_0084.jpg",
-  "assets/frames/rower/desktop/rower_0085.jpg",
-  "assets/frames/rower/desktop/rower_0086.jpg",
-  "assets/frames/rower/desktop/rower_0087.jpg",
-  "assets/frames/rower/desktop/rower_0088.jpg",
-  "assets/frames/rower/desktop/rower_0089.jpg",
-  "assets/frames/rower/desktop/rower_0090.jpg",
-  "assets/frames/rower/desktop/rower_0091.jpg",
-  "assets/frames/rower/desktop/rower_0092.jpg",
-  "assets/frames/rower/desktop/rower_0093.jpg",
-  "assets/frames/rower/desktop/rower_0094.jpg",
-  "assets/frames/rower/desktop/rower_0095.jpg",
-  "assets/frames/rower/desktop/rower_0096.jpg",
-  "assets/frames/rower/desktop/rower_0097.jpg"
-];
-
-const ROWER_FRAMES_MOBILE = [
-  "assets/frames/rower/mobile/rower_mobile_0001.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0002.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0003.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0004.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0005.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0006.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0007.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0008.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0009.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0010.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0011.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0012.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0013.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0014.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0015.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0016.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0017.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0018.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0019.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0020.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0021.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0022.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0023.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0024.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0025.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0026.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0027.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0028.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0029.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0030.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0031.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0032.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0033.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0034.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0035.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0036.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0037.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0038.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0039.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0040.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0041.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0042.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0043.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0044.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0045.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0046.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0047.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0048.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0049.jpg",
-  "assets/frames/rower/mobile/rower_mobile_0050.jpg"
-];
-
-const FRAMES = ROWER_FRAMES_DESKTOP;
-
-const SKIERG_FRAMES_DESKTOP = [
-"assets/frames/skierg/desktop/skierg_0001.jpg",
-  "assets/frames/skierg/desktop/skierg_0002.jpg",
-  "assets/frames/skierg/desktop/skierg_0003.jpg",
-  "assets/frames/skierg/desktop/skierg_0004.jpg",
-  "assets/frames/skierg/desktop/skierg_0005.jpg",
-  "assets/frames/skierg/desktop/skierg_0006.jpg",
-  "assets/frames/skierg/desktop/skierg_0007.jpg",
-  "assets/frames/skierg/desktop/skierg_0008.jpg",
-  "assets/frames/skierg/desktop/skierg_0009.jpg",
-  "assets/frames/skierg/desktop/skierg_0010.jpg",
-  "assets/frames/skierg/desktop/skierg_0011.jpg",
-  "assets/frames/skierg/desktop/skierg_0012.jpg",
-  "assets/frames/skierg/desktop/skierg_0013.jpg",
-  "assets/frames/skierg/desktop/skierg_0014.jpg",
-  "assets/frames/skierg/desktop/skierg_0015.jpg",
-  "assets/frames/skierg/desktop/skierg_0016.jpg",
-  "assets/frames/skierg/desktop/skierg_0017.jpg",
-  "assets/frames/skierg/desktop/skierg_0018.jpg",
-  "assets/frames/skierg/desktop/skierg_0019.jpg",
-  "assets/frames/skierg/desktop/skierg_0020.jpg",
-  "assets/frames/skierg/desktop/skierg_0021.jpg",
-  "assets/frames/skierg/desktop/skierg_0022.jpg",
-  "assets/frames/skierg/desktop/skierg_0023.jpg",
-  "assets/frames/skierg/desktop/skierg_0024.jpg",
-  "assets/frames/skierg/desktop/skierg_0025.jpg",
-  "assets/frames/skierg/desktop/skierg_0026.jpg",
-  "assets/frames/skierg/desktop/skierg_0027.jpg",
-  "assets/frames/skierg/desktop/skierg_0028.jpg",
-  "assets/frames/skierg/desktop/skierg_0029.jpg",
-  "assets/frames/skierg/desktop/skierg_0030.jpg",
-  "assets/frames/skierg/desktop/skierg_0031.jpg",
-  "assets/frames/skierg/desktop/skierg_0032.jpg",
-  "assets/frames/skierg/desktop/skierg_0033.jpg",
-  "assets/frames/skierg/desktop/skierg_0034.jpg",
-  "assets/frames/skierg/desktop/skierg_0035.jpg",
-  "assets/frames/skierg/desktop/skierg_0036.jpg",
-  "assets/frames/skierg/desktop/skierg_0037.jpg",
-  "assets/frames/skierg/desktop/skierg_0038.jpg",
-  "assets/frames/skierg/desktop/skierg_0039.jpg",
-  "assets/frames/skierg/desktop/skierg_0040.jpg",
-  "assets/frames/skierg/desktop/skierg_0041.jpg",
-  "assets/frames/skierg/desktop/skierg_0042.jpg",
-  "assets/frames/skierg/desktop/skierg_0043.jpg",
-  "assets/frames/skierg/desktop/skierg_0044.jpg",
-  "assets/frames/skierg/desktop/skierg_0045.jpg",
-  "assets/frames/skierg/desktop/skierg_0046.jpg",
-  "assets/frames/skierg/desktop/skierg_0047.jpg",
-  "assets/frames/skierg/desktop/skierg_0048.jpg",
-  "assets/frames/skierg/desktop/skierg_0049.jpg",
-  "assets/frames/skierg/desktop/skierg_0050.jpg",
-  "assets/frames/skierg/desktop/skierg_0051.jpg",
-  "assets/frames/skierg/desktop/skierg_0052.jpg",
-  "assets/frames/skierg/desktop/skierg_0053.jpg",
-  "assets/frames/skierg/desktop/skierg_0054.jpg",
-  "assets/frames/skierg/desktop/skierg_0055.jpg",
-  "assets/frames/skierg/desktop/skierg_0056.jpg",
-  "assets/frames/skierg/desktop/skierg_0057.jpg",
-  "assets/frames/skierg/desktop/skierg_0058.jpg",
-  "assets/frames/skierg/desktop/skierg_0059.jpg",
-  "assets/frames/skierg/desktop/skierg_0060.jpg",
-  "assets/frames/skierg/desktop/skierg_0061.jpg",
-  "assets/frames/skierg/desktop/skierg_0062.jpg",
-  "assets/frames/skierg/desktop/skierg_0063.jpg",
-  "assets/frames/skierg/desktop/skierg_0064.jpg",
-  "assets/frames/skierg/desktop/skierg_0065.jpg",
-  "assets/frames/skierg/desktop/skierg_0066.jpg",
-  "assets/frames/skierg/desktop/skierg_0067.jpg",
-  "assets/frames/skierg/desktop/skierg_0068.jpg",
-  "assets/frames/skierg/desktop/skierg_0069.jpg",
-  "assets/frames/skierg/desktop/skierg_0070.jpg",
-  "assets/frames/skierg/desktop/skierg_0071.jpg",
-  "assets/frames/skierg/desktop/skierg_0072.jpg",
-  "assets/frames/skierg/desktop/skierg_0073.jpg",
-  "assets/frames/skierg/desktop/skierg_0074.jpg",
-  "assets/frames/skierg/desktop/skierg_0075.jpg",
-  "assets/frames/skierg/desktop/skierg_0076.jpg",
-  "assets/frames/skierg/desktop/skierg_0077.jpg",
-  "assets/frames/skierg/desktop/skierg_0078.jpg",
-  "assets/frames/skierg/desktop/skierg_0079.jpg",
-  "assets/frames/skierg/desktop/skierg_0080.jpg",
-  "assets/frames/skierg/desktop/skierg_0081.jpg",
-  "assets/frames/skierg/desktop/skierg_0082.jpg",
-  "assets/frames/skierg/desktop/skierg_0083.jpg",
-  "assets/frames/skierg/desktop/skierg_0084.jpg",
-  "assets/frames/skierg/desktop/skierg_0085.jpg",
-  "assets/frames/skierg/desktop/skierg_0086.jpg",
-  "assets/frames/skierg/desktop/skierg_0087.jpg",
-  "assets/frames/skierg/desktop/skierg_0088.jpg",
-  "assets/frames/skierg/desktop/skierg_0089.jpg",
-  "assets/frames/skierg/desktop/skierg_0090.jpg",
-  "assets/frames/skierg/desktop/skierg_0091.jpg",
-  "assets/frames/skierg/desktop/skierg_0092.jpg",
-  "assets/frames/skierg/desktop/skierg_0093.jpg",
-  "assets/frames/skierg/desktop/skierg_0094.jpg",
-  "assets/frames/skierg/desktop/skierg_0095.jpg",
-  "assets/frames/skierg/desktop/skierg_0096.jpg",
-  "assets/frames/skierg/desktop/skierg_0097.jpg",
-  "assets/frames/skierg/desktop/skierg_0098.jpg",
-  "assets/frames/skierg/desktop/skierg_0099.jpg",
-  "assets/frames/skierg/desktop/skierg_0100.jpg",
-  "assets/frames/skierg/desktop/skierg_0101.jpg",
-  "assets/frames/skierg/desktop/skierg_0102.jpg",
-  "assets/frames/skierg/desktop/skierg_0103.jpg",
-  "assets/frames/skierg/desktop/skierg_0104.jpg",
-  "assets/frames/skierg/desktop/skierg_0105.jpg",
-  "assets/frames/skierg/desktop/skierg_0106.jpg",
-  "assets/frames/skierg/desktop/skierg_0107.jpg",
-  "assets/frames/skierg/desktop/skierg_0108.jpg",
-  "assets/frames/skierg/desktop/skierg_0109.jpg",
-  "assets/frames/skierg/desktop/skierg_0110.jpg",
-  "assets/frames/skierg/desktop/skierg_0111.jpg",
-  "assets/frames/skierg/desktop/skierg_0112.jpg",
-  "assets/frames/skierg/desktop/skierg_0113.jpg",
-  "assets/frames/skierg/desktop/skierg_0114.jpg",
-  "assets/frames/skierg/desktop/skierg_0115.jpg",
-  "assets/frames/skierg/desktop/skierg_0116.jpg",
-  "assets/frames/skierg/desktop/skierg_0117.jpg",
-  "assets/frames/skierg/desktop/skierg_0118.jpg",
-  "assets/frames/skierg/desktop/skierg_0119.jpg",
-  "assets/frames/skierg/desktop/skierg_0120.jpg",
-  "assets/frames/skierg/desktop/skierg_0121.jpg",
-  "assets/frames/skierg/desktop/skierg_0122.jpg",
-  "assets/frames/skierg/desktop/skierg_0123.jpg",
-  "assets/frames/skierg/desktop/skierg_0124.jpg",
-  "assets/frames/skierg/desktop/skierg_0125.jpg",
-  "assets/frames/skierg/desktop/skierg_0126.jpg",
-  "assets/frames/skierg/desktop/skierg_0127.jpg",
-  "assets/frames/skierg/desktop/skierg_0128.jpg",
-  "assets/frames/skierg/desktop/skierg_0129.jpg",
-  "assets/frames/skierg/desktop/skierg_0130.jpg",
-  "assets/frames/skierg/desktop/skierg_0131.jpg",
-  "assets/frames/skierg/desktop/skierg_0132.jpg"
-];
-
-const SKIERG_FRAMES_MOBILE = [
-  "assets/frames/skierg/mobile/skierg_mobile_0001.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0002.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0003.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0004.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0005.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0006.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0007.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0008.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0009.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0010.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0011.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0012.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0013.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0014.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0015.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0016.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0017.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0018.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0019.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0020.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0021.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0022.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0023.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0024.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0025.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0026.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0027.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0028.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0029.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0030.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0031.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0032.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0033.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0034.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0035.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0036.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0037.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0038.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0039.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0040.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0041.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0042.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0043.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0044.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0045.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0046.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0047.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0048.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0049.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0050.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0051.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0052.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0053.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0054.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0055.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0056.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0057.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0058.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0059.jpg",
-  "assets/frames/skierg/mobile/skierg_mobile_0060.jpg"
-];
-
-const SKIERG_FRAMES = SKIERG_FRAMES_DESKTOP;
-</script>
-<script src="assets/js/main.js?v=20261202"></script>
+<script src="assets/js/main.js?v=20261202" defer></script>
 <div data-site-footer></div>
 <script src="assets/js/header.js?v=20261202" defer></script>
 <script src="assets/js/footer.js?v=20261202" defer></script>
