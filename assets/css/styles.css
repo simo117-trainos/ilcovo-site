@@ -229,6 +229,10 @@
 }
 .home-page .capacity-gallery-all {
   margin-left:auto;
+  padding:0;
+  border:0;
+  background:none;
+  cursor:pointer;
   color:#fff;
   font:700 .7rem/1 var(--body-font);
   letter-spacing:.12em;

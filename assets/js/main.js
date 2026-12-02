@@ -327,7 +327,7 @@ if (capacityGallery && !capacityGallery.dataset.initialized) {
     <button class="capacity-gallery-arrow capacity-gallery-arrow--prev" type="button" aria-label="Foto precedente">←</button>
     <span class="capacity-gallery-counter" aria-live="polite">01 / ${String(capacityGalleryCount).padStart(2, '0')}</span>
     <button class="capacity-gallery-arrow capacity-gallery-arrow--next" type="button" aria-label="Foto successiva">→</button>
-    <a href="#" class="capacity-gallery-all">VEDI TUTTE LE FOTO →</a>
+    <button type="button" class="capacity-gallery-all">VEDI TUTTE LE FOTO →</button>
   `;
   capacityGallery.append(viewport, controls);
 
