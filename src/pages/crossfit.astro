@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { V } from '../config';
+---
+<BaseLayout
+  title="CrossFit Ivrea | Classi guidate al COVO"
+  description="Scopri le classi CrossFit a Ivrea: workout guidati, coach qualificati, community e Start Experience per iniziare in sicurezza."
+  canonical="https://ilcovocrossfitivrea.com/crossfit"
+  bodyClass="cf-page"
+  nav={{ class: "cf-nav cf-nav--light", ctaHref: "/prenota-prova?type=trial&discipline=crossfit" }}>
+<Fragment slot="head">
+<script type="application/ld+json" is:inline>
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ilcovocrossfitivrea.com/" },
+    { "@type": "ListItem", "position": 2, "name": "CrossFit", "item": "https://ilcovocrossfitivrea.com/crossfit" }
+  ]
+}
+</script>
+</Fragment>
+<main id="contenuto" tabindex="-1">
+  <section class="cf-hero crossfit-hero">
+    <video
+      class="crossfit-hero-video"
+      muted
+      loop
+      playsinline
+      preload="none"
+      poster="assets/images/video-posters/crossfit-hero.webp"
+      data-hero-video
+      data-src="assets/video/optimized/crossfit-hero-1280.mp4"
+      data-src-mobile="assets/video/optimized/crossfit-hero-mobile.mp4"
+    ></video>
+    <div class="crossfit-hero-overlay" aria-hidden="true"></div>
+    <div class="cf-container cf-hero-grid crossfit-hero-content">
+      <div class="cf-hero-copy">
+        <span class="cf-kicker">CrossFit al Covo · Ivrea</span>
+        <h1 class="crossfit-hero-title"><span class="crossfit-hero-title__line crossfit-hero-title__line--one">CROSSFIT</span> <span class="crossfit-hero-title__line crossfit-hero-title__line--two">LO SPORT DEL <em>FITNESS</em></span></h1>
+        <p>Forza, resistenza, tecnica e coaching. Ogni giorno un allenamento diverso, adattato al tuo livello.</p>
+        <div class="cf-actions">
+          <a href="/prenota-prova?type=trial&amp;discipline=crossfit" class="cf-btn cf-btn--red">Prenota la tua prova</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programma-crossfit" class="cf-photo-story" data-cf-dark>
+    <div class="cf-photo-sticky">
+      <div class="cf-container cf-photo-intro">
+        <span class="cf-kicker cf-kicker--dark">Il programma</span>
+        <h2><span>OGNI GIORNO</span> <em>CAMBIA IL WORKOUT</em></h2>
+        <p>Il workout cambia, il metodo resta. Non ti alleni mai senza una direzione.<br>Ogni allenamento ha uno scopo preciso dentro un percorso costruito per farti migliorare.</p>
+      </div>
+      <div class="cf-photo-viewport" role="region" aria-label="Il programma CrossFit" tabindex="0">
+        <div class="cf-photo-track">
+          <article class="cf-photo-panel card-programmazione">
+            <div class="cf-panel-copy"><span>01</span><h3>PROGRAMMAZIONE</h3><p>Ogni allenamento fa parte di un percorso costruito per farti migliorare nel tempo.</p></div>
+            <figure class="cf-panel-media"><img src="assets/img/DSC00738-960.webp" srcset="assets/img/DSC00738-640.webp 640w, assets/img/DSC00738-960.webp 960w, assets/img/DSC00738-1280.webp 1280w" sizes="(max-width: 767px) 90vw, 480px" width="960" height="1440" loading="lazy" decoding="async" alt="Bilanciere preparato nel box IL COVO"></figure>
+          </article>
+          <article class="cf-photo-panel cf-photo-panel--reverse card-forza">
+            <div class="cf-panel-copy"><span>02</span><h3>FORZA</h3><p>Costruiamo basi solide attraverso squat, tirate, spinte e lavori progressivi.</p></div>
+            <figure class="cf-panel-media"><img src="assets/images/optimized/crossfit-forza-960.webp" srcset="assets/images/optimized/crossfit-forza-960.webp 960w, assets/images/optimized/crossfit-forza-1280.webp 1280w, assets/images/optimized/crossfit-forza.webp 2000w" sizes="(max-width: 767px) 700px, 900px" width="960" height="640" loading="lazy" decoding="async" alt="Atleta durante un sollevamento con bilanciere al Covo"></figure>
+          </article>
+          <article class="cf-photo-panel card-tecnica">
+            <div class="cf-panel-copy"><span>03</span><h3>TECNICA</h3><p>Impari a controllare bilanciere, corpo e movimento prima di aumentare l'intensità.</p></div>
+            <figure class="cf-panel-media"><img src="assets/img/DSC01045-960.webp" srcset="assets/img/DSC01045-640.webp 640w, assets/img/DSC01045-960.webp 960w, assets/img/DSC01045-1280.webp 1280w" sizes="(max-width: 767px) 90vw, 480px" width="960" height="1440" loading="lazy" decoding="async" alt="Atleta al lavoro sugli anelli nel box IL COVO"></figure>
+          </article>
+          <article class="cf-photo-panel cf-photo-panel--reverse card-conditioning">
+            <div class="cf-panel-copy"><span>04</span><h3>CONDITIONING</h3><p>Alleni resistenza, capacità di lavoro e controllo anche quando aumenta la fatica.</p></div>
+            <figure class="cf-panel-media"><img src="assets/img/photo_2022-01-06_16-30-50.webp" width="851" height="703" loading="lazy" decoding="async" alt="Atleta durante un lavoro di conditioning al RowErg"></figure>
+          </article>
+          <article class="cf-photo-panel card-coaching">
+            <div class="cf-panel-copy"><span>05</span><h3>COACHING</h3><p>Il coach osserva, corregge e adatta ogni esercizio al tuo livello.</p></div>
+            <figure class="cf-panel-media"><img src="assets/img/photo_2022-04-26_10-48-04.webp" width="853" height="1280" loading="lazy" decoding="async" alt="Coach che presenta il lavoro alla classe"></figure>
+          </article>
+          <article class="cf-photo-panel cf-photo-panel--reverse card-insieme">
+            <div class="cf-panel-copy"><span>06</span><h3>INSIEME</h3><p>Ti alleni per i tuoi obiettivi, sostenuto da persone che affrontano il percorso con te.</p></div>
+            <figure class="cf-panel-media"><img src="assets/images/optimized/crossfit-insieme-960.webp" srcset="assets/images/optimized/crossfit-insieme-960.webp 960w, assets/images/optimized/crossfit-insieme-1280.webp 1280w, assets/images/optimized/crossfit-insieme.webp 2000w" sizes="(max-width: 767px) 700px, 900px" width="960" height="640" loading="lazy" decoding="async" alt="Gruppo di atleti del Covo dopo l'allenamento"></figure>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-section cf-class">
+    <div class="cf-container">
+      <div class="cf-section-head"><span class="cf-kicker">Una classe</span><h2>60 MINUTI. <br><em>NIENTE TEMPO PERSO</em></h2><p>Ogni classe segue una struttura precisa. Sai sempre cosa stai facendo, perché lo stai facendo e come adattarlo al tuo livello.</p></div>
+      <div class="cf-timeline">
+        <article><span>01</span><h3>Briefing e warm-up</h3><p>Il coach presenta il lavoro e prepara movimenti e articolazioni.</p></article>
+        <article><span>02</span><h3>Tecnica o forza</h3><p>Impari, migliori e costruisci capacità reali.</p></article>
+        <article><span>03</span><h3>Workout del giorno</h3><p>Metti insieme ciò che hai allenato con intensità controllata.</p></article>
+        <article><span>04</span><h3>Recupero e feedback</h3><p>Defaticamento, confronto e indicazioni per continuare a migliorare.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-section cf-start" data-cf-dark>
+    <div class="cf-container">
+      <div class="cf-section-head"><span class="cf-kicker cf-kicker--dark">Per ogni livello</span><h2>NON DEVI ESSERE <br>IN FORMA <br>PER <em>INIZIARE</em></h2><p>Non devi prepararti prima di venire. Il coach modifica carichi, movimenti e intensità per permetterti di allenarti in sicurezza e progredire con continuità.</p></div>
+      <div class="cf-profile-grid">
+        <article><span>01</span><h3>Parti da zero</h3><p>Impari le basi con progressioni semplici e sostenibili.</p></article>
+        <article><span>02</span><h3>Ti alleni già, ma senza metodo</h3><p>Trasforma l'impegno in progressi misurabili.</p></article>
+        <article><span>03</span><h3>Vuoi diventare più forte e completo</h3><p>Costruisci capacità che lavorano insieme.</p></article>
+      </div>
+      <a href="/prenota-prova?type=trial&amp;discipline=crossfit" class="cf-btn cf-btn--red">Prenota la tua prova</a>
+    </div>
+  </section>
+
+  <!-- Testimonianze: stesse 3 video-testimonianze reali della home -->
+  <section id="testi">
+    <div class="sh"><h2 class="shh home-section-title">Le loro <em>storie</em></h2><p class="home-section-subtitle">Esperienze vere di chi ha scelto di iniziare.</p></div>
+    <div class="testi-video-grid">
+      <div class="testi-video-card">
+        <div class="testi-video-wrap">
+          <video src="assets/video/testimonials/testimonianza-1.mp4"
+            data-poster="assets/images/testimonials/testimonianza-1-poster.jpg"
+            muted
+            preload="none" controls playsinline
+            class="testi-video"></video>
+          <div class="testi-video-overlay"></div>
+        </div>
+        <div class="testi-video-info">
+          <div class="tw">ELEONORA</div>
+          <div class="tr">"A livello fisico sono cambiata molto perché da marzo ad oggi ho perso 15 chili, non mi sentivo bene con me stessa e non pensavo di trovare qualcosa che mi desse la voglia di riuscire a migliorare. Ora mi sento decisamente meglio con me stessa."</div>
+        </div>
+      </div>
+      <div class="testi-video-card">
+        <div class="testi-video-wrap">
+          <video src="assets/video/testimonials/testimonianza-2.mp4"
+            data-poster="assets/images/testimonials/testimonianza-2-poster.jpg"
+            muted
+            preload="none" controls playsinline
+            class="testi-video"></video>
+          <div class="testi-video-overlay"></div>
+        </div>
+        <div class="testi-video-info">
+          <div class="tw">SIMONE</div>
+          <div class="tr">"A livello fisico devo dire che sono cambiato quando ho iniziato ero molto 'secco' adesso invece ho un fisico abbastanza atletico. Anche a livello comportamentale ho visto dei cambiamenti ho più energia anche nella vita di tutti i giorni."</div>
+        </div>
+      </div>
+      <div class="testi-video-card">
+        <div class="testi-video-wrap">
+          <video src="assets/video/testimonials/testimonianza-3.mp4"
+            data-poster="assets/images/testimonials/testimonianza-3-poster.jpg"
+            muted
+            preload="none" controls playsinline
+            class="testi-video"></video>
+          <div class="testi-video-overlay"></div>
+        </div>
+        <div class="testi-video-info">
+          <div class="tw">LORELLA</div>
+          <div class="tr">"Ho provato e mi è piaciuto tantissimo adesso è un anno e mezzo che mi alleno. L’allenamento è completamente diverso da quello della palestra perché è sempre diverso! ed è per questo che mi piace molto."</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cf-final">
+    <div class="cf-container"><h2>IL PRIMO ALLENAMENTO <br>È QUELLO CHE CONTA</h2><p>Prenota la Start Experience. Costa 20 € e, se ti iscrivi entro 10 giorni, li recuperi interamente sul primo abbonamento.</p><a href="/prenota-prova?type=trial&amp;discipline=crossfit" class="cf-btn cf-btn--black">Prenota la tua prova</a></div>
+  </section>
+</main>
+
+<script src="assets/vendor/gsap-3.12.5/gsap.min.js" defer is:inline></script>
+<script src={`assets/js/crossfit.js?v=${V}`} defer is:inline></script>
+<script src={`assets/js/hero-video.js?v=${V}`} defer is:inline></script>
+</BaseLayout>

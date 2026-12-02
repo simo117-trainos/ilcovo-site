@@ -1,0 +1,9 @@
+---
+/**
+ * Banner e gestione del consenso cookie. Il banner (#ilcovo-cookie-banner) viene creato
+ * da privacy-consent.js, che resta un file statico non modificato (contiene anche
+ * il caricamento condizionato dei pixel): qui c'è l'unico punto in cui viene incluso.
+ */
+import { V } from '../config';
+---
+<script src={`/assets/js/privacy-consent.js?v=${V}`} defer is:inline></script>

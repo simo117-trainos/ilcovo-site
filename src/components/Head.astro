@@ -1,0 +1,65 @@
+---
+/**
+ * Contenuto dell'<head> comune a tutte le pagine: meta, canonical, Open Graph/Twitter,
+ * favicon, preload dei font, CSS e script del consenso cookie.
+ * Slot (nell'ordine in cui finiscono nell'HTML):
+ *  - "head": JSON-LD, commenti e preload specifici della pagina (prima dei preload font)
+ *  - "head-end": <style>/<noscript> della pagina (dopo i CSS, prima del consenso)
+ *  - "head-after-consent": stili inline da mettere dopo lo script del consenso
+ */
+import CookieConsent from './CookieConsent.astro';
+import { V, OG_IMAGE } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  robots?: string;
+  /** Open Graph + Twitter card (false: nessun meta social) */
+  social?: boolean;
+  /** descrizione social diversa dalla meta description */
+  socialDescription?: string;
+  androidIcon?: boolean;
+  /** percorsi dei CSS (default: solo styles.css, relativo come nelle pagine originali) */
+  css?: string[];
+}
+
+const {
+  title, description, canonical, robots,
+  social = true, socialDescription = description, androidIcon = true,
+  css = [`assets/css/styles.css?v=${V}`],
+} = Astro.props;
+---
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+<meta name="description" content={description}>
+{robots && <meta name="robots" content={robots}>}
+<link rel="canonical" href={canonical}>
+{social && (
+  <>
+<meta property="og:locale" content="it_IT">
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={socialDescription}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={OG_IMAGE}>
+<meta property="og:site_name" content="IL COVO CrossFit Ivrea">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={socialDescription}>
+<meta name="twitter:image" content={OG_IMAGE}>
+  </>
+)}
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+{androidIcon && <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">}
+<slot name="head" />
+<link rel="preload" href="/assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href={css[0]}>
+{css.slice(1).map((href) => <link rel="stylesheet" href={href}>)}
+<slot name="head-end" />
+<CookieConsent />
+<slot name="head-after-consent" />

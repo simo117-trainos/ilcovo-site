@@ -1,0 +1,20 @@
+{
+  "name": "ilcovo-sito",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Sito di IL COVO CrossFit Ivrea (Astro, output statico)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "serve": "DEV_DOCROOT=dist php -S 127.0.0.1:8080 -t dist dev/router.php",
+    "astro": "astro"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  }
+}
