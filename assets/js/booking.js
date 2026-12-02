@@ -1004,7 +1004,7 @@ function validateForm(form) {
     const isWithinBookingWindow = !maxBookingDate || !preferredDay || preferredDay <= maxBookingDate;
     const hasValidPreference = !!discipline && hasClassSlot && isWithinBookingWindow;
     classError.textContent = !isWithinBookingWindow
-      ? "Questa data non è prenotabile online: scrivici su WhatsApp."
+      ? `La Start Experience è prenotabile fino al ${maxBookingDate.split("-").reverse().join("/")}.`
       : isStandardStartExperienceForm(form)
         ? "Seleziona il giorno e l'orario della Start Experience."
         : "Seleziona il giorno e l'orario della prova.";
