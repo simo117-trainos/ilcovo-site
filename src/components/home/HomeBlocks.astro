@@ -4,8 +4,8 @@
  * seconda riga 4 blocchi numeri uguali. Responsive in home.css (.hm-blocks).
  */
 const numeri = [
-  { etichetta: 'CrossFit', valore: 'Dal 2018', testo: 'Affiliato ufficiale CrossFit a Ivrea.' },
-  { etichetta: 'HYROX', valore: 'Dal 2026', testo: 'Training Club ufficiale.' },
+  { etichetta: 'CrossFit Affiliate', valore: '2018', testo: 'Box affiliato ufficiale CrossFit a Ivrea dal 2018.', ufficiale: true },
+  { etichetta: 'HYROX Training Club', valore: '2026', testo: 'Training Club ufficiale HYROX dal 2026.', ufficiale: true },
   { etichetta: 'Gare e trasferte', valore: 'In gara', testo: 'Organizziamo gare come TANDEM e trasferte alle gare HYROX.' },
   { etichetta: 'Ogni classe', valore: '60 min', testo: 'Per tutti i livelli, anche se riparti da zero.', chiaro: true },
 ];
@@ -39,15 +39,16 @@ const numeri = [
       <p class="hm-label hm-label--on-red">Start Experience</p>
       <div>
         <p class="hm-offer__price">20 €</p>
-        <p class="hm-offer__text">Online. Al COVO 25 €. <strong>Se ti iscrivi entro 10 giorni li recuperi tutti</strong> sul primo abbonamento.</p>
+        <p class="hm-offer__text">Un coach ti segue durante la prova. Online 20 €, al COVO 25 €. <strong>Se ti iscrivi entro 10 giorni li recuperi tutti</strong> sul primo abbonamento.</p>
       </div>
       <a href="/prenota-prova" class="hm-btn hm-btn--dark">Scegli il tuo slot →</a>
     </div>
   </div>
   <ul class="hm-blocks__stats" aria-label="IL COVO in breve">
     {numeri.map((n, i) => (
-      <li class:list={['hm-stat', 'hm-reveal', `hm-reveal--d${i}`, { 'hm-stat--light': n.chiaro }]}>
+      <li class:list={['hm-stat', 'hm-reveal', `hm-reveal--d${i}`, { 'hm-stat--light': n.chiaro, 'hm-stat--official': n.ufficiale }]}>
         <span class="hm-label">{n.etichetta}</span>
+        {n.ufficiale && <span class="hm-official">✓ Ufficiale</span>}
         <span class="hm-stat__value">{n.valore}</span>
         <span class="hm-stat__text">{n.testo}</span>
       </li>
