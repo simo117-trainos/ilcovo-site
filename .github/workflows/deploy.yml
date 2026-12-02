@@ -1,0 +1,77 @@
+# Build del sito Astro e pubblicazione dell'output (dist/) sul ramo `deploy`.
+# Hostinger (hPanel -> Git) pubblica il ramo `deploy` in public_html: quel ramo contiene
+# SOLO i file del sito pronti (HTML, assets, .htaccess, cronache/...), mai i sorgenti.
+#
+# - Automatico a ogni push su main.
+# - Manuale: Actions -> "Deploy sito" -> Run workflow (si può scegliere il ramo da pubblicare).
+#
+# Il ramo deploy riceve un commit nuovo sopra al precedente (storia lineare, solo avanti):
+# così il "git pull" di Hostinger è sempre un fast-forward e il push invia solo i file cambiati.
+name: Deploy sito
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installa dipendenze
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Controlli sull'output
+        run: |
+          test -f dist/index.html
+          test -f dist/.htaccess
+          test -f dist/cronache/.htaccess
+          test -f dist/components/footer.html
+          test ! -e dist/dev
+          echo "File in dist/: $(find dist -type f | wc -l)"
+
+      - name: Pubblica dist/ sul ramo deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          PUB="$RUNNER_TEMP/publish"
+          git init -q "$PUB"
+          cd "$PUB"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "$REMOTE"
+          git symbolic-ref HEAD refs/heads/deploy
+          # Se il ramo esiste già, il nuovo commit va sopra all'ultimo (senza scaricare i file nel disco)
+          if git ls-remote --exit-code --heads origin deploy >/dev/null; then
+            git fetch -q --depth=1 origin deploy
+            git reset -q --soft FETCH_HEAD
+          fi
+          # Indice = esattamente il contenuto di dist/ (compresi .htaccess e altri file nascosti;
+          # --force: i .gitignore dentro cronache/ non devono escludere nulla)
+          git --work-tree="$GITHUB_WORKSPACE/dist" add --all --force .
+          if git rev-parse -q --verify HEAD >/dev/null && git --work-tree="$GITHUB_WORKSPACE/dist" diff --cached --quiet; then
+            echo "Nessuna modifica da pubblicare."
+            exit 0
+          fi
+          git commit -q -m "Deploy ${GITHUB_SHA::7} (${GITHUB_REF_NAME})" -m "Build di ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}"
+          git push origin deploy
+          echo "Pubblicato: $(git rev-parse --short HEAD) sul ramo deploy"
