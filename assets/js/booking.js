@@ -613,7 +613,7 @@ Potete confermarmi disponibilita e orario?`;
 }
 function buildWaMessageTrial(p) {
   return (
-`Ciao IL COVO, vorrei ${p.product === "start_experience" ? "prenotare la Start Experience — 20 €" : "richiedere una prova gratuita"}.
+`Ciao IL COVO, vorrei ${p.product === "start_experience" ? "prenotare la Start Experience — 20 €" : "richiedere una Start Experience"}.
 
 Nome: ${p.fullName || "—"}
 WhatsApp: ${p.phone || "—"}
@@ -1004,7 +1004,7 @@ function validateForm(form) {
     const isWithinBookingWindow = !maxBookingDate || !preferredDay || preferredDay <= maxBookingDate;
     const hasValidPreference = !!discipline && hasClassSlot && isWithinBookingWindow;
     classError.textContent = !isWithinBookingWindow
-      ? `La Start Experience gratuita è prenotabile fino al ${maxBookingDate.split("-").reverse().join("/")}.`
+      ? "Questa data non è prenotabile online: scrivici su WhatsApp."
       : isStandardStartExperienceForm(form)
         ? "Seleziona il giorno e l'orario della Start Experience."
         : "Seleziona il giorno e l'orario della prova.";

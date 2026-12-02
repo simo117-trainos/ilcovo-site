@@ -77,7 +77,7 @@
     document.head.appendChild(themeScript);
   }
 
-  // CTA Prova Gratuita: open the choice page first, never the form directly.
+  // CTA Start Experience: open the choice page first, never the form directly.
   document.querySelectorAll('a[href*="/prenota-prova"]').forEach(link => {
     const href = link.getAttribute("href");
     if (!href) return;
