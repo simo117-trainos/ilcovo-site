@@ -182,7 +182,8 @@
     display:inline;
   }
 }
-.home-page .home-section-subtitle {
+.home-page .home-section-subtitle,
+.cf-page #testi .home-section-subtitle {
   max-width:42rem; margin:1.1rem auto 0; color:rgba(255,255,255,.78); text-align:center;
   font:400 clamp(1rem,1.2vw,1.15rem)/1.75 var(--body-font);
 }
@@ -4555,7 +4556,9 @@ body.hyrox-page .site-footer__cta .btn:hover {
 .home-page .home-section-title,
 .home-page .home-section-title *,
 .home-page #hyrox .home-section-title,
-.home-page #hyrox .home-section-title * {
+.home-page #hyrox .home-section-title *,
+.cf-page #testi .home-section-title,
+.cf-page #testi .home-section-title * {
   font-family:"Anton",sans-serif;
   font-size:clamp(3rem,5vw,5.25rem);
   line-height:.92;
@@ -6305,7 +6308,8 @@ nav#nav.site-header .nav-actions {
 }
 
 .home-page #capabilities .home-section-title em,
-.home-page #testi .shh em {
+.home-page #testi .shh em,
+.cf-page #testi .shh em {
   color:#e8dfcf;
 }
 
