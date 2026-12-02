@@ -647,6 +647,17 @@ main[tabindex="-1"]:focus { outline:none }
 .booking-card .booking-card-text,
 .booking-card .booking-credit-note { display:block }
 .booking-card .booking-card-title { display:block; font-weight:700 }
+/* Movimento ridotto: niente animazioni/transizioni CSS, contenuti "reveal" subito visibili,
+   video decorativo dell'hero CrossFit fermo (resta la sua immagine poster come sfondo). */
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important; animation-iteration-count:1!important;
+    transition-duration:.01ms!important; scroll-behavior:auto!important;
+  }
+  .rUp,.rL { opacity:1!important; transform:none!important }
+  .crossfit-hero { background:#000 url("../images/video-posters/crossfit-hero.webp") center/cover no-repeat!important }
+  .crossfit-hero-video { display:none!important }
+}
 html { background:#000; color:#fff; font-family:var(--body-font); overflow-x:hidden; cursor:auto }
 ::selection { background:var(--red); color:#fff }
 nav { position:fixed; top:0; left:0; right:0; z-index:300; display:flex; justify-content:space-between; align-items:center; padding:1.8rem 5vw; transition:background-color .28s ease, box-shadow .28s ease, border-color .28s ease, padding .4s ease }

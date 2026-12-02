@@ -173,6 +173,19 @@
     });
   }
 
+  // Video testimonianze: nome accessibile e citazione testuale sotto il video collegata
+  // come trascrizione breve (aria-describedby). Fatto qui per non toccare il markup dei <video>.
+  document.querySelectorAll(".testi-video").forEach((video, index) => {
+    const card = video.closest(".testi-video-card");
+    const name = card?.querySelector(".tw")?.textContent?.trim();
+    const quote = card?.querySelector(".tr");
+    if (name && !video.hasAttribute("aria-label")) video.setAttribute("aria-label", `Video testimonianza di ${name.charAt(0)}${name.slice(1).toLowerCase()}`);
+    if (quote) {
+      quote.id = quote.id || `testimonianza-${index + 1}-testo`;
+      video.setAttribute("aria-describedby", quote.id);
+    }
+  });
+
   const testimonialMq = window.matchMedia("(max-width: 767px)");
 
   const setupTestimonialPreviews = () => {
@@ -201,6 +214,7 @@
         playButton.className = "testi-video-play";
         const name = video.closest(".testi-video-card")?.querySelector(".tw")?.textContent?.trim();
         playButton.setAttribute("aria-label", name ? `Riproduci la testimonianza di ${name}` : "Riproduci testimonianza");
+        if (video.getAttribute("aria-describedby")) playButton.setAttribute("aria-describedby", video.getAttribute("aria-describedby"));
         wrap.appendChild(playButton);
       }
 
