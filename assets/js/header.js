@@ -70,12 +70,9 @@
   document.head.appendChild(mobileUiStyle);
 
   // Booking-specific visual system lives in dedicated files.
+  // booking-theme.css è già collegato nell'<head> delle pagine di prenotazione:
+  // qui si carica solo lo script (prima il CSS veniva scaricato due volte).
   if (document.body.classList.contains("booking-page")) {
-    const themeCss = document.createElement("link");
-    themeCss.rel = "stylesheet";
-    themeCss.href = "assets/css/booking-theme.css?v=2";
-    document.head.appendChild(themeCss);
-
     const themeScript = document.createElement("script");
     themeScript.src = "assets/js/booking-theme.js?v=2";
     themeScript.async = false;
@@ -141,7 +138,7 @@
       if (video.dataset.mobilePreview === "playing") return;
 
       video.controls = false;
-      video.preload = "metadata";
+      // Niente preload: il poster basta finché non si preme play (risparmio dati su mobile).
       video.dataset.mobilePreview = "ready";
 
       if (!playButton) {
