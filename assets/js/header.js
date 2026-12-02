@@ -183,9 +183,12 @@
 
   // Poster dei video testimonianza (data-poster): caricati solo quando il video
   // si avvicina allo schermo, così non rubano banda all'inizio della pagina.
+  // Su desktop, dove i controlli sono visibili, a quel punto si leggono anche i
+  // metadati (durata nei controlli, come prima); su mobile basta il poster.
   const lazyPosterVideos = document.querySelectorAll("video[data-poster]");
   const applyPoster = video => {
     if (!video.getAttribute("poster")) video.setAttribute("poster", video.dataset.poster);
+    if (!testimonialMq.matches && video.preload === "none") video.preload = "metadata";
   };
   if (lazyPosterVideos.length && "IntersectionObserver" in window) {
     const posterObserver = new IntersectionObserver(entries => {
