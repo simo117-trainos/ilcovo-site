@@ -1,12 +1,18 @@
 ---
-/** Chiusura rossa con CTA finale. */
+/** Chiusura rossa con CTA finale. Testi e link personalizzabili per pagina. */
+interface Props { titolo?: string; testo?: string; href?: string }
+const {
+  titolo = 'Il primo allenamento <br class="hm-br-desktop">è quello che conta.',
+  testo = 'Start Experience 20 € · li recuperi se ti iscrivi entro 10 giorni.',
+  href = '/prenota-prova',
+} = Astro.props;
 ---
 <section class="hm-section hm-closing" aria-labelledby="hm-closing-title">
   <div class="hm-closing__box hm-reveal">
     <div>
-      <h2 class="hm-closing__title" id="hm-closing-title">Il primo allenamento <br class="hm-br-desktop">è quello che conta.</h2>
-      <p class="hm-closing__text">Start Experience 20 € · li recuperi se ti iscrivi entro 10 giorni.</p>
+      <h2 class="hm-closing__title" id="hm-closing-title" set:html={titolo}></h2>
+      <p class="hm-closing__text">{testo}</p>
     </div>
-    <a href="/prenota-prova" class="hm-btn hm-btn--dark hm-btn--lg">Prenota la prova →</a>
+    <a href={href} class="hm-btn hm-btn--dark hm-btn--lg">Prenota la prova →</a>
   </div>
 </section>

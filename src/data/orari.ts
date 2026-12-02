@@ -45,11 +45,11 @@ export const ETICHETTA_BREVE: Record<TipoClasse, string | null> = {
  * Dati compatti per lo script della home: { "1": [["09:00","CrossFit"], ...], ... }
  * Solo le classi guidate (niente Open Gym).
  */
-export function orariPerChip(): Record<string, [string, string][]> {
+export function orariPerChip(solo?: TipoClasse): Record<string, [string, string][]> {
   const out: Record<string, [string, string][]> = {};
   for (const g of SETTIMANA) {
     out[g.numero] = g.classi
-      .filter((c) => ETICHETTA_BREVE[c.tipo])
+      .filter((c) => ETICHETTA_BREVE[c.tipo] && (!solo || c.tipo === solo))
       .map((c) => [c.ora, ETICHETTA_BREVE[c.tipo] as string]);
   }
   return out;
