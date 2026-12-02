@@ -2,7 +2,8 @@
   const mount = document.querySelector("[data-site-footer]");
   if (!mount) return;
 
-  const footerUrl = new URL("components/footer.html?v=1", document.baseURI);
+  // Percorso assoluto: funziona da qualsiasi pagina (anche /cronache/) senza dipendere da <base>.
+  const footerUrl = new URL("/components/footer.html?v=2", window.location.origin);
 
   fetch(footerUrl)
     .then(response => {

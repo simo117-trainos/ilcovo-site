@@ -2,6 +2,9 @@ DirectoryIndex index.html
 
 RewriteEngine On
 
+# Strumenti di sviluppo e configurazioni: mai accessibili dal web.
+RewriteRule ^(dev|\.claude|\.git)(/|$) - [F,L]
+
 # Canonicalize existing root HTML pages before resolving relative assets.
 # Real directories are left untouched; campaign query strings are preserved.
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
@@ -23,7 +26,10 @@ RewriteRule ^attrezzature/?$ / [R=302,L]
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
 RewriteRule ^index\.html$ / [R=301,L]
 
-# Redirect qualsiasi .html alla versione senza estensione
+# Redirect qualsiasi .html alla versione senza estensione.
+# Esclusi i frammenti caricati via JS (components/) e gli asset: altrimenti
+# /components/footer.html finisce su /components/footer e va in 404.
+RewriteCond %{REQUEST_URI} !^/(components|assets)/ [NC]
 RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
 RewriteRule ^(.+?)\.html$ /$1 [R=301,L]
 
