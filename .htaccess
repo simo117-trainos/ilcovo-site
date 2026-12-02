@@ -2,8 +2,13 @@ DirectoryIndex index.html
 
 RewriteEngine On
 
-# Strumenti di sviluppo e configurazioni: mai accessibili dal web.
-RewriteRule ^(dev|\.claude|\.git)(/|$) - [F,L]
+# Strumenti di sviluppo, configurazioni e pagine archiviate: mai accessibili dal web.
+RewriteRule ^(dev|_archivio|\.claude|\.git)(/|$) - [F,L]
+
+# Vecchia landing campagna (scaduta il 30/09/2026): 301 alla prenotazione.
+# Deve stare PRIMA delle regole su slash finale e .html, che altrimenti la
+# intercettano. La query string (utm_*) passa da sola (nessun QSD, nessun "?").
+RewriteRule ^start-experience(\.html)?/?$ /prenota-prova [R=301,L]
 
 # Canonicalize existing root HTML pages before resolving relative assets.
 # Real directories are left untouched; campaign query strings are preserved.

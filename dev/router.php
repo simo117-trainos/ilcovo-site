@@ -17,6 +17,14 @@ function redirect(string $to, int $code): never {
     exit;
 }
 
+// Cartelle mai accessibili dal web (come .htaccess)
+if (preg_match('#^/(dev|_archivio|\.claude|\.git)(/|$)#', $uri)) {
+    http_response_code(403); exit('Forbidden');
+}
+// Vecchia landing campagna -> prenotazione (query string mantenuta)
+if (preg_match('#^/start-experience(\.html)?/?$#', $uri)) {
+    redirect('/prenota-prova' . $q, 301);
+}
 // /nome/ -> /nome se esiste nome.html
 if (preg_match('#^/([A-Za-z0-9_-]+)/$#', $uri, $m) && is_file("$root/{$m[1]}.html")) {
     redirect('/' . $m[1] . $q, 301);
