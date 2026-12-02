@@ -21,12 +21,23 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ilcovocrossfitivrea.com/" },
+    { "@type": "ListItem", "position": 2, "name": "HYROX", "item": "https://ilcovocrossfitivrea.com/hyrox" }
+  ]
+}
+</script>
 <link rel="preload" href="/assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261202-perf">
-<script src="/assets/js/privacy-consent.js?v=20260817" defer></script>
+<link rel="stylesheet" href="assets/css/styles.css?v=20261202f2">
+<script src="/assets/js/privacy-consent.js?v=20261202f2" defer></script>
 </head>
 <body class="hyrox-page">
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
 
 <nav id="nav" class="site-header">
   <div class="nav-container">
@@ -48,6 +59,8 @@
   </div>
   </div>
 </nav>
+
+<main id="contenuto" tabindex="-1">
 
 <!-- ══════════════════════════════════════
      HERO
@@ -128,7 +141,7 @@
       <p class="hxp-how-sub">Corri. Affronta una stazione. Ripeti per otto volte.</p>
     </div>
 
-    <div class="hxp-stations hyrox-stations-viewport">
+    <div class="hxp-stations hyrox-stations-viewport" role="region" aria-label="Le 8 stazioni HYROX" tabindex="0">
       <div class="hxp-station-track hyrox-stations-track">
         <div class="hxp-station hyrox-station-card rUp d1">
           <div class="hxp-station-media">
@@ -326,19 +339,19 @@
 
     <div class="hxp-who">
       <div class="hxp-who-card rUp d1">
-        <h4>Parti da zero</h4>
+        <h3>Parti da zero</h3>
         <p>Nessuna esperienza richiesta. Il coach calibra carichi e intensità al tuo livello attuale. La Start Experience costa 20 € e viene scalata dal primo abbonamento se ti iscrivi entro 10 giorni.</p>
       </div>
       <div class="hxp-who-card rUp d2">
-        <h4>Vieni dal CrossFit</h4>
+        <h3>Vieni dal CrossFit</h3>
         <p>Hai già una base atletica. HYROX è il format competitivo su cui convogliare allenamento e ambizione.</p>
       </div>
       <div class="hxp-who-card rUp d3">
-        <h4>Sei un runner</h4>
+        <h3>Sei un runner</h3>
         <p>La corsa è la tua base. HYROX aggiunge il lavoro funzionale che trasforma un runner in un atleta completo.</p>
       </div>
       <div class="hxp-who-card rUp d4">
-        <h4>Vuoi competere</h4>
+        <h3>Vuoi competere</h3>
         <p>Prepara la tua prima gara HYROX con un programma strutturato. O migliora il tuo tempo con coaching dedicato.</p>
       </div>
     </div>
@@ -359,6 +372,8 @@
   </div>
 </section>
 
+</main>
+
 <script>
 // Nav
 const navEl = document.getElementById('nav');
@@ -372,10 +387,13 @@ const io = new IntersectionObserver(entries => {
 document.querySelectorAll('.rUp,.rL').forEach(el => io.observe(el));
 </script>
 
-<div data-site-footer></div>
-<script src="assets/js/hero-video.js?v=20261202-perf" defer></script>
-<script src="assets/js/header.js?v=20261202-perf" defer></script>
-<script src="assets/js/footer.js?v=20261202" defer></script>
+<div data-site-footer>
+  <!-- Contatti in HTML statico (NAP) per chi non esegue JS: footer.js sostituisce questo blocco con il footer completo -->
+  <address class="site-nap">IL COVO CrossFit Ivrea · Corso Vercelli 332/E, Ivrea (TO) · <a href="tel:+393517585721">+39 351 758 5721</a> · <a href="mailto:info@ilcovocrossfitivrea.com">info@ilcovocrossfitivrea.com</a></address>
+</div>
+<script src="assets/js/hero-video.js?v=20261202f2" defer></script>
+<script src="assets/js/header.js?v=20261202f2" defer></script>
+<script src="assets/js/footer.js?v=20261202f2" defer></script>
 </body>
 </html>
 

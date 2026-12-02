@@ -21,12 +21,23 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ilcovocrossfitivrea.com/" },
+    { "@type": "ListItem", "position": 2, "name": "CrossFit", "item": "https://ilcovocrossfitivrea.com/crossfit" }
+  ]
+}
+</script>
 <link rel="preload" href="/assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261202-perf">
-<script src="/assets/js/privacy-consent.js?v=20260817" defer></script>
+<link rel="stylesheet" href="assets/css/styles.css?v=20261202f2">
+<script src="/assets/js/privacy-consent.js?v=20261202f2" defer></script>
 </head>
 <body class="cf-page">
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
 <nav id="nav" class="site-header cf-nav cf-nav--light">
   <div class="nav-container">
   <a href="/" class="nav-logo nav-brand" aria-label="IL COVO">
@@ -48,7 +59,7 @@
   </div>
 </nav>
 
-<main>
+<main id="contenuto" tabindex="-1">
   <section class="cf-hero crossfit-hero">
     <video
       class="crossfit-hero-video"
@@ -81,7 +92,7 @@
         <h2><span>OGNI GIORNO</span> <em>CAMBIA IL WORKOUT</em></h2>
         <p>Il workout cambia, il metodo resta. Non ti alleni mai senza una direzione.<br>Ogni allenamento ha uno scopo preciso dentro un percorso costruito per farti migliorare.</p>
       </div>
-      <div class="cf-photo-viewport">
+      <div class="cf-photo-viewport" role="region" aria-label="Il programma CrossFit" tabindex="0">
         <div class="cf-photo-track">
           <article class="cf-photo-panel card-programmazione">
             <div class="cf-panel-copy"><span>01</span><h3>PROGRAMMAZIONE</h3><p>Ogni allenamento fa parte di un percorso costruito per farti migliorare nel tempo.</p></div>
@@ -192,10 +203,13 @@
 </main>
 
 <script src="assets/vendor/gsap-3.12.5/gsap.min.js" defer></script>
-<script src="assets/js/crossfit.js?v=20261202-perf" defer></script>
-<script src="assets/js/hero-video.js?v=20261202-perf" defer></script>
-<div data-site-footer></div>
-<script src="assets/js/header.js?v=20261202-perf" defer></script>
-<script src="assets/js/footer.js?v=20261202" defer></script>
+<script src="assets/js/crossfit.js?v=20261202f2" defer></script>
+<script src="assets/js/hero-video.js?v=20261202f2" defer></script>
+<div data-site-footer>
+  <!-- Contatti in HTML statico (NAP) per chi non esegue JS: footer.js sostituisce questo blocco con il footer completo -->
+  <address class="site-nap">IL COVO CrossFit Ivrea · Corso Vercelli 332/E, Ivrea (TO) · <a href="tel:+393517585721">+39 351 758 5721</a> · <a href="mailto:info@ilcovocrossfitivrea.com">info@ilcovocrossfitivrea.com</a></address>
+</div>
+<script src="assets/js/header.js?v=20261202f2" defer></script>
+<script src="assets/js/footer.js?v=20261202f2" defer></script>
 </body>
 </html>

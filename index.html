@@ -21,34 +21,71 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+<!-- TODO dati strutturati: aggiungere "geo" (GeoCoordinates latitude/longitude) e "hasMap"
+     (link alla scheda Google Maps) quando il proprietario li fornisce, e "postalCode" dopo aver
+     verificato il CAP dell'indirizzo. Orari: ricavati da /orari (inizio prima classe - fine ultima
+     classe, classi da 60 minuti); se cambiano gli orari va aggiornato anche questo blocco. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ExerciseGym",
-  "name": "IL COVO CrossFit Ivrea",
-  "url": "https://ilcovocrossfitivrea.com/",
-  "telephone": "+39 351 758 5721",
-  "email": "info@ilcovocrossfitivrea.com",
-  "logo": "https://ilcovocrossfitivrea.com/assets/img/wolf-logo.png",
-  "image": "https://ilcovocrossfitivrea.com/assets/images/social/il-covo-og.jpg",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Corso Vercelli 332/E",
-    "addressLocality": "Ivrea",
-    "addressRegion": "TO",
-    "addressCountry": "IT"
-  }
+  "@graph": [
+    {
+      "@type": "ExerciseGym",
+      "@id": "https://ilcovocrossfitivrea.com/#gym",
+      "name": "IL COVO CrossFit Ivrea",
+      "alternateName": "IL COVO",
+      "description": "Box CrossFit affiliato e HYROX Training Club a Ivrea: classi CrossFit, HYROX e Functional Training guidate da coach, per ogni livello.",
+      "url": "https://ilcovocrossfitivrea.com/",
+      "telephone": "+39 351 758 5721",
+      "email": "info@ilcovocrossfitivrea.com",
+      "logo": "https://ilcovocrossfitivrea.com/assets/img/wolf-logo.png",
+      "image": [
+        "https://ilcovocrossfitivrea.com/assets/images/social/il-covo-og.jpg",
+        "https://ilcovocrossfitivrea.com/assets/images/optimized/home-crossfit-card.webp",
+        "https://ilcovocrossfitivrea.com/assets/images/optimized/home-hyrox-card.webp"
+      ],
+      "priceRange": "85-149 € al mese",
+      "currenciesAccepted": "EUR",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Corso Vercelli 332/E",
+        "addressLocality": "Ivrea",
+        "addressRegion": "TO",
+        "addressCountry": "IT"
+      },
+      "areaServed": { "@type": "City", "name": "Ivrea" },
+      "sameAs": [
+        "https://www.instagram.com/ilcovocrossfitivrea/",
+        "https://www.facebook.com/ilcovocrossfitivrea/"
+      ],
+      "knowsAbout": ["CrossFit", "HYROX", "Functional Training"],
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Wednesday", "Friday"], "opens": "09:00", "closes": "20:30" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Thursday"], "opens": "07:15", "closes": "20:30" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "13:00" }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ilcovocrossfitivrea.com/#website",
+      "url": "https://ilcovocrossfitivrea.com/",
+      "name": "IL COVO CrossFit Ivrea",
+      "inLanguage": "it-IT",
+      "publisher": { "@id": "https://ilcovocrossfitivrea.com/#gym" }
+    }
+  ]
 }
 </script>
 <link rel="preload" href="/assets/img/home-hero-mobile.avif" as="image" type="image/avif" media="(max-width: 767px)" fetchpriority="high">
 <link rel="preload" href="/assets/img/home-hero.avif" as="image" type="image/avif" media="(min-width: 768px)" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261202-perf">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261202f2">
 <noscript><style>.rUp,.rL{opacity:1!important;transform:none!important}</style></noscript>
-<script src="/assets/js/privacy-consent.js?v=20260817" defer></script>
+<script src="/assets/js/privacy-consent.js?v=20261202f2" defer></script>
 </head>
 <body class="home-page">
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
 
 <nav id="nav" class="site-header">
   <div class="nav-container">
@@ -71,6 +108,8 @@
   </div>
 </nav>
 
+<main id="contenuto" tabindex="-1">
+
 <section id="intro" data-header-theme="dark">
 
   <div id="bg-overlay"></div>
@@ -81,7 +120,7 @@
         <span class="home-hero-line">QUI NON TI ALLENI</span>
         <span class="home-hero-line">A <em>CASO</em></span>
       </h1>
-      <p>CrossFit, HYROX e coaching per costruire forza, metodo e continuità.</p>
+      <p>CrossFit, HYROX e coaching a Ivrea per costruire forza, metodo e continuità.</p>
       <a href="/prenota-prova?type=trial" class="btn btn-red">Prenota la tua prova</a>
     </div>
   </div>
@@ -234,10 +273,15 @@
   </section>
 </div>
 
-<script src="assets/js/main.js?v=20261202-perf" defer></script>
-<div data-site-footer></div>
-<script src="assets/js/header.js?v=20261202-perf" defer></script>
-<script src="assets/js/footer.js?v=20261202" defer></script>
+</main>
+
+<script src="assets/js/main.js?v=20261202f2" defer></script>
+<div data-site-footer>
+  <!-- Contatti in HTML statico (NAP) per chi non esegue JS: footer.js sostituisce questo blocco con il footer completo -->
+  <address class="site-nap">IL COVO CrossFit Ivrea · Corso Vercelli 332/E, Ivrea (TO) · <a href="tel:+393517585721">+39 351 758 5721</a> · <a href="mailto:info@ilcovocrossfitivrea.com">info@ilcovocrossfitivrea.com</a></address>
+</div>
+<script src="assets/js/header.js?v=20261202f2" defer></script>
+<script src="assets/js/footer.js?v=20261202f2" defer></script>
 
 </body>
 </html>

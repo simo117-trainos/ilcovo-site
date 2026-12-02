@@ -646,7 +646,7 @@ function showSuccess(successEl, waUrl) {
   if (waNote) waNote.hidden = !waUrl;
   if (waLink && waUrl) waLink.href = waUrl;
 
-  setTimeout(() => successEl.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
+  setTimeout(() => successEl.scrollIntoView({ behavior: scrollBehavior(), block: "center" }), 80);
 }
 
 // ══════════════════════════════════════════════════════════════
@@ -655,24 +655,20 @@ function showSuccess(successEl, waUrl) {
 
 const bookingCards = document.querySelectorAll(".booking-card");
 
+// Le card sono pulsanti "disclosure" (aria-expanded + aria-controls verso il form):
+// entrambe restano raggiungibili col Tab, senza frecce che selezionano e fanno scorrere.
 bookingCards.forEach(card => {
   card.addEventListener("click", () => selectCard(card, true));
-  card.addEventListener("keydown", event => {
-    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
-    event.preventDefault();
-    const direction = event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 1;
-    const currentIndex = Array.from(bookingCards).indexOf(card);
-    const nextCard = bookingCards[(currentIndex + direction + bookingCards.length) % bookingCards.length];
-    selectCard(nextCard, true);
-    nextCard.focus();
-  });
 });
+
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const scrollBehavior = () => (prefersReducedMotion() ? "auto" : "smooth");
 
 function scrollToForm(section) {
   const header = document.getElementById("nav");
   const headerHeight = header ? header.getBoundingClientRect().height : 0;
   const top = section.getBoundingClientRect().top + window.scrollY - headerHeight - 20;
-  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  window.scrollTo({ top: Math.max(0, top), behavior: scrollBehavior() });
 }
 
 function selectCard(card, shouldScroll = false) {
@@ -681,8 +677,7 @@ function selectCard(card, shouldScroll = false) {
     const isActive = c === card;
     c.classList.toggle("is-active", isActive);
     c.classList.toggle("is-inactive", !isActive);
-    c.setAttribute("aria-selected", String(isActive));
-    c.tabIndex = isActive ? 0 : -1;
+    c.setAttribute("aria-expanded", String(isActive));
   });
   document.querySelectorAll(".booking-form-section").forEach(s => { s.hidden = true; });
   const section = document.getElementById("form-" + type);
@@ -775,7 +770,7 @@ function chooseAvailability(value) {
 function renderClassTimes(option) {
   const selectedTime = getVal(trialForm, "preferred-time");
   if (!option) return "";
-  return `<div class="booking-dialog-slots" aria-label="Scegli orario">${option.slots.map(slot => `
+  return `<div class="booking-dialog-slots" role="group" aria-label="Scegli orario">${option.slots.map(slot => `
     <button type="button" aria-pressed="${selectedTime === slot.time && getVal(trialForm, "preferred-day") === option.dateKey}" class="booking-dialog-option${selectedTime === slot.time && getVal(trialForm, "preferred-day") === option.dateKey ? " is-selected" : ""}" data-time="${slot.time}">
       ${slot.time}
     </button>`).join("")}</div>`;
@@ -790,8 +785,8 @@ function renderClassDialog() {
   selectedDialogDay = options.some(option => option.dateKey === selectedDialogDay) ? selectedDialogDay : savedDay || "";
   const selectedOption = options.find(option => option.dateKey === selectedDialogDay);
   classDialogOptions.innerHTML = `
-    <div class="booking-dialog-days" role="tablist" aria-label="Scegli giorno">
-      ${options.map(option => `<button type="button" role="tab" aria-selected="${option.dateKey === selectedDialogDay}" class="booking-dialog-day${option.dateKey === selectedDialogDay ? " is-selected" : ""}" data-day="${option.dateKey}" data-discipline="${option.discipline}">${option.dayLabel.toUpperCase()} ${option.shortDate}</button>`).join("")}
+    <div class="booking-dialog-days" role="group" aria-label="Scegli giorno">
+      ${options.map(option => `<button type="button" aria-pressed="${option.dateKey === selectedDialogDay}" class="booking-dialog-day${option.dateKey === selectedDialogDay ? " is-selected" : ""}" data-day="${option.dateKey}" data-discipline="${option.discipline}">${option.dayLabel.toUpperCase()} ${option.shortDate}</button>`).join("")}
     </div>
     ${selectedOption ? renderClassTimes(selectedOption) : ""}`;
 }
@@ -830,7 +825,14 @@ classDialogOptions.addEventListener("click", event => {
   if (dayButton) {
     selectedDialogDay = dayButton.dataset.day;
     renderClassDialog();
-    classDialogOptions.querySelector(`[data-day="${selectedDialogDay}"]`)?.focus();
+    // Dopo la scelta del giorno il focus va al primo orario e il numero di orari viene annunciato
+    const times = classDialogOptions.querySelectorAll("[data-time]");
+    const status = document.getElementById("trial-class-dialog-status");
+    if (status) {
+      const dayLabel = classDialogOptions.querySelector(`[data-day="${selectedDialogDay}"]`)?.textContent.trim().toLowerCase() || "";
+      status.textContent = `${times.length} ${times.length === 1 ? "orario disponibile" : "orari disponibili"} per ${dayLabel}`;
+    }
+    (times[0] || classDialogOptions.querySelector(`[data-day="${selectedDialogDay}"]`))?.focus();
   } else if (timeButton) {
     const option = getTrialCalendarOptions(getTrialDiscipline()).find(item => item.dateKey === selectedDialogDay);
     const slot = option?.slots.find(item => item.time === timeButton.dataset.time);
@@ -1015,11 +1017,46 @@ function validateForm(form) {
   return valid;
 }
 
+// Stato di errore leggibile dalle tecnologie assistive: aria-invalid sui controlli,
+// messaggio del campo collegato con aria-describedby solo quando è visibile.
+function getFieldControl(field) {
+  return field.querySelector('[role="radiogroup"], .booking-radio-group, .booking-class-picker, input:not([type="hidden"]):not([type="radio"]), textarea');
+}
+
+function syncFieldErrors(form) {
+  form.querySelectorAll(".booking-field").forEach(field => {
+    const control = getFieldControl(field);
+    const error = field.querySelector(".booking-field-error");
+    if (!control || !error) return;
+    const invalid = field.classList.contains("has-error");
+    if (invalid) control.setAttribute("aria-invalid", "true");
+    else control.removeAttribute("aria-invalid");
+    if (!error.id) return;
+    const ids = (control.getAttribute("aria-describedby") || "").split(/\s+/).filter(id => id && id !== error.id);
+    if (invalid) ids.push(error.id);
+    if (ids.length) control.setAttribute("aria-describedby", ids.join(" "));
+    else control.removeAttribute("aria-describedby");
+  });
+}
+
 function showFormError(form) {
   form.querySelector(".booking-form-error").hidden = false;
+  syncFieldErrors(form);
   const first = form.querySelector(".has-error");
-  if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (!first) return;
+  // Focus sul primo campo da correggere (per i gruppi radio: l'opzione scelta o la prima)
+  const target = first.querySelector('input[type="radio"]:checked')
+    || first.querySelector('input:not([type="hidden"]), textarea, .booking-class-picker, button');
+  if (target) target.focus({ preventScroll: true });
+  first.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
 }
+
+// Quando l'utente corregge un campo, aria-invalid segue la classe has-error
+document.querySelectorAll(".booking-form").forEach(form => {
+  ["change", "input"].forEach(type => form.addEventListener(type, () => {
+    if (form.querySelector("[aria-invalid]")) syncFieldErrors(form);
+  }));
+});
 
 // ══════════════════════════════════════════════════════════════
 //  FORM SUBMIT — orchestrazione principale

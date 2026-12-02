@@ -63,7 +63,7 @@ function cr_card(array $a, string $variant = ''): void
 <?php
 }
 ?>
-<main class="cr-main">
+<main id="contenuto" tabindex="-1" class="cr-main">
 <?php cronache_masthead($edition); ?>
 
 <div class="cr-sections" role="navigation" aria-label="Rubriche">

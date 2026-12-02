@@ -45,11 +45,13 @@ function cronache_head(array $meta): void
 <?php endif; ?>
 <link rel="preload" href="/assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261202-perf">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261202f2">
 <link rel="stylesheet" href="cronache/assets/cronache.css?v=3">
-<script src="/assets/js/privacy-consent.js?v=20260817" defer></script>
+<script src="/assets/js/privacy-consent.js?v=20261202f2" defer></script>
 </head>
 <body class="cronache-page">
+<?php /* Con <base href="/"> un "#contenuto" porterebbe alla home: si usa l'URL della pagina corrente. */ ?>
+<a class="skip-link" href="<?= e(strtok((string) ($_SERVER['REQUEST_URI'] ?? '/cronache/'), '#')) ?>#contenuto">Vai al contenuto</a>
 <?php if (cronache_preview()): ?>
 <div class="cr-preview-bar">Anteprima — vedi anche gli articoli di test. Il pubblico non li vede.</div>
 <?php endif; ?>
@@ -114,9 +116,12 @@ function cronache_cta(string $campaign): void
 function cronache_foot(): void
 {
     ?>
-<div data-site-footer></div>
-<script src="assets/js/header.js?v=20261202-perf" defer></script>
-<script src="assets/js/footer.js?v=20261202" defer></script>
+<div data-site-footer>
+  <!-- Contatti in HTML statico (NAP) per chi non esegue JS: footer.js sostituisce questo blocco con il footer completo -->
+  <address class="site-nap">IL COVO CrossFit Ivrea · Corso Vercelli 332/E, Ivrea (TO) · <a href="tel:+393517585721">+39 351 758 5721</a> · <a href="mailto:info@ilcovocrossfitivrea.com">info@ilcovocrossfitivrea.com</a></address>
+</div>
+<script src="assets/js/header.js?v=20261202f2" defer></script>
+<script src="assets/js/footer.js?v=20261202f2" defer></script>
 <script src="cronache/assets/cronache.js?v=1" defer></script>
 </body>
 </html>

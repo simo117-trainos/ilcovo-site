@@ -56,7 +56,7 @@ body.booking-page .booking-card[data-type="prova"].is-active {
 }
 
 body.booking-page .booking-card[data-type="prova"]:focus-visible {
-  outline-color:var(--booking-trial-warm);
+  outline-color:#111; /* sul fondo chiaro della pagina: era var(--booking-trial-warm), contrasto < 3:1 */
 }
 
 body.booking-page .booking-card[data-type="dropin"] {
@@ -79,7 +79,7 @@ body.booking-page .booking-card[data-type="dropin"].is-active {
 }
 
 body.booking-page .booking-card[data-type="dropin"]:focus-visible {
-  outline-color:var(--booking-dropin-cool);
+  outline-color:#111; /* sul fondo chiaro della pagina: era var(--booking-dropin-cool), contrasto < 3:1 */
 }
 
 /* Editorial image treatment for the two entry cards. */
