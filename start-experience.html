@@ -193,6 +193,7 @@
 </style>
 </head>
 <body class="booking-page start-experience-page">
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
 
 <!-- Nav ridotta per la landing di campagna: solo logo + CTA, nessun link di uscita -->
 <nav id="nav" class="site-header header--light se-nav">
@@ -206,7 +207,7 @@
   </div>
 </nav>
 
-<main>
+<main id="contenuto" tabindex="-1">
 
   <!-- ── 1 · HERO ── -->
   <section class="se-hero">
@@ -515,7 +516,10 @@
 })();
 </script>
 
-<div data-site-footer></div>
+<div data-site-footer>
+  <!-- Contatti in HTML statico (NAP) per chi non esegue JS: footer.js sostituisce questo blocco con il footer completo -->
+  <address class="site-nap">IL COVO CrossFit Ivrea · Corso Vercelli 332/E, Ivrea (TO) · <a href="tel:+393517585721">+39 351 758 5721</a> · <a href="mailto:info@ilcovocrossfitivrea.com">info@ilcovocrossfitivrea.com</a></address>
+</div>
 <script src="/assets/js/header.js?v=20261202" defer></script>
 <script src="/assets/js/footer.js?v=20261202" defer></script>
 </body>

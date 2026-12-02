@@ -37,6 +37,7 @@
 <script src="/assets/js/privacy-consent.js?v=20260817" defer></script>
 </head>
 <body class="booking-page">
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
 
 <nav id="nav" class="site-header header--light">
   <div class="nav-container">
@@ -49,6 +50,7 @@
     <a href="/hyrox">Hyrox</a>
     <a href="/orari">Orari</a>
     <a href="/prezzi">Prezzi</a>
+    <a href="/cronache/">Cronache</a>
     <a href="/prenota-prova?type=trial" class="nav-cta nav-cta--mobile">Prenota la tua prova</a>
   </div>
   <div class="nav-actions">
@@ -58,7 +60,7 @@
   </div>
 </nav>
 
-<main class="booking-main">
+<main id="contenuto" tabindex="-1" class="booking-main">
 
   <!-- ── HERO ── -->
   <section class="booking-hero">
@@ -423,13 +425,18 @@ if (C && R) {
 }
 // Nav scroll + light theme
 const navEl = document.getElementById('nav');
-function updateNav(){const st=window.scrollY||document.documentElement.scrollTop;navEl.classList.toggle('solid',st>60);navEl.classList.toggle('header--light',st>5);}
+function updateNav(){const st=window.scrollY||document.documentElement.scrollTop;navEl.classList.toggle('solid',st>60);}
+// La nav resta sempre chiara (header--light): in cima alla pagina, trasparente con testo bianco
+// sul fondo chiaro, voci e logo non si leggevano (contrasto ~1,1:1).
 window.addEventListener('scroll', updateNav, {passive:true});
 updateNav();
 </script>
 <script src="assets/js/booking.js?v=20261202"></script>
 
-<div data-site-footer data-booking-cta="PRENOTA LA TUA PROVA →"></div>
+<div data-site-footer data-booking-cta="PRENOTA LA TUA PROVA →">
+  <!-- Contatti in HTML statico (NAP) per chi non esegue JS: footer.js sostituisce questo blocco con il footer completo -->
+  <address class="site-nap">IL COVO CrossFit Ivrea · Corso Vercelli 332/E, Ivrea (TO) · <a href="tel:+393517585721">+39 351 758 5721</a> · <a href="mailto:info@ilcovocrossfitivrea.com">info@ilcovocrossfitivrea.com</a></address>
+</div>
 <script src="assets/js/header.js?v=20261202" defer></script>
 <script src="assets/js/footer.js?v=20261202" defer></script>
 </body>

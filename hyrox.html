@@ -36,6 +36,7 @@
 <script src="/assets/js/privacy-consent.js?v=20260817" defer></script>
 </head>
 <body class="hyrox-page">
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
 
 <nav id="nav" class="site-header">
   <div class="nav-container">
@@ -57,6 +58,8 @@
   </div>
   </div>
 </nav>
+
+<main id="contenuto" tabindex="-1">
 
 <!-- ══════════════════════════════════════
      HERO
@@ -370,6 +373,8 @@
   </div>
 </section>
 
+</main>
+
 <script>
 // Nav
 const navEl = document.getElementById('nav');
@@ -383,7 +388,10 @@ const io = new IntersectionObserver(entries => {
 document.querySelectorAll('.rUp,.rL').forEach(el => io.observe(el));
 </script>
 
-<div data-site-footer></div>
+<div data-site-footer>
+  <!-- Contatti in HTML statico (NAP) per chi non esegue JS: footer.js sostituisce questo blocco con il footer completo -->
+  <address class="site-nap">IL COVO CrossFit Ivrea · Corso Vercelli 332/E, Ivrea (TO) · <a href="tel:+393517585721">+39 351 758 5721</a> · <a href="mailto:info@ilcovocrossfitivrea.com">info@ilcovocrossfitivrea.com</a></address>
+</div>
 <script src="assets/js/header.js?v=20261202" defer></script>
 <script src="assets/js/footer.js?v=20261202" defer></script>
 </body>

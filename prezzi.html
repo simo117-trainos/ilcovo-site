@@ -54,6 +54,7 @@
 <script src="/assets/js/privacy-consent.js?v=20260817" defer></script>
 </head>
 <body class="pricing-page">
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
 <nav id="nav" class="site-header header--light">
   <div class="nav-container">
   <a href="/" class="nav-logo nav-brand" aria-label="IL COVO">
@@ -75,7 +76,7 @@
   </div>
 </nav>
 
-<main>
+<main id="contenuto" tabindex="-1">
   <header class="pricing-hero">
     <div class="pricing-wrap">
       <span class="pricing-eyebrow">&mdash; Abbonamenti</span>
@@ -211,7 +212,10 @@
   </section>
 </main>
 
-<div data-site-footer></div>
+<div data-site-footer>
+  <!-- Contatti in HTML statico (NAP) per chi non esegue JS: footer.js sostituisce questo blocco con il footer completo -->
+  <address class="site-nap">IL COVO CrossFit Ivrea · Corso Vercelli 332/E, Ivrea (TO) · <a href="tel:+393517585721">+39 351 758 5721</a> · <a href="mailto:info@ilcovocrossfitivrea.com">info@ilcovocrossfitivrea.com</a></address>
+</div>
 <script src="assets/js/header.js?v=20261202" defer></script>
 <script src="assets/js/footer.js?v=20261202" defer></script>
 </body>

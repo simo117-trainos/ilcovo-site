@@ -14,7 +14,7 @@ if (!$a) {
         'path' => '/cronache/',
         'noindex' => true,
     ]);
-    echo '<main class="cr-main"><section class="cr-empty"><div class="cr-wrap"><p class="cr-kicker">404</p><h2>Questa storia non è (più) qui.</h2><p><a href="/cronache/">Torna alle Cronache →</a></p></div></section></main>';
+    echo '<main id="contenuto" tabindex="-1" class="cr-main"><section class="cr-empty"><div class="cr-wrap"><p class="cr-kicker">404</p><h2>Questa storia non è (più) qui.</h2><p><a href="/cronache/">Torna alle Cronache →</a></p></div></section></main>';
     cronache_foot();
     exit;
 }
@@ -56,7 +56,7 @@ cronache_head([
 
 $shareText = $a['title'] . ' — Cronache dal Covo ' . $url;
 ?>
-<main class="cr-main">
+<main id="contenuto" tabindex="-1" class="cr-main">
 <?php cronache_masthead('Cronache dal Covo', true); ?>
 
 <article class="cr-article">

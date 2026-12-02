@@ -607,6 +607,36 @@ body.capacity-lightbox-open { overflow:hidden }
   --cta-radius: 999px;
 }
 *,*::before,*::after { margin:0; padding:0; box-sizing:border-box }
+
+/* ── ACCESSIBILITÀ (fase 2): skip link, focus visibile, NAP statico ── */
+.skip-link {
+  position:fixed; top:.75rem; left:.75rem; z-index:10000;
+  padding:.8rem 1.1rem; border-radius:8px;
+  font:600 .9rem/1 var(--body-font); letter-spacing:.04em;
+  color:#000; background:#C6FF00; text-decoration:none;
+  transform:translateY(-200%);
+}
+.skip-link:focus { transform:none; outline:3px solid #000; outline-offset:2px }
+main[tabindex="-1"]:focus { outline:none }
+/* Anello di focus da tastiera per tutto il sito (specificità zero: le regole
+   :focus-visible già presenti nei componenti restano valide). Lime sui fondi scuri,
+   nero sui fondi chiari. */
+:where(a,button,summary,input,select,textarea,video,[tabindex]:not([tabindex="-1"])):focus-visible {
+  outline:3px solid #C6FF00; outline-offset:3px;
+}
+:where(nav.header--light,.legal-main,.pricing-page main,.schedule-page main,.booking-hero,.cronache-page main,.capabilities-head,#capabilities,#disciplines) :where(a,button,summary,input,select,textarea,[tabindex]:not([tabindex="-1"])):focus-visible {
+  outline-color:#000;
+}
+/* Menu mobile: pannello nero con scroll interno, l'anello va dentro la voce per non essere tagliato */
+@media (max-width:899px) {
+  nav#nav .nav-links a:focus-visible { outline:3px solid #C6FF00; outline-offset:-3px }
+}
+/* Contatti statici dentro [data-site-footer]: visibili solo finché footer.js non carica il footer completo */
+.site-nap {
+  padding:1.4rem 5vw; font:400 .9rem/1.6 var(--body-font); font-style:normal;
+  color:#B5B5B5; background:#000; border-top:1px solid #242424;
+}
+.site-nap a { color:#fff }
 html { background:#000; color:#fff; font-family:var(--body-font); overflow-x:hidden; cursor:auto }
 ::selection { background:var(--red); color:#fff }
 nav { position:fixed; top:0; left:0; right:0; z-index:300; display:flex; justify-content:space-between; align-items:center; padding:1.8rem 5vw; transition:background-color .28s ease, box-shadow .28s ease, border-color .28s ease, padding .4s ease }
@@ -2441,7 +2471,8 @@ canvas.eq-canvas { position:absolute; inset:0; width:100%; height:100% }
 }
 .booking-class-picker:hover { border-color:rgba(255,255,255,.42); background:#151515 }
 .booking-class-picker:focus-visible {
-  outline:none;
+  outline:2px solid var(--color-lime);
+  outline-offset:3px;
   border-color:var(--color-lime);
   box-shadow:0 0 0 3px rgba(214,255,0,.12);
 }
