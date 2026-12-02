@@ -714,3 +714,10 @@ nav#nav .pill-nav__cta--bar { transition:opacity .25s ease, visibility .25s ease
   margin-top:.08em;
   text-shadow:none;
 }
+/* Badge HYROX Training Club con il marchio ufficiale HYROX (bianco) */
+.hm-cred--hyrox { padding:10px 18px }
+.hm-cred--hyrox .hm-cred__text { display:grid; grid-template-columns:auto auto; align-items:baseline; column-gap:10px }
+.hm-cred__logo { grid-row:1; align-self:center; display:block; height:15px; width:auto }
+.hm-cred--hyrox .hm-cred__text strong { grid-row:1 }
+.hm-cred--hyrox .hm-cred__text > span { grid-column:1 / -1 }
+@media (max-width:767px){ .hm-cred__logo { height:12px } }
