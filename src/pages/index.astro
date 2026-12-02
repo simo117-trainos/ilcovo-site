@@ -1,31 +1,18 @@
-<!DOCTYPE html>
-<html lang="it">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IL COVO CrossFit Ivrea | CrossFit, HYROX e coaching</title>
-<meta name="description" content="Allenati a Ivrea con classi CrossFit e HYROX, coaching guidato e Start Experience per iniziare. Scopri orari, prezzi e percorsi di IL COVO.">
-<link rel="canonical" href="https://ilcovocrossfitivrea.com/">
-<meta property="og:locale" content="it_IT">
-<meta property="og:type" content="website">
-<meta property="og:title" content="IL COVO CrossFit Ivrea | CrossFit, HYROX e coaching">
-<meta property="og:description" content="Allenati a Ivrea con classi CrossFit e HYROX, coaching guidato e Start Experience per iniziare. Scopri orari, prezzi e percorsi di IL COVO.">
-<meta property="og:url" content="https://ilcovocrossfitivrea.com/">
-<meta property="og:image" content="https://ilcovocrossfitivrea.com/assets/images/social/il-covo-og.jpg">
-<meta property="og:site_name" content="IL COVO CrossFit Ivrea">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="IL COVO CrossFit Ivrea | CrossFit, HYROX e coaching">
-<meta name="twitter:description" content="Allenati a Ivrea con classi CrossFit e HYROX, coaching guidato e Start Experience per iniziare. Scopri orari, prezzi e percorsi di IL COVO.">
-<meta name="twitter:image" content="https://ilcovocrossfitivrea.com/assets/images/social/il-covo-og.jpg">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
-<!-- TODO dati strutturati: aggiungere "geo" (GeoCoordinates latitude/longitude) e "hasMap"
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { V } from '../config';
+---
+<BaseLayout
+  title="IL COVO CrossFit Ivrea | CrossFit, HYROX e coaching"
+  description="Allenati a Ivrea con classi CrossFit e HYROX, coaching guidato e Start Experience per iniziare. Scopri orari, prezzi e percorsi di IL COVO."
+  canonical="https://ilcovocrossfitivrea.com/"
+  bodyClass="home-page">
+<Fragment slot="head">
+<Fragment set:html={`<!-- TODO dati strutturati: aggiungere "geo" (GeoCoordinates latitude/longitude) e "hasMap"
      (link alla scheda Google Maps) quando il proprietario li fornisce, e "postalCode" dopo aver
      verificato il CAP dell'indirizzo. Orari: ricavati da /orari (inizio prima classe - fine ultima
-     classe, classi da 60 minuti); se cambiano gli orari va aggiornato anche questo blocco. -->
-<script type="application/ld+json">
+     classe, classi da 60 minuti); se cambiano gli orari va aggiornato anche questo blocco. -->`} />
+<script type="application/ld+json" is:inline>
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -78,36 +65,10 @@
 </script>
 <link rel="preload" href="/assets/img/home-hero-mobile.avif" as="image" type="image/avif" media="(max-width: 767px)" fetchpriority="high">
 <link rel="preload" href="/assets/img/home-hero.avif" as="image" type="image/avif" media="(min-width: 768px)" fetchpriority="high">
-<link rel="preload" href="/assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=20261202f2">
-<noscript><style>.rUp,.rL{opacity:1!important;transform:none!important}</style></noscript>
-<script src="/assets/js/privacy-consent.js?v=20261202f2" defer></script>
-</head>
-<body class="home-page">
-<a class="skip-link" href="#contenuto">Vai al contenuto</a>
-
-<nav id="nav" class="site-header">
-  <div class="nav-container">
-  <a href="/" class="nav-logo nav-brand" aria-label="IL COVO">
-    <img src="assets/img/logo-il-covo-726.webp" width="726" height="143" alt="IL COVO CrossFit Ivrea" class="nav-logo-img">
-  </a>
-  <div class="nav-links">
-    <a href="/">HOME</a>
-    <a href="/crossfit">CrossFit</a>
-    <a href="/hyrox">Hyrox</a>
-    <a href="/orari">Orari</a>
-    <a href="/prezzi">Prezzi</a>
-    <a href="/cronache/">Cronache</a>
-    <a href="/prenota-prova?type=trial" class="nav-cta nav-cta--mobile">Prenota la tua prova</a>
-  </div>
-  <div class="nav-actions">
-    <a href="/prenota-prova?type=trial" class="nav-cta">Prenota la tua prova</a>
-    <button class="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false"><span></span><span></span><span></span></button>
-  </div>
-  </div>
-</nav>
-
+</Fragment>
+<Fragment slot="head-end">
+<noscript><style is:inline>.rUp,.rL{opacity:1!important;transform:none!important}</style></noscript>
+</Fragment>
 <main id="contenuto" tabindex="-1">
 
 <section id="intro" data-header-theme="dark">
@@ -275,13 +236,5 @@
 
 </main>
 
-<script src="assets/js/main.js?v=20261202f2" defer></script>
-<div data-site-footer>
-  <!-- Contatti in HTML statico (NAP) per chi non esegue JS: footer.js sostituisce questo blocco con il footer completo -->
-  <address class="site-nap">IL COVO CrossFit Ivrea · Corso Vercelli 332/E, Ivrea (TO) · <a href="tel:+393517585721">+39 351 758 5721</a> · <a href="mailto:info@ilcovocrossfitivrea.com">info@ilcovocrossfitivrea.com</a></address>
-</div>
-<script src="assets/js/header.js?v=20261202f2" defer></script>
-<script src="assets/js/footer.js?v=20261202f2" defer></script>
-
-</body>
-</html>
+<script src={`assets/js/main.js?v=${V}`} defer is:inline></script>
+</BaseLayout>

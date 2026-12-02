@@ -1,33 +1,19 @@
-<!DOCTYPE html>
-<html lang="it">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Start Experience CrossFit e HYROX a Ivrea | IL COVO</title>
-<meta name="description" content="Prenota la Start Experience al COVO di Ivrea: un allenamento guidato da un coach dedicato, CrossFit o HYROX. Gratuita fino al 30 settembre 2026.">
-<meta name="robots" content="noindex, follow">
-<link rel="canonical" href="https://ilcovocrossfitivrea.com/start-experience">
-<meta property="og:locale" content="it_IT">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Start Experience CrossFit e HYROX a Ivrea | IL COVO">
-<meta property="og:description" content="Un allenamento guidato da un coach dedicato, CrossFit o HYROX. Gratuita fino al 30 settembre 2026.">
-<meta property="og:url" content="https://ilcovocrossfitivrea.com/start-experience">
-<meta property="og:image" content="https://ilcovocrossfitivrea.com/assets/images/social/il-covo-og.jpg">
-<meta property="og:site_name" content="IL COVO CrossFit Ivrea">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Start Experience CrossFit e HYROX a Ivrea | IL COVO">
-<meta name="twitter:description" content="Un allenamento guidato da un coach dedicato, CrossFit o HYROX. Gratuita fino al 30 settembre 2026.">
-<meta name="twitter:image" content="https://ilcovocrossfitivrea.com/assets/images/social/il-covo-og.jpg">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
-<link rel="preload" href="/assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/styles.css?v=20261202f2">
-<link rel="stylesheet" href="/assets/css/booking-theme.css?v=20261202f2">
-<script src="/assets/js/privacy-consent.js?v=20261202f2" defer></script>
-<style>
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { V } from '../config';
+---
+<BaseLayout
+  title="Start Experience CrossFit e HYROX a Ivrea | IL COVO"
+  description="Prenota la Start Experience al COVO di Ivrea: un allenamento guidato da un coach dedicato, CrossFit o HYROX. Gratuita fino al 30 settembre 2026."
+  robots="noindex, follow"
+  canonical="https://ilcovocrossfitivrea.com/start-experience"
+  socialDescription="Un allenamento guidato da un coach dedicato, CrossFit o HYROX. Gratuita fino al 30 settembre 2026."
+  css={[`/assets/css/styles.css?v=${V}`, `/assets/css/booking-theme.css?v=${V}`]}
+  bodyClass="booking-page start-experience-page"
+  nav={{ class: "header--light se-nav", variant: "campaign", ctaHref: "#prenota", ctaText: "Prenota la Start Experience" }}
+  assetBase="/">
+<Fragment slot="head-after-consent">
+<style is:inline>
 /* ── /start-experience — layout campagna (scoped) ───────────────────── */
 .start-experience-page { background:#f4f4f0; color:#111 }
 .start-experience-page main { overflow:hidden }
@@ -192,22 +178,10 @@
   .start-experience-page .se-cd-cell { min-width:50px }
 }
 </style>
-</head>
-<body class="booking-page start-experience-page">
-<a class="skip-link" href="#contenuto">Vai al contenuto</a>
-
-<!-- Nav ridotta per la landing di campagna: solo logo + CTA, nessun link di uscita -->
-<nav id="nav" class="site-header header--light se-nav">
-  <div class="nav-container">
-  <a href="/" class="nav-logo nav-brand" aria-label="IL COVO">
-    <img src="/assets/img/logo-il-covo-726.webp" width="726" height="143" alt="IL COVO CrossFit Ivrea" class="nav-logo-img">
-  </a>
-  <div class="nav-actions">
-    <a href="#prenota" class="nav-cta">Prenota la Start Experience</a>
-  </div>
-  </div>
-</nav>
-
+</Fragment>
+<Fragment slot="before-nav">
+<Fragment set:html={`<!-- Nav ridotta per la landing di campagna: solo logo + CTA, nessun link di uscita -->`} />
+</Fragment>
 <main id="contenuto" tabindex="-1">
 
   <!-- ── 1 · HERO ── -->
@@ -440,7 +414,7 @@
 
 </main>
 
-<!-- Dialog scelta classe — riusa il pattern di prenota-prova.html -->
+<Fragment set:html={`<!-- Dialog scelta classe — riusa il pattern di prenota-prova.html -->`} />
 <div class="booking-dialog-backdrop" id="trial-class-dialog" role="dialog" aria-modal="true" aria-labelledby="trial-class-dialog-title" aria-describedby="trial-class-dialog-desc" hidden>
   <div class="booking-dialog" tabindex="-1">
     <button type="button" class="booking-dialog-close" aria-label="Chiudi selezione classe">×</button>
@@ -450,9 +424,9 @@
   </div>
 </div>
 
-<script src="/assets/js/booking-availability.js?v=20261202f2"></script>
-<script src="/assets/js/booking.js?v=20261202f2"></script>
-<script>
+<script src={`/assets/js/booking-availability.js?v=${V}`} is:inline></script>
+<script src={`/assets/js/booking.js?v=${V}`} is:inline></script>
+<script is:inline>
 (function () {
   // Nav: fondo pieno + tema chiaro allo scroll
   var navEl = document.getElementById("nav");
@@ -516,12 +490,4 @@
   });
 })();
 </script>
-
-<div data-site-footer>
-  <!-- Contatti in HTML statico (NAP) per chi non esegue JS: footer.js sostituisce questo blocco con il footer completo -->
-  <address class="site-nap">IL COVO CrossFit Ivrea · Corso Vercelli 332/E, Ivrea (TO) · <a href="tel:+393517585721">+39 351 758 5721</a> · <a href="mailto:info@ilcovocrossfitivrea.com">info@ilcovocrossfitivrea.com</a></address>
-</div>
-<script src="/assets/js/header.js?v=20261202f2" defer></script>
-<script src="/assets/js/footer.js?v=20261202f2" defer></script>
-</body>
-</html>
+</BaseLayout>
