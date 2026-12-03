@@ -1,7 +1,7 @@
 ---
 /**
  * Pagina Prezzi — stile "moderna" (home.css + pagine.css).
- * Prezzi e contenuti invariati rispetto alla versione precedente: se cambiano, modificare PIANI e NUTRIZIONE.
+ * Prezzi aggiornati al 3 dic 2026: se cambiano, modificare PIANI e il pacchetto 10 ingressi qui sotto. Piano nutrizionale tolto (da definire con il nutrizionista).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeClosing from '../components/home/HomeClosing.astro';
@@ -11,17 +11,14 @@ import { V, V_HOME } from '../config';
 const PRENOTA = '/prenota-prova?type=trial';
 
 const PIANI = [
-  { nome: 'Basic mensile', prezzo: '85', nota: 'Durata 1 mese', evidenza: false,
+  { nome: 'Basic mensile', prezzo: '85', unita: '/ mese', nota: 'Durata 1 mese', evidenza: false,
     voci: ['2 ingressi a settimana', 'Classi CrossFit', 'Classi HYROX / Functional', 'Coaching durante ogni lezione'] },
-  { nome: 'Trimestrale', prezzo: '99', nota: '3 rate da 99 €', evidenza: false,
-    voci: ['Ingressi illimitati per 3 mesi', 'Classi CrossFit', 'Classi HYROX / Functional', 'Coaching durante ogni lezione', 'Consulenza nutrizionale', '2 ore di Personal Training'] },
-  { nome: 'Annuale', prezzo: '85', nota: '12 rate da 85 €', evidenza: true,
-    voci: ['Ingressi illimitati per 12 mesi', 'Classi CrossFit', 'Classi HYROX / Functional', 'Coaching durante ogni lezione', 'Consulenza nutrizionale', '4 ore di Personal Training', 'T-shirt IL COVO', 'Sconto shop 10%', 'Possibilità di pausa abbonamento'] },
-];
-
-const NUTRIZIONE = [
-  { nome: 'Trimestrale + piano nutrizionale', prezzo: '149' },
-  { nome: 'Annuale + piano nutrizionale', prezzo: '125' },
+  { nome: 'Mensile unlimited', prezzo: '115', unita: '/ mese', nota: 'Durata 1 mese', evidenza: false,
+    voci: ['Ingressi illimitati per 1 mese', 'Classi CrossFit', 'Classi HYROX / Functional', 'Coaching durante ogni lezione'] },
+  { nome: 'Trimestrale', prezzo: '99', unita: '/ mese', nota: '3 rate da 99 €', evidenza: false,
+    voci: ['Ingressi illimitati per 3 mesi', 'Classi CrossFit', 'Classi HYROX / Functional', 'Coaching durante ogni lezione', 'Consulenza nutrizionale', '2 ore di Personal Training', 'Pausa di 1 settimana'] },
+  { nome: 'Annuale', prezzo: '85', unita: '/ mese', nota: '12 rate da 85 €', evidenza: true,
+    voci: ['Ingressi illimitati per 12 mesi', 'Classi CrossFit', 'Classi HYROX / Functional', 'Coaching durante ogni lezione', 'Consulenza nutrizionale', '4 ore di Personal Training', 'T-shirt IL COVO', 'Sconto shop 10%', 'Pausa di 4 settimane'] },
 ];
 
 const FAQ = [
@@ -29,7 +26,8 @@ const FAQ = [
   { d: 'Devo essere già allenato?', r: 'No. Gli allenamenti vengono adattati al tuo livello di partenza.' },
   { d: 'CrossFit e HYROX / Functional sono inclusi?', r: 'Sì. Tutti i piani includono classi CrossFit e HYROX / Functional.' },
   { d: 'Posso cambiare formula?', r: 'Parlane con il team: ti aiuteremo a valutare la formula più adatta alla tua frequenza.' },
-  { d: "Come funziona la pausa dell'abbonamento annuale?", r: 'La formula annuale prevede la possibilità di pausa. Chiedi al team modalità e disponibilità.' },
+  { d: "Posso mettere in pausa l'abbonamento?", r: "Sì: il trimestrale prevede 1 settimana di pausa, l'annuale 4 settimane. Chiedi al team le modalità." },
+  { d: 'Non voglio un abbonamento: ci sono alternative?', r: 'Sì, il pacchetto da 10 ingressi a 120 €.' },
 ];
 ---
 <BaseLayout
@@ -91,15 +89,15 @@ const FAQ = [
 
   <section id="piani" class="hm-section pg-block" aria-labelledby="pz-piani">
     <div class="hm-section__head hm-reveal">
-      <h2 class="hm-h2" id="pz-piani">Tre formule. <br class="hm-br-desktop"><span class="hm-accent">Stesso coaching.</span></h2>
+      <h2 class="hm-h2" id="pz-piani">Scegli la formula. <br class="hm-br-desktop"><span class="hm-accent">Stesso coaching.</span></h2>
       <p class="pg-intro">Ogni piano include classi CrossFit e HYROX / Functional, con il coach in ogni lezione.</p>
     </div>
-    <ul class="pg-grid pg-grid--3 pg-plans">
+    <ul class="pg-grid pg-grid--4 pg-plans">
       {PIANI.map((p, i) => (
         <li class={`pg-plan hm-reveal hm-reveal--d${i}${p.evidenza ? ' pg-plan--top' : ''}`}>
           {p.evidenza && <span class="pg-plan__badge">Miglior prezzo illimitato</span>}
           <h3 class="pg-plan__name">{p.nome}</h3>
-          <p class="pg-plan__price"><strong>{p.prezzo} €</strong><span>/ mese</span></p>
+          <p class="pg-plan__price"><strong>{p.prezzo} €</strong><span>{p.unita}</span></p>
           <p class="pg-plan__note">{p.nota}</p>
           <ul class="pg-plan__list">
             {p.voci.map((v) => <li>{v}</li>)}
@@ -108,25 +106,17 @@ const FAQ = [
         </li>
       ))}
     </ul>
+    <div class="pg-feature pg-pack hm-reveal">
+      <div>
+        <p class="hm-label">Senza abbonamento</p>
+        <h3 class="hm-h2 pg-feature__title">Pacchetto <span class="pg-boxed">10 ingressi</span></h3>
+        <p class="pg-intro">Per chi preferisce non legarsi a un abbonamento.</p>
+      </div>
+      <p class="pg-plan__price pg-pack__price"><strong>120 €</strong></p>
+    </div>
     <p class="pg-footnote">Per tutti gli abbonamenti è prevista una quota associativa annuale di 20 €.</p>
   </section>
 
-  <section class="pg-band" aria-labelledby="pz-nutri">
-    <div class="hm-section pg-block">
-      <div class="hm-section__head hm-reveal">
-        <h2 class="hm-h2" id="pz-nutri">Con piano <span class="hm-accent">nutrizionale.</span></h2>
-        <p class="hm-label hm-label--muted">Opzioni aggiuntive</p>
-      </div>
-      <ul class="pg-grid pg-grid--2">
-        {NUTRIZIONE.map((n, i) => (
-          <li class={`hm-stat pg-card pg-card--row hm-reveal hm-reveal--d${i}`}>
-            <span class="pg-card__title">{n.nome}</span>
-            <span class="pg-plan__price"><strong>{n.prezzo} €</strong><span>/ mese</span></span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
 
   <section class="hm-section pg-block" aria-labelledby="pz-faq">
     <div class="pg-faq">
