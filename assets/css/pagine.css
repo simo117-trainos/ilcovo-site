@@ -199,3 +199,9 @@
 }
 /* Testo bianco su rettangolo rosso (come "CASO." in home) */
 .pg-boxed { display:inline-block; white-space:nowrap; color:#fff; background:var(--hm-red); border-radius:.1em; padding:.06em .14em .04em; line-height:.9 }
+/* Pacchetto 10 ingressi */
+.pg-pack { margin-top:16px; align-items:center }
+.pg-pack .pg-feature__title { font-size:clamp(40px,4.5vw,72px) }
+.pg-pack__price { margin:0 } 
+.pg-pack__price strong { font-size:clamp(72px,7vw,120px) }
+@media (min-width:1101px) { .pg-plans .pg-plan__name { font-size:clamp(26px,2vw,34px) } }
