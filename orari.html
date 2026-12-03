@@ -35,102 +35,225 @@
   ]
 }
 </script>
+<link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="preload" href="/assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css?v=20261202f2">
-
+<link rel="stylesheet" href="/assets/css/home.css?v=20261203h3"><link rel="stylesheet" href="/assets/css/pagine.css?v=20261203h3">
 
 <script src="/assets/js/privacy-consent.js?v=20261202f2" defer></script>
 
 </head>
-<body class="schedule-page">
+<body class="home-moderna pg-orari">
 <a class="skip-link" href="#contenuto">Vai al contenuto</a>
 
-<nav id="nav" class="site-header header--light">
-  <div class="nav-container">
-  <a href="/" class="nav-logo nav-brand" aria-label="IL COVO">
-    <img src="assets/img/logo-il-covo-726.webp" width="726" height="143" alt="IL COVO CrossFit Ivrea" class="nav-logo-img">
-  </a>
-  
-  <div class="nav-links">
-    <a href="/">HOME</a>
-    <a href="/crossfit">CrossFit</a>
-    <a href="/hyrox">Hyrox</a>
-    <a href="/orari" aria-current="page">Orari</a>
-    <a href="/prezzi">Prezzi</a>
-    <a href="/cronache/">Cronache</a>
-    <a href="/prenota-prova?type=trial" class="nav-cta nav-cta--mobile">Prenota la tua prova</a>
-  </div>
-  <div class="nav-actions">
-    <a href="/prenota-prova?type=trial" class="nav-cta">Prenota la tua prova</a>
-    <button class="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false"><span></span><span></span><span></span></button>
-  </div>
-    
+<nav id="nav" class="pill-nav" aria-label="Menu principale">
+  <div class="pill-nav__bar">
+    <a href="/" class="pill-nav__brand">
+      <img src="assets/img/logo-il-covo-726.webp" width="726" height="143" alt="IL COVO CrossFit Ivrea" class="pill-nav__logo">
+    </a>
+    <div class="nav-links pill-nav__links">
+      <a href="/crossfit" class="pill-nav__link">CrossFit</a><a href="/hyrox" class="pill-nav__link">HYROX</a><a href="/orari" class="pill-nav__link" aria-current="page">Orari</a><a href="/prezzi" class="pill-nav__link">Prezzi</a><a href="/cronache/" class="pill-nav__link">Cronache</a>
+      <a href="/prenota-prova?type=trial" class="pill-nav__cta pill-nav__cta--in-menu">Prenota la prova</a>
+    </div>
+    <a href="/prenota-prova?type=trial" class="pill-nav__cta pill-nav__cta--bar">Prenota la prova</a>
+    <button class="nav-toggle pill-nav__toggle" type="button" aria-label="Apri menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </nav>
 
 
-<main id="contenuto" tabindex="-1">
-  <header class="schedule-hero">
-    <div class="schedule-wrap">
-      <span class="schedule-eyebrow">— Programma settimanale</span>
-      <h1>ORARI <em class="title-neutral-highlight">CLASSI</em></h1>
-      <p>Scegli la classe, prenota il tuo posto e allenati con noi.</p>
-      <div class="schedule-legend" aria-label="Legenda classi">
-        <span><i class="schedule-dot schedule-dot--crossfit"></i>CROSSFIT</span>
-        <span><i class="schedule-dot schedule-dot--hyrox"></i>HYROX / FUNCTIONAL</span>
-        <span><i class="schedule-dot schedule-dot--open"></i>OPEN GYM</span>
-      </div>
-    </div>
-  </header>
+<main id="contenuto" tabindex="-1" class="hm-main">
 
-  <section class="schedule-section" aria-label="Orari settimanali">
-    <div class="schedule-wrap">
-      <div class="schedule-grid">
-        <article class="schedule-day">
-          <h2>LUNEDÌ</h2>
-          <div class="schedule-lessons">
-            <div class="schedule-class schedule-class--crossfit"><time>09:00</time><strong>CrossFit</strong></div><div class="schedule-class schedule-class--crossfit"><time>12:45</time><strong>CrossFit</strong></div><div class="schedule-class schedule-class--crossfit"><time>17:30</time><strong>CrossFit</strong></div><div class="schedule-class schedule-class--crossfit"><time>18:30</time><strong>CrossFit</strong></div><div class="schedule-class schedule-class--crossfit"><time>19:30</time><strong>CrossFit</strong></div>
-          </div>
-        </article><article class="schedule-day">
-          <h2>MARTEDÌ</h2>
-          <div class="schedule-lessons">
-            <div class="schedule-class schedule-class--hyrox"><time>07:15</time><strong>HYROX / Functional</strong></div><div class="schedule-class schedule-class--hyrox"><time>09:00</time><strong>HYROX / Functional</strong></div><div class="schedule-class schedule-class--open"><time>10:00</time><strong>Open Gym</strong></div><div class="schedule-class schedule-class--hyrox"><time>12:45</time><strong>HYROX / Functional</strong></div><div class="schedule-class schedule-class--hyrox"><time>17:30</time><strong>HYROX / Functional</strong></div><div class="schedule-class schedule-class--hyrox"><time>18:30</time><strong>HYROX / Functional</strong></div><div class="schedule-class schedule-class--hyrox"><time>19:30</time><strong>HYROX / Functional</strong></div>
-          </div>
-        </article><article class="schedule-day">
-          <h2>MERCOLEDÌ</h2>
-          <div class="schedule-lessons">
-            <div class="schedule-class schedule-class--crossfit"><time>09:00</time><strong>CrossFit</strong></div><div class="schedule-class schedule-class--crossfit"><time>12:45</time><strong>CrossFit</strong></div><div class="schedule-class schedule-class--crossfit"><time>17:30</time><strong>CrossFit</strong></div><div class="schedule-class schedule-class--crossfit"><time>18:30</time><strong>CrossFit</strong></div><div class="schedule-class schedule-class--crossfit"><time>19:30</time><strong>CrossFit</strong></div>
-          </div>
-        </article><article class="schedule-day">
-          <h2>GIOVEDÌ</h2>
-          <div class="schedule-lessons">
-            <div class="schedule-class schedule-class--hyrox"><time>07:15</time><strong>HYROX / Functional</strong></div><div class="schedule-class schedule-class--hyrox"><time>09:00</time><strong>HYROX / Functional</strong></div><div class="schedule-class schedule-class--open"><time>10:00</time><strong>Open Gym</strong></div><div class="schedule-class schedule-class--hyrox"><time>12:45</time><strong>HYROX / Functional</strong></div><div class="schedule-class schedule-class--hyrox"><time>17:30</time><strong>HYROX / Functional</strong></div><div class="schedule-class schedule-class--hyrox"><time>18:30</time><strong>HYROX / Functional</strong></div><div class="schedule-class schedule-class--hyrox"><time>19:30</time><strong>HYROX / Functional</strong></div>
-          </div>
-        </article><article class="schedule-day">
-          <h2>VENERDÌ</h2>
-          <div class="schedule-lessons">
-            <div class="schedule-class schedule-class--crossfit"><time>09:00</time><strong>CrossFit</strong></div><div class="schedule-class schedule-class--crossfit"><time>12:45</time><strong>CrossFit</strong></div><div class="schedule-class schedule-class--crossfit"><time>17:30</time><strong>CrossFit</strong></div><div class="schedule-class schedule-class--crossfit"><time>18:30</time><strong>CrossFit</strong></div><div class="schedule-class schedule-class--crossfit"><time>19:30</time><strong>CrossFit</strong></div>
-          </div>
-        </article><article class="schedule-day">
-          <h2>SABATO</h2>
-          <div class="schedule-lessons">
-            <div class="schedule-class schedule-class--open"><time>10:00</time><strong>Open Gym</strong></div><div class="schedule-class schedule-class--open"><time>11:00</time><strong>Open Gym</strong></div><div class="schedule-class schedule-class--hyrox"><time>12:00</time><strong>HYROX</strong></div>
-          </div>
-        </article>
+  <section class="hm-hero pg-hero" aria-labelledby="or-title">
+    <picture>
+      <source media="(max-width: 767px)" type="image/webp" srcset="/assets/img/orari-hero-mobile.webp">
+      <img class="hm-hero__img" src="/assets/img/orari-hero.webp" width="1600" height="1067" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="hm-hero__shade" aria-hidden="true"></div>
+    <div class="hm-hero__content">
+      <p class="hm-hero__next" data-next-class data-orari="{&quot;1&quot;:[[&quot;09:00&quot;,&quot;CrossFit&quot;],[&quot;12:45&quot;,&quot;CrossFit&quot;],[&quot;17:30&quot;,&quot;CrossFit&quot;],[&quot;18:30&quot;,&quot;CrossFit&quot;],[&quot;19:30&quot;,&quot;CrossFit&quot;]],&quot;2&quot;:[[&quot;07:15&quot;,&quot;HYROX&quot;],[&quot;09:00&quot;,&quot;HYROX&quot;],[&quot;12:45&quot;,&quot;HYROX&quot;],[&quot;17:30&quot;,&quot;HYROX&quot;],[&quot;18:30&quot;,&quot;HYROX&quot;],[&quot;19:30&quot;,&quot;HYROX&quot;]],&quot;3&quot;:[[&quot;09:00&quot;,&quot;CrossFit&quot;],[&quot;12:45&quot;,&quot;CrossFit&quot;],[&quot;17:30&quot;,&quot;CrossFit&quot;],[&quot;18:30&quot;,&quot;CrossFit&quot;],[&quot;19:30&quot;,&quot;CrossFit&quot;]],&quot;4&quot;:[[&quot;07:15&quot;,&quot;HYROX&quot;],[&quot;09:00&quot;,&quot;HYROX&quot;],[&quot;12:45&quot;,&quot;HYROX&quot;],[&quot;17:30&quot;,&quot;HYROX&quot;],[&quot;18:30&quot;,&quot;HYROX&quot;],[&quot;19:30&quot;,&quot;HYROX&quot;]],&quot;5&quot;:[[&quot;09:00&quot;,&quot;CrossFit&quot;],[&quot;12:45&quot;,&quot;CrossFit&quot;],[&quot;17:30&quot;,&quot;CrossFit&quot;],[&quot;18:30&quot;,&quot;CrossFit&quot;],[&quot;19:30&quot;,&quot;CrossFit&quot;]],&quot;6&quot;:[[&quot;12:00&quot;,&quot;HYROX&quot;]]}" hidden>
+        <span class="hm-hero__dot" aria-hidden="true"></span><span data-next-class-text></span>
+      </p>
+      <h1 class="hm-hero__title pg-hero__title" id="or-title">Orari <br><span class="hm-accent">classi.</span></h1>
+      <div class="hm-hero__row">
+        <p class="hm-hero__lead">Dal lunedì al sabato, dalle 7:15 alle 19:30. Ogni classe dura 60 minuti ed è guidata da un coach.</p>
+        <div class="hm-hero__actions">
+          <a href="/prenota-prova?type=trial" class="hm-btn hm-btn--primary" data-hero-cta>Prenota la prova · 20 €</a>
+          <a href="#settimana" class="hm-btn hm-btn--ghost">Vedi la settimana</a>
+        </div>
       </div>
-      <p class="schedule-note">Gli orari possono subire variazioni: ti confermiamo sempre il posto su WhatsApp.</p>
     </div>
   </section>
 
-  <section class="schedule-cta">
-    <div class="schedule-wrap">
-      <h2>SCEGLI LA TUA <br>PRIMA CLASSE</h2>
-      <a href="/prenota-prova?type=trial" class="btn btn-red">PRENOTA LA TUA PROVA →</a>
+  <section id="settimana" class="hm-section pg-block" aria-labelledby="or-week">
+    <div class="hm-section__head">
+      <h2 class="hm-h2" id="or-week">La <span class="hm-accent">settimana.</span></h2>
+      <div class="pg-filters" role="group" aria-label="Filtra per tipo di classe" data-filtri hidden>
+        <button type="button" class="pg-filter" data-filtro="tutte" aria-pressed="true">
+            Tutte
+          </button><button type="button" class="pg-filter" data-filtro="crossfit" aria-pressed="false">
+            <i class="pg-dot pg-dot--crossfit" aria-hidden="true"></i>CrossFit
+          </button><button type="button" class="pg-filter" data-filtro="hyrox" aria-pressed="false">
+            <i class="pg-dot pg-dot--hyrox" aria-hidden="true"></i>HYROX / Functional
+          </button><button type="button" class="pg-filter" data-filtro="open" aria-pressed="false">
+            <i class="pg-dot pg-dot--open" aria-hidden="true"></i>Open Gym
+          </button>
+      </div>
     </div>
+    <ul class="pg-week" data-settimana>
+      <li class="pg-day" data-giorno="1">
+          <h3 class="pg-day__name">Lunedì<span class="pg-day__today">Oggi</span></h3>
+          <ul class="pg-day__list">
+            <li class="pg-slot pg-slot--crossfit" data-tipo="crossfit">
+                <time class="pg-slot__time">09:00</time>
+                <span class="pg-slot__name">CrossFit</span>
+              </li><li class="pg-slot pg-slot--crossfit" data-tipo="crossfit">
+                <time class="pg-slot__time">12:45</time>
+                <span class="pg-slot__name">CrossFit</span>
+              </li><li class="pg-slot pg-slot--crossfit" data-tipo="crossfit">
+                <time class="pg-slot__time">17:30</time>
+                <span class="pg-slot__name">CrossFit</span>
+              </li><li class="pg-slot pg-slot--crossfit" data-tipo="crossfit">
+                <time class="pg-slot__time">18:30</time>
+                <span class="pg-slot__name">CrossFit</span>
+              </li><li class="pg-slot pg-slot--crossfit" data-tipo="crossfit">
+                <time class="pg-slot__time">19:30</time>
+                <span class="pg-slot__name">CrossFit</span>
+              </li>
+          </ul>
+        </li><li class="pg-day" data-giorno="2">
+          <h3 class="pg-day__name">Martedì<span class="pg-day__today">Oggi</span></h3>
+          <ul class="pg-day__list">
+            <li class="pg-slot pg-slot--hyrox" data-tipo="hyrox">
+                <time class="pg-slot__time">07:15</time>
+                <span class="pg-slot__name">HYROX / Functional</span>
+              </li><li class="pg-slot pg-slot--hyrox" data-tipo="hyrox">
+                <time class="pg-slot__time">09:00</time>
+                <span class="pg-slot__name">HYROX / Functional</span>
+              </li><li class="pg-slot pg-slot--open" data-tipo="open">
+                <time class="pg-slot__time">10:00</time>
+                <span class="pg-slot__name">Open Gym</span>
+              </li><li class="pg-slot pg-slot--hyrox" data-tipo="hyrox">
+                <time class="pg-slot__time">12:45</time>
+                <span class="pg-slot__name">HYROX / Functional</span>
+              </li><li class="pg-slot pg-slot--hyrox" data-tipo="hyrox">
+                <time class="pg-slot__time">17:30</time>
+                <span class="pg-slot__name">HYROX / Functional</span>
+              </li><li class="pg-slot pg-slot--hyrox" data-tipo="hyrox">
+                <time class="pg-slot__time">18:30</time>
+                <span class="pg-slot__name">HYROX / Functional</span>
+              </li><li class="pg-slot pg-slot--hyrox" data-tipo="hyrox">
+                <time class="pg-slot__time">19:30</time>
+                <span class="pg-slot__name">HYROX / Functional</span>
+              </li>
+          </ul>
+        </li><li class="pg-day" data-giorno="3">
+          <h3 class="pg-day__name">Mercoledì<span class="pg-day__today">Oggi</span></h3>
+          <ul class="pg-day__list">
+            <li class="pg-slot pg-slot--crossfit" data-tipo="crossfit">
+                <time class="pg-slot__time">09:00</time>
+                <span class="pg-slot__name">CrossFit</span>
+              </li><li class="pg-slot pg-slot--crossfit" data-tipo="crossfit">
+                <time class="pg-slot__time">12:45</time>
+                <span class="pg-slot__name">CrossFit</span>
+              </li><li class="pg-slot pg-slot--crossfit" data-tipo="crossfit">
+                <time class="pg-slot__time">17:30</time>
+                <span class="pg-slot__name">CrossFit</span>
+              </li><li class="pg-slot pg-slot--crossfit" data-tipo="crossfit">
+                <time class="pg-slot__time">18:30</time>
+                <span class="pg-slot__name">CrossFit</span>
+              </li><li class="pg-slot pg-slot--crossfit" data-tipo="crossfit">
+                <time class="pg-slot__time">19:30</time>
+                <span class="pg-slot__name">CrossFit</span>
+              </li>
+          </ul>
+        </li><li class="pg-day" data-giorno="4">
+          <h3 class="pg-day__name">Giovedì<span class="pg-day__today">Oggi</span></h3>
+          <ul class="pg-day__list">
+            <li class="pg-slot pg-slot--hyrox" data-tipo="hyrox">
+                <time class="pg-slot__time">07:15</time>
+                <span class="pg-slot__name">HYROX / Functional</span>
+              </li><li class="pg-slot pg-slot--hyrox" data-tipo="hyrox">
+                <time class="pg-slot__time">09:00</time>
+                <span class="pg-slot__name">HYROX / Functional</span>
+              </li><li class="pg-slot pg-slot--open" data-tipo="open">
+                <time class="pg-slot__time">10:00</time>
+                <span class="pg-slot__name">Open Gym</span>
+              </li><li class="pg-slot pg-slot--hyrox" data-tipo="hyrox">
+                <time class="pg-slot__time">12:45</time>
+                <span class="pg-slot__name">HYROX / Functional</span>
+              </li><li class="pg-slot pg-slot--hyrox" data-tipo="hyrox">
+                <time class="pg-slot__time">17:30</time>
+                <span class="pg-slot__name">HYROX / Functional</span>
+              </li><li class="pg-slot pg-slot--hyrox" data-tipo="hyrox">
+                <time class="pg-slot__time">18:30</time>
+                <span class="pg-slot__name">HYROX / Functional</span>
+              </li><li class="pg-slot pg-slot--hyrox" data-tipo="hyrox">
+                <time class="pg-slot__time">19:30</time>
+                <span class="pg-slot__name">HYROX / Functional</span>
+              </li>
+          </ul>
+        </li><li class="pg-day" data-giorno="5">
+          <h3 class="pg-day__name">Venerdì<span class="pg-day__today">Oggi</span></h3>
+          <ul class="pg-day__list">
+            <li class="pg-slot pg-slot--crossfit" data-tipo="crossfit">
+                <time class="pg-slot__time">09:00</time>
+                <span class="pg-slot__name">CrossFit</span>
+              </li><li class="pg-slot pg-slot--crossfit" data-tipo="crossfit">
+                <time class="pg-slot__time">12:45</time>
+                <span class="pg-slot__name">CrossFit</span>
+              </li><li class="pg-slot pg-slot--crossfit" data-tipo="crossfit">
+                <time class="pg-slot__time">17:30</time>
+                <span class="pg-slot__name">CrossFit</span>
+              </li><li class="pg-slot pg-slot--crossfit" data-tipo="crossfit">
+                <time class="pg-slot__time">18:30</time>
+                <span class="pg-slot__name">CrossFit</span>
+              </li><li class="pg-slot pg-slot--crossfit" data-tipo="crossfit">
+                <time class="pg-slot__time">19:30</time>
+                <span class="pg-slot__name">CrossFit</span>
+              </li>
+          </ul>
+        </li><li class="pg-day" data-giorno="6">
+          <h3 class="pg-day__name">Sabato<span class="pg-day__today">Oggi</span></h3>
+          <ul class="pg-day__list">
+            <li class="pg-slot pg-slot--open" data-tipo="open">
+                <time class="pg-slot__time">10:00</time>
+                <span class="pg-slot__name">Open Gym</span>
+              </li><li class="pg-slot pg-slot--open" data-tipo="open">
+                <time class="pg-slot__time">11:00</time>
+                <span class="pg-slot__name">Open Gym</span>
+              </li><li class="pg-slot pg-slot--hyrox" data-tipo="hyrox">
+                <time class="pg-slot__time">12:00</time>
+                <span class="pg-slot__name">HYROX</span>
+              </li>
+          </ul>
+        </li>
+    </ul>
+    <ul class="pg-legend" aria-label="Legenda">
+      <li><i class="pg-dot pg-dot--crossfit" aria-hidden="true"></i>CrossFit</li>
+      <li><i class="pg-dot pg-dot--hyrox" aria-hidden="true"></i>HYROX / Functional</li>
+      <li><i class="pg-dot pg-dot--open" aria-hidden="true"></i>Open Gym (allenamento libero, senza classe guidata)</li>
+    </ul>
+    <p class="pg-footnote">Gli orari possono subire variazioni: ti confermiamo sempre il posto su WhatsApp.</p>
   </section>
+
+  <section class="hm-section hm-closing" aria-labelledby="hm-closing-title">
+  <div class="hm-closing__box hm-reveal">
+    <div>
+      <h2 class="hm-closing__title" id="hm-closing-title">Scegli la tua <br class="hm-br-desktop">prima classe.</h2>
+      <p class="hm-closing__text">Start Experience 20 € · li recuperi se ti iscrivi entro 10 giorni.</p>
+    </div>
+    <a href="/prenota-prova?type=trial" class="hm-btn hm-btn--dark hm-btn--lg">Prenota la prova →</a>
+  </div>
+</section>
 </main>
+<div class="hm-sticky" data-sticky-cta>
+  <p class="hm-sticky__info"><span class="hm-sticky__label">Start Experience</span><span class="hm-sticky__price">20 €</span></p>
+  <a href="/prenota-prova?type=trial" class="hm-btn hm-btn--primary hm-sticky__btn">Prenota la prova</a>
+</div>
+
+
 
 <div data-site-footer>
 <footer class="site-footer">
@@ -181,7 +304,32 @@
   </div>
 </footer>
 </div>
-
+<script>
+/* Orari: evidenzia oggi (ora di Roma) e filtra per tipo di classe. */
+(() => {
+  const week = document.querySelector('[data-settimana]');
+  if (!week) return;
+  try {
+    const nome = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Rome', weekday: 'short' }).format(new Date());
+    const n = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 0 }[nome];
+    const oggi = week.querySelector(`[data-giorno="${n}"]`);
+    if (oggi) oggi.classList.add('is-today');
+  } catch (e) {}
+  const filtri = document.querySelector('[data-filtri]');
+  if (!filtri) return;
+  filtri.hidden = false;
+  filtri.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-filtro]');
+    if (!b) return;
+    const f = b.dataset.filtro;
+    filtri.querySelectorAll('[data-filtro]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    week.querySelectorAll('[data-tipo]').forEach((s) => { s.hidden = f !== 'tutte' && s.dataset.tipo !== f; });
+    week.querySelectorAll('.pg-day').forEach((d) => {
+      d.classList.toggle('is-empty', !d.querySelector('[data-tipo]:not([hidden])'));
+    });
+  });
+})();
+</script><script src="/assets/js/home.js?v=20261203h3" defer></script>
 <script src="assets/js/header.js?v=20261202f2" defer></script>
 <script src="assets/js/footer.js?v=20261202a1" defer></script>
 </body>
