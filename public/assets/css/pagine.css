@@ -176,8 +176,7 @@
 }
 .pg-slot[hidden] { display:none }
 .pg-slot--crossfit { border-left-color:var(--hm-red) }
-.pg-slot--hyrox { border-left-color:var(--pg-lime); background:rgba(215,255,0,.05) }
-.pg-slot--hyrox .pg-slot__name { color:var(--pg-lime) }
+.pg-slot--hyrox { border-left-color:rgba(215,255,0,.8) }
 .pg-slot--open { background:transparent; border:1px dashed rgba(255,255,255,.18); border-left:3px solid #8a857c }
 .pg-slot__time { font:600 20px/1 var(--hm-mono); font-variant-numeric:tabular-nums; color:#fff }
 .pg-slot__name { font-size:14px; color:var(--hm-soft) }
