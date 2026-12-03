@@ -1,14 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { V } from '../config';
+import { V, V_HOME } from '../config';
 ---
 <BaseLayout
   title="Start Experience — 20 € | CrossFit o HYROX a Ivrea | IL COVO"
   description="Prenota la Start Experience CrossFit o HYROX al COVO a Ivrea: 20 €, interamente scalati dal primo abbonamento se ti iscrivi entro 10 giorni dalla Start Experience."
   canonical="https://ilcovocrossfitivrea.com/prenota-prova"
-  css={[`assets/css/styles.css?v=${V}`, `assets/css/booking-theme.css?v=${V}`]}
-  bodyClass="booking-page"
-  nav={{ class: "header--light" }}
+  css={[`assets/css/styles.css?v=${V}`, `assets/css/booking-theme.css?v=${V}`, `/assets/css/home.css?v=${V_HOME}`, `/assets/css/booking-moderna.css?v=${V_HOME}`]}
+  bodyClass="booking-page home-moderna pg-prenota"
+  nav={{ variant: 'pill', ctaHref: '#form-scelta', ctaText: 'Prenota la prova' }}
   bookingCta="PRENOTA LA TUA PROVA →">
 <Fragment slot="head">
 <script type="application/ld+json" is:inline>
@@ -25,14 +25,21 @@ import { V } from '../config';
 <main id="contenuto" tabindex="-1" class="booking-main">
 
   <!-- ── HERO ── -->
-  <section class="booking-hero">
-    <span class="section-kicker">Inizia con Il Covo</span>
-    <h1 class="booking-hero-title">PRENOTA LA TUA <br>PRIMA ESPERIENZA <br><em>AL COVO</em></h1>
-    <p class="booking-hero-sub">Scegli CrossFit o HYROX, giorno e orario. Al resto pensa il coach.</p>
+  <section class="booking-hero bk-hero">
+    <div class="bk-hero__inner">
+      <p class="hm-label">Inizia con il COVO</p>
+      <h1 class="bk-hero__title">Prenota la tua <br><span class="bk-boxed">prova.</span></h1>
+      <p class="bk-hero__lead">Scegli CrossFit o HYROX, giorno e orario. Al resto pensa il coach.</p>
+      <ol class="bk-steps" aria-label="Come funziona">
+        <li><span>1</span>Scegli la prova</li>
+        <li><span>2</span>Giorno e orario</li>
+        <li><span>3</span>Conferma su WhatsApp</li>
+      </ol>
+    </div>
   </section>
 
   <!-- ── SCELTA PERCORSO ── -->
-  <section class="booking-choice">
+  <section class="booking-choice" id="form-scelta">
     <div class="booking-cards" role="group" aria-label="Scegli il tipo di richiesta">
 
       <button type="button" class="booking-card" data-type="prova" aria-controls="form-prova" aria-expanded="false">
