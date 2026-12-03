@@ -73,14 +73,60 @@ import { V, V_HOME } from '../config';
   <!-- ── FORM START EXPERIENCE ── -->
   <section id="form-prova" class="booking-form-section" aria-labelledby="form-prova-title" hidden>
     <div class="booking-form-header">
-      <h2 class="booking-form-title" id="form-prova-title">PRENOTA LA TUA START EXPERIENCE</h2>
-      <p class="booking-form-desc">Scegli CrossFit o HYROX e indicaci quando preferisci allenarti.</p>
+      <h2 class="booking-form-title bk-form-title" id="form-prova-title">Start Experience <span style="white-space:nowrap">· 20 €</span></h2>
+      <p class="booking-form-desc">Online 20 €, al COVO 25 €. Se ti iscrivi entro 10 giorni, recuperi 20 € sul primo abbonamento.</p>
     </div>
     <form id="booking-form-prova" class="booking-form booking-form--trial" data-product="start_experience" novalidate>
 
-            <div class="booking-form-group booking-form-group--identity">
+      <div class="booking-form-group booking-form-group--choice">
         <div class="booking-form-group-heading">
           <span class="booking-step-number">1</span>
+          <div><strong>La tua prova</strong><small>CrossFit, HYROX o lascia scegliere a noi.</small></div>
+        </div>
+        <div class="booking-form-group-fields">
+<div class="booking-field">
+        <span class="booking-label" id="prova-tipo-prova-label">Da dove vuoi partire? <span class="req" aria-hidden="true">*</span></span>
+        <div class="booking-radio-group" data-required="true" role="radiogroup" aria-labelledby="prova-tipo-prova-label" aria-required="true">
+          <label class="booking-radio-option"><input type="radio" name="tipo-prova" value="CrossFit"><span>CrossFit</span></label>
+          <label class="booking-radio-option"><input type="radio" name="tipo-prova" value="HYROX"><span>HYROX</span></label>
+          <label class="booking-radio-option"><input type="radio" name="tipo-prova" value="Consigliatemi voi"><span>Consigliatemi voi</span></label>
+        </div>
+        <p class="booking-field-error" id="prova-tipo-prova-error">Seleziona un'opzione</p>
+      </div>
+
+              </div>
+      </div>
+
+      <div class="booking-form-group booking-form-group--schedule">
+        <div class="booking-form-group-heading">
+          <span class="booking-step-number">2</span>
+          <div><strong>Scegli quando venire</strong><small>Seleziona giorno e orario della Start Experience.</small></div>
+        </div>
+        <div class="booking-form-group-fields">
+<div class="booking-field" id="prova-orario-field">
+        <span class="booking-label" id="prova-orario-label">Quando vuoi fare la Start Experience? <span class="req" aria-hidden="true">*</span></span>
+        <button type="button" class="booking-class-picker" id="booking-class-picker" aria-haspopup="dialog" aria-labelledby="prova-orario-label booking-class-summary" aria-controls="trial-class-dialog">
+          <span class="booking-class-picker-icon" aria-hidden="true">▣</span>
+          <span class="booking-class-picker-copy">
+            <strong id="booking-class-summary">Scegli giorno e orario</strong>
+            <small id="booking-class-modify" hidden>Modifica</small>
+          </span>
+          <span class="booking-class-picker-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <input type="hidden" name="preferred-discipline">
+        <input type="hidden" name="preferred-day">
+        <input type="hidden" name="preferred-time">
+        <input type="hidden" name="preferred-class-label">
+        <input type="hidden" name="availability-preference">
+        <p class="booking-field-error" id="prova-orario-error">Seleziona il giorno e l'orario della Start Experience.</p>
+      </div>
+
+            </div>
+      </div>
+
+            <div class="booking-form-group booking-form-group--identity">
+        <div class="booking-form-group-heading">
+          <span class="booking-step-number">3</span>
           <div><strong>I tuoi dati</strong><small>Ci servono solo per confermare la prenotazione.</small></div>
         </div>
         <div class="booking-form-group-fields booking-form-group-fields--identity">
@@ -107,21 +153,11 @@ import { V, V_HOME } from '../config';
 
       <div class="booking-form-group booking-form-group--profile">
         <div class="booking-form-group-heading">
-          <span class="booking-step-number">2</span>
-          <div><strong>Il tuo percorso</strong><small>Così il coach parte già dal livello giusto.</small></div>
+          <span class="booking-step-number">4</span>
+          <div><strong>Il tuo livello</strong><small>Così il coach parte già dal punto giusto.</small></div>
         </div>
         <div class="booking-form-group-fields">
 <div class="booking-field">
-        <span class="booking-label" id="prova-tipo-prova-label">Da dove vuoi partire? <span class="req" aria-hidden="true">*</span></span>
-        <div class="booking-radio-group" data-required="true" role="radiogroup" aria-labelledby="prova-tipo-prova-label" aria-required="true">
-          <label class="booking-radio-option"><input type="radio" name="tipo-prova" value="CrossFit"><span>CrossFit</span></label>
-          <label class="booking-radio-option"><input type="radio" name="tipo-prova" value="HYROX"><span>HYROX</span></label>
-          <label class="booking-radio-option"><input type="radio" name="tipo-prova" value="Consigliatemi voi"><span>Consigliatemi voi</span></label>
-        </div>
-        <p class="booking-field-error" id="prova-tipo-prova-error">Seleziona un'opzione</p>
-      </div>
-
-      <div class="booking-field">
         <span class="booking-label" id="prova-livello-label">Qual è il tuo livello attuale? <span class="req" aria-hidden="true">*</span></span>
         <div class="booking-radio-group" data-required="true" role="radiogroup" aria-labelledby="prova-livello-label" aria-required="true">
           <label class="booking-radio-option"><input type="radio" name="livello" value="Non mi alleno da tempo"><span>Non mi alleno da tempo</span></label>
@@ -149,38 +185,11 @@ import { V, V_HOME } from '../config';
             </div>
       </div>
 
-      <div class="booking-form-group booking-form-group--schedule">
-        <div class="booking-form-group-heading">
-          <span class="booking-step-number">3</span>
-          <div><strong>Scegli quando venire</strong><small>Seleziona giorno e orario della Start Experience.</small></div>
-        </div>
-        <div class="booking-form-group-fields">
-<div class="booking-field" id="prova-orario-field">
-        <span class="booking-label" id="prova-orario-label">Quando vuoi fare la Start Experience? <span class="req" aria-hidden="true">*</span></span>
-        <button type="button" class="booking-class-picker" id="booking-class-picker" aria-haspopup="dialog" aria-labelledby="prova-orario-label booking-class-summary" aria-controls="trial-class-dialog">
-          <span class="booking-class-picker-icon" aria-hidden="true">▣</span>
-          <span class="booking-class-picker-copy">
-            <strong id="booking-class-summary">Scegli giorno e orario</strong>
-            <small id="booking-class-modify" hidden>Modifica</small>
-          </span>
-          <span class="booking-class-picker-chevron" aria-hidden="true">⌄</span>
-        </button>
-        <input type="hidden" name="preferred-discipline">
-        <input type="hidden" name="preferred-day">
-        <input type="hidden" name="preferred-time">
-        <input type="hidden" name="preferred-class-label">
-        <input type="hidden" name="availability-preference">
-        <p class="booking-field-error" id="prova-orario-error">Seleziona il giorno e l'orario della Start Experience.</p>
-      </div>
-
-            </div>
-      </div>
-
-      <div class="booking-form-group booking-form-group--details">
-        <div class="booking-form-group-heading">
-          <span class="booking-step-number">4</span>
-          <div><strong>Ultimi dettagli</strong><small>Informazioni utili per preparare meglio la tua prova.</small></div>
-        </div>
+      <details class="booking-form-group booking-form-group--details bk-optional">
+        <summary class="booking-form-group-heading bk-optional__summary">
+          <span class="booking-step-number bk-optional__plus" aria-hidden="true">+</span>
+          <div><strong>Altri dettagli <em>(facoltativi)</em></strong><small>Esigenze particolari, note e come ci hai trovato.</small></div>
+        </summary>
         <div class="booking-form-group-fields">
 <div class="booking-field">
         <span class="booking-label" id="prova-infortuni-label">Ci sono esigenze particolari di cui preferisci parlare con il coach prima della Start Experience?</span>
@@ -188,13 +197,12 @@ import { V, V_HOME } from '../config';
           <label class="booking-radio-option"><input type="radio" name="infortuni" value="No"><span>No</span></label>
           <label class="booking-radio-option"><input type="radio" name="infortuni" value="Sì, scrivo nelle note"><span>Sì, scrivo nelle note</span></label>
         </div>
-        <p class="booking-orario-hint">Indica solo le informazioni strettamente necessarie per permettere al coach di adattare l’allenamento. Non inserire diagnosi, referti o documentazione medica.</p>
       </div>
 
       <div class="booking-field">
         <label class="booking-label" for="prova-note">Note libere</label>
         <textarea id="prova-note" name="note" class="booking-textarea" rows="3" placeholder="Qualcosa che dobbiamo sapere prima della Start Experience..."></textarea>
-        <p class="booking-orario-hint">Non inserire diagnosi, referti o informazioni mediche. Potrai confrontarti direttamente con il coach prima della Start Experience.</p>
+        <p class="booking-orario-hint">Indica solo ciò che serve al coach per adattare l’allenamento. Non inserire diagnosi, referti o informazioni mediche: potrai parlarne direttamente con il coach.</p>
       </div>
 
       <div class="booking-field">
@@ -210,7 +218,7 @@ import { V, V_HOME } from '../config';
       </div>
 
             </div>
-      </div>
+      </details>
 
 <div class="booking-field booking-payment-box" id="start-experience-payment-field">
         <div class="booking-form-group-heading booking-form-group-heading--payment">
@@ -247,8 +255,9 @@ import { V, V_HOME } from '../config';
         <p class="booking-field-error" id="prova-privacy-error">Devi accettare la privacy per procedere</p>
       </div>
 
+      <p class="bk-summary" data-bk-summary hidden></p>
       <p class="booking-form-error" role="alert" hidden>Compila tutti i campi obbligatori prima di continuare.</p>
-      <button type="submit" class="booking-submit">PRENOTA LA TUA PROVA</button>
+      <button type="submit" class="booking-submit" data-bk-submit>PRENOTA LA TUA PROVA</button>
 
     </form>
 
@@ -402,4 +411,34 @@ window.addEventListener('scroll', updateNav, {passive:true});
 updateNav();
 </script>
 <script src={`assets/js/booking.js?v=${V}`} is:inline></script>
+<script slot="after-footer" is:inline>
+/* Riepilogo prima del bottone + testo del bottone in base al pagamento (non tocca booking.js). */
+(() => {
+  const form = document.getElementById('booking-form-prova');
+  if (!form) return;
+  const out = form.querySelector('[data-bk-summary]');
+  const btn = form.querySelector('[data-bk-submit]');
+  const picker = document.getElementById('booking-class-picker');
+  const slot = document.getElementById('booking-class-summary');
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const val = (n) => form.querySelector(`input[name="${n}"]:checked`)?.value || '';
+  const update = () => {
+    if (btn.disabled) return;
+    const tipo = val('tipo-prova');
+    const pay = val('paymentMethod');
+    const quando = picker && picker.classList.contains('has-value') ? slot.textContent.trim() : '';
+    const parti = [];
+    if (tipo) parti.push(`<strong>${tipo === 'Consigliatemi voi' ? 'CrossFit o HYROX (vi consigliamo noi)' : tipo}</strong>`);
+    if (quando) parti.push(`<strong>${esc(quando)}</strong>`);
+    if (pay) parti.push(pay === 'online' ? '<strong>20 € online</strong>' : '<strong>25 € al COVO</strong>');
+    out.hidden = parti.length === 0;
+    out.innerHTML = parti.length ? 'Start Experience · ' + parti.join(' · ') : '';
+    btn.textContent = pay === 'online' ? 'Paga 20 € e prenota →' : pay === 'on_site' ? 'Prenota · paghi 25 € al COVO →' : 'Prenota la tua prova →';
+  };
+  form.addEventListener('change', update);
+  if (slot) new MutationObserver(update).observe(slot, { childList: true, characterData: true, subtree: true });
+  if (picker) new MutationObserver(update).observe(picker, { attributes: true, attributeFilter: ['class'] });
+  update();
+})();
+</script>
 </BaseLayout>

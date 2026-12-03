@@ -52,3 +52,30 @@ body.pg-prenota .booking-card[data-type="dropin"] { border:1px solid rgba(255,25
 body.pg-prenota .booking-card[data-type="dropin"].is-active,
 body.pg-prenota .booking-card[data-type="dropin"]:hover { border-color:rgba(255,255,255,.4) }
 body.pg-prenota .booking-form-title { line-height:.95; letter-spacing:0 }
+
+/* ---------- Modulo riordinato: più leggibile su telefono ---------- */
+body.pg-prenota .bk-form-title { font-size:clamp(36px,4.5vw,56px); text-transform:uppercase }
+body.pg-prenota .booking-form-desc { font-size:16px; color:#CFCAC0 }
+body.pg-prenota .booking-label { font-size:13px; letter-spacing:.06em; line-height:1.4 }
+body.pg-prenota .booking-radio-option span { font-size:14px; min-height:44px; display:inline-flex; align-items:center; padding:0 16px }
+body.pg-prenota .booking-input, body.pg-prenota .booking-textarea { font-size:16px }
+body.pg-prenota .booking-form-group-heading strong { font-size:15px }
+body.pg-prenota .booking-form-group-heading small { font-size:13px }
+body.pg-prenota .booking-orario-hint { font-size:13px; line-height:1.5 }
+
+/* Blocco facoltativo che si apre con un tocco */
+.bk-optional > summary { list-style:none; cursor:pointer }
+.bk-optional > summary::-webkit-details-marker { display:none }
+.bk-optional__summary em { font-style:normal; font-weight:400; color:#A8A298 }
+body.pg-prenota .bk-optional__plus { background:transparent; border:1px solid rgba(255,255,255,.3); color:#fff; transition:transform .2s }
+.bk-optional[open] .bk-optional__plus { transform:rotate(45deg) }
+.bk-optional:not([open]) > .booking-form-group-fields { display:none }
+.bk-optional > summary:focus-visible { outline:2px solid #BC162F; outline-offset:4px; border-radius:12px }
+
+/* Riepilogo prima del bottone */
+.bk-summary {
+  margin:8px 0 4px; padding:14px 18px; border-radius:16px;
+  background:rgba(188,22,47,.12); border:1px solid rgba(188,22,47,.5);
+  font-size:15px; line-height:1.5; color:#E4E0D8;
+}
+.bk-summary strong { color:#fff }
