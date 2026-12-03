@@ -1,13 +1,30 @@
 ---
+/**
+ * Pagina Orari — stile "moderna". Dati da src/data/orari.ts (unica fonte, usata anche dal chip
+ * "Prossima classe"). Filtri per tipo di classe e "oggi" evidenziato: piccolo script in pagina;
+ * senza JavaScript si vede tutta la settimana.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SETTIMANA } from '../data/orari';
+import HomeClosing from '../components/home/HomeClosing.astro';
+import HomeStickyBar from '../components/home/HomeStickyBar.astro';
+import { SETTIMANA, orariPerChip } from '../data/orari';
+import { V, V_HOME } from '../config';
+
+const PRENOTA = '/prenota-prova?type=trial';
+const FILTRI = [
+  { id: 'tutte', nome: 'Tutte' },
+  { id: 'crossfit', nome: 'CrossFit' },
+  { id: 'hyrox', nome: 'HYROX / Functional' },
+  { id: 'open', nome: 'Open Gym' },
+];
 ---
 <BaseLayout
   title="Orari CrossFit e HYROX Ivrea | IL COVO"
   description="Orari delle classi CrossFit, HYROX / Functional e Open Gym di IL COVO a Ivrea: dal lunedì al sabato, con classi dalle 7:15 alle 19:30. Scegli la classe e prenota."
   canonical="https://ilcovocrossfitivrea.com/orari"
-  bodyClass="schedule-page"
-  nav={{ class: "header--light" }}>
+  bodyClass="home-moderna pg-orari"
+  css={[`assets/css/styles.css?v=${V}`, `/assets/css/home.css?v=${V_HOME}`, `/assets/css/pagine.css?v=${V_HOME}`]}
+  nav={{ variant: 'pill', ctaHref: PRENOTA, ctaText: 'Prenota la prova' }}>
 <Fragment slot="head">
 <script type="application/ld+json" is:inline>
 {
@@ -19,44 +36,96 @@ import { SETTIMANA } from '../data/orari';
   ]
 }
 </script>
+<link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 </Fragment>
-<main id="contenuto" tabindex="-1">
-  <header class="schedule-hero">
-    <div class="schedule-wrap">
-      <span class="schedule-eyebrow">— Programma settimanale</span>
-      <h1>ORARI <em class="title-neutral-highlight">CLASSI</em></h1>
-      <p>Scegli la classe, prenota il tuo posto e allenati con noi.</p>
-      <div class="schedule-legend" aria-label="Legenda classi">
-        <span><i class="schedule-dot schedule-dot--crossfit"></i>CROSSFIT</span>
-        <span><i class="schedule-dot schedule-dot--hyrox"></i>HYROX / FUNCTIONAL</span>
-        <span><i class="schedule-dot schedule-dot--open"></i>OPEN GYM</span>
+<main id="contenuto" tabindex="-1" class="hm-main">
+
+  <section class="hm-hero pg-hero" aria-labelledby="or-title">
+    <picture>
+      <source media="(max-width: 767px)" type="image/webp" srcset="/assets/img/orari-hero-mobile.webp">
+      <img class="hm-hero__img" src="/assets/img/orari-hero.webp" width="1600" height="1067" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="hm-hero__shade" aria-hidden="true"></div>
+    <div class="hm-hero__content">
+      <p class="hm-hero__next" data-next-class data-orari={JSON.stringify(orariPerChip())} hidden>
+        <span class="hm-hero__dot" aria-hidden="true"></span><span data-next-class-text></span>
+      </p>
+      <h1 class="hm-hero__title pg-hero__title" id="or-title">Orari <br><span class="hm-accent">classi.</span></h1>
+      <div class="hm-hero__row">
+        <p class="hm-hero__lead">Dal lunedì al sabato, dalle 7:15 alle 19:30. Ogni classe dura 60 minuti ed è guidata da un coach.</p>
+        <div class="hm-hero__actions">
+          <a href={PRENOTA} class="hm-btn hm-btn--primary" data-hero-cta>Prenota la prova · 20 €</a>
+          <a href="#settimana" class="hm-btn hm-btn--ghost">Vedi la settimana</a>
+        </div>
       </div>
     </div>
-  </header>
+  </section>
 
-  <section class="schedule-section" aria-label="Orari settimanali">
-    <div class="schedule-wrap">
-      <div class="schedule-grid">
-        {SETTIMANA.map((giorno) => (
-        <article class="schedule-day">
-          <h2>{giorno.nome.toUpperCase()}</h2>
-          <div class="schedule-lessons">
-            {giorno.classi.map((c) => (
-            <div class={`schedule-class schedule-class--${c.tipo}`}><time>{c.ora}</time><strong>{c.nome}</strong></div>
-            ))}
-          </div>
-        </article>
+  <section id="settimana" class="hm-section pg-block" aria-labelledby="or-week">
+    <div class="hm-section__head">
+      <h2 class="hm-h2" id="or-week">La <span class="hm-accent">settimana.</span></h2>
+      <div class="pg-filters" role="group" aria-label="Filtra per tipo di classe" data-filtri hidden>
+        {FILTRI.map((f, i) => (
+          <button type="button" class="pg-filter" data-filtro={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {f.id !== 'tutte' && <i class={`pg-dot pg-dot--${f.id}`} aria-hidden="true"></i>}{f.nome}
+          </button>
         ))}
       </div>
-      <p class="schedule-note">Gli orari possono subire variazioni: ti confermiamo sempre il posto su WhatsApp.</p>
     </div>
+    <ul class="pg-week" data-settimana>
+      {SETTIMANA.map((g) => (
+        <li class="pg-day" data-giorno={g.numero}>
+          <h3 class="pg-day__name">{g.nome}<span class="pg-day__today">Oggi</span></h3>
+          <ul class="pg-day__list">
+            {g.classi.map((c) => (
+              <li class={`pg-slot pg-slot--${c.tipo}`} data-tipo={c.tipo}>
+                <time class="pg-slot__time">{c.ora}</time>
+                <span class="pg-slot__name">{c.nome}</span>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+    <ul class="pg-legend" aria-label="Legenda">
+      <li><i class="pg-dot pg-dot--crossfit" aria-hidden="true"></i>CrossFit</li>
+      <li><i class="pg-dot pg-dot--hyrox" aria-hidden="true"></i>HYROX / Functional</li>
+      <li><i class="pg-dot pg-dot--open" aria-hidden="true"></i>Open Gym (allenamento libero, senza classe guidata)</li>
+    </ul>
+    <p class="pg-footnote">Gli orari possono subire variazioni: ti confermiamo sempre il posto su WhatsApp.</p>
   </section>
 
-  <section class="schedule-cta">
-    <div class="schedule-wrap">
-      <h2>SCEGLI LA TUA <br>PRIMA CLASSE</h2>
-      <a href="/prenota-prova?type=trial" class="btn btn-red">PRENOTA LA TUA PROVA →</a>
-    </div>
-  </section>
+  <HomeClosing
+    titolo='Scegli la tua <br class="hm-br-desktop">prima classe.'
+    testo="Start Experience 20 € · li recuperi se ti iscrivi entro 10 giorni."
+    href={PRENOTA} />
 </main>
+<HomeStickyBar href={PRENOTA} />
+<script slot="after-footer" is:inline>
+/* Orari: evidenzia oggi (ora di Roma) e filtra per tipo di classe. */
+(() => {
+  const week = document.querySelector('[data-settimana]');
+  if (!week) return;
+  try {
+    const nome = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Rome', weekday: 'short' }).format(new Date());
+    const n = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 0 }[nome];
+    const oggi = week.querySelector(`[data-giorno="${n}"]`);
+    if (oggi) oggi.classList.add('is-today');
+  } catch (e) {}
+  const filtri = document.querySelector('[data-filtri]');
+  if (!filtri) return;
+  filtri.hidden = false;
+  filtri.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-filtro]');
+    if (!b) return;
+    const f = b.dataset.filtro;
+    filtri.querySelectorAll('[data-filtro]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    week.querySelectorAll('[data-tipo]').forEach((s) => { s.hidden = f !== 'tutte' && s.dataset.tipo !== f; });
+    week.querySelectorAll('.pg-day').forEach((d) => {
+      d.classList.toggle('is-empty', !d.querySelector('[data-tipo]:not([hidden])'));
+    });
+  });
+})();
+</script>
+<script slot="after-footer" src={`/assets/js/home.js?v=${V_HOME}`} defer is:inline></script>
 </BaseLayout>
